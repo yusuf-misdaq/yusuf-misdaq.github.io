@@ -56,6 +56,7 @@ content:
               - { name: mine, label: This is my own release, type: boolean }
               - { name: recorded, label: "Use 'recorded on' instead of 'released on'", type: boolean }
               - { name: note, label: "Note after the date, e.g. (exact day unknown)", type: string }
+              - { name: link, label: "Link (e.g. its Bandcamp page; the ticker links to it wherever this title is mentioned)", type: string }
               - { name: hidden, label: Hide from the ticker, type: boolean }
 
       - name: moments

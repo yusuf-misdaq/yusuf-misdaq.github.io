@@ -105,7 +105,8 @@
       "released": "2004-03-05",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/from-a-western-box-2004"
     },
     {
       "artist": "Yusuf",
@@ -113,7 +114,8 @@
       "released": "2005-05-17",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/flowers-trees-2005"
     },
     {
       "artist": "Yusuf",
@@ -121,7 +123,8 @@
       "released": "2010-03-23",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/maghreb-isha-space-2010"
     },
     {
       "artist": "Yusuf",
@@ -129,7 +132,8 @@
       "released": "2013-09-14",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/if-you-ask-me-yes-2013"
     },
     {
       "artist": "Yusuf",
@@ -137,7 +141,8 @@
       "released": "2017-11-24",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/misted-almond-legacy-2017"
     },
     {
       "artist": "Yusuf",
@@ -145,7 +150,8 @@
       "released": "2019-12-27",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/dust-of-time-ep-2019"
     },
     {
       "artist": "Yusuf",
@@ -153,7 +159,8 @@
       "released": "2020-09-11",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/shedark-mirosa-2020"
     },
     {
       "artist": "Yusuf",
@@ -161,7 +168,8 @@
       "released": "2022-05-20",
       "mine": true,
       "recorded": false,
-      "hidden": false
+      "hidden": false,
+      "link": "https://ymisdaq.bandcamp.com/album/ziyara-ep-2022"
     },
     {
       "artist": "Cocteau Twins",
@@ -170,6 +178,17 @@
       "mine": false,
       "recorded": false,
       "note": "imagine listening to this as the new year dawned upon you in '86",
+      "hidden": false
+    },
+    {
+      "artist": "Yusuf",
+      "title": "Warm Kingdom",
+      "released": "2019",
+      "format": "EP",
+      "mine": true,
+      "recorded": false,
+      "link": "https://ymisdaq.bandcamp.com/album/warm-kingdom-ep-2019",
+      "note": "",
       "hidden": false
     }
   ]

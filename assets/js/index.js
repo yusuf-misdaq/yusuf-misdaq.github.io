@@ -296,6 +296,13 @@ class Component extends DCLogic {
     const rnd = this.rng(seed);
     for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const tmp = rest[i]; rest[i] = rest[j]; rest[j] = tmp; }
     out.length = 0; out.push(...lead, ...rest);
+    // any item that mentions a release with a link (e.g. his albums on bandcamp) links to it
+    const rl = this.releases().filter(r => r.link && r.title).sort((a, b) => b.title.length - a.title.length);
+    for (const x of out) {
+      if (x.href) continue;
+      const hit = rl.find(r => (x.text || '').toLowerCase().includes(r.title.toLowerCase()));
+      if (hit) { x.href = hit.link; x.target = '_blank'; }
+    }
     return out.map(x => ({ label: x.label, text: x.text, cls: x.cls || (/^(today|tomorrow|this week|next week|this month|opportunity)$/.test(x.label) ? 'tday' : ''), link: !!x.href, plain: !x.href, href: x.href || '#', target: x.target || '_self' }));
   }
   audio() {

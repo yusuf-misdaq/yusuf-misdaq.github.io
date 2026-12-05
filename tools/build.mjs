@@ -18,6 +18,7 @@ try {
 
 const items = [];
 const seen = new Set();
+const key = (t) => String(t).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ''); // 'SHEDARK/MIROSA' and 'SHEDARK / MIROSA' are the same work
 if (fs.existsSync(dir)) {
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
     const raw = fs.readFileSync(dir + '/' + f, 'utf8');
@@ -28,7 +29,7 @@ if (fs.existsSync(dir)) {
     data.slug = slug;
     if (data.year != null) data.year = String(data.year);
     fs.writeFileSync(dir + '/' + slug + '.json', JSON.stringify(data));
-    if (data.title) seen.add(String(data.title).toLowerCase());
+    if (data.title) seen.add(key(data.title));
     if (!data.hidden && data.title) items.push(tile(slug, data));
   }
 } else {
@@ -36,11 +37,11 @@ if (fs.existsSync(dir)) {
   fs.mkdirSync(dir, { recursive: true });
 }
 for (const w of older) {
-  if (seen.has(String(w.title).toLowerCase())) continue;
+  if (seen.has(key(w.title))) continue;
   const slug = w.slug || slugify(w.title);
   if (!fs.existsSync(dir + '/' + slug + '.json')) fs.writeFileSync(dir + '/' + slug + '.json', JSON.stringify(Object.assign({}, w, { slug, blocks: w.blocks || [] })));
   items.push(tile(slug, w));
-  seen.add(String(w.title).toLowerCase());
+  seen.add(key(w.title));
 }
 fs.writeFileSync('content/works.json', JSON.stringify({ items }, null, 2) + '\n');
 console.log('prepared ' + items.length + ' works');

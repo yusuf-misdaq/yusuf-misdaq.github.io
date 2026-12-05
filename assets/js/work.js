@@ -221,7 +221,7 @@ export async function mount(el) {
   } catch (e) {}
   if (work && work.hidden) work = null;
   // previous / next: newest first, matching "newest" on the selected works page
-  const list = (window.CONTENT.works || []).slice().sort((a, b) => (+b.year || 0) - (+a.year || 0) || String(a.title).localeCompare(b.title));
+  const list = (window.CONTENT.works || []).filter((w) => !w.hidden).sort((a, b) => (+b.year || 0) - (+a.year || 0) || String(a.title).localeCompare(b.title));
   const at = list.findIndex((w) => w.slug === slug);
   document.title = work ? work.title.toLowerCase() + ' · yusuf misdaq' : 'yusuf misdaq';
   render(html`<${Work} work=${work} prev=${at > 0 ? list[at - 1] : null} next=${at >= 0 && at < list.length - 1 ? list[at + 1] : null} />`, el);

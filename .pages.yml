@@ -244,6 +244,12 @@ content:
             fields:
               - { name: title, label: Title (optional), type: string }
               - { name: text, label: Poem, type: text }
+              - { name: by, label: "Byline (optional), e.g. By Yusuf Misdaq", type: string }
+              - { name: place, label: "Place and date at the end (optional)", type: string }
+              - name: colour
+                label: Box
+                type: select
+                options: { values: [none, gold, lapis, pink, turquoise] }
           - name: gallery
             label: Gallery
             fields:

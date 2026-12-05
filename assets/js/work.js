@@ -134,7 +134,7 @@ function Block({ b, i }) {
     case 'quote':
       return html`<figure class=${(b.style === 'poster' ? 'w-wide q-poster' : 'w-text q-quiet') + tight}><p>${b.text}</p>${b.by ? html`<figcaption class="q-by">— ${b.by}</figcaption>` : null}</figure>`;
     case 'poem':
-      return html`<div class=${'w-text poem-b' + tight}>${b.title ? html`<h3>${b.title}</h3>` : null}<pre>${b.text}</pre></div>`;
+      return html`<div class=${'w-text poem-b' + (b.colour && b.colour !== 'none' ? ' pbox pc-' + b.colour : '') + tight}>${b.title ? html`<h3>${b.title}</h3>` : null}${b.by ? html`<p class="pmby">${b.by}</p>` : null}<pre>${b.text}</pre>${b.place ? html`<p class="pmplace">${b.place}</p>` : null}</div>`;
     case 'gallery': {
       const imgs = (b.images || []).filter(Boolean);
       if (!imgs.length) return null;

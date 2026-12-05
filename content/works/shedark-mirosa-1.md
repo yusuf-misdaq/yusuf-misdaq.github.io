@@ -56,4 +56,6 @@ blocks:
       Cover photo by Ahmad Bromund
 
       Text overlay: salawat Jawharat al-Kamal
+
+      Alternate cover photo by Michelle Ching
 ---

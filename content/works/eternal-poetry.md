@@ -22,7 +22,14 @@ blocks:
     caption: © Foundation for Spirituality & the Arts
   - type: text
     body: '<p><em>Eternal Poetry</em> was also later debuted at Misdaq’s own space Astralab (2024–2026) alongside a DJ set by Misdaq and a reading of random poems.</p>'
+  - type: gallery
+    style: carousel
+    images:
+      - media/images/eternal-poetry-astralab-flyer.jpg
+      - media/images/eternal-poetry-astralab-1.jpg
+      - media/images/eternal-poetry-astralab-2.jpg
+      - media/images/eternal-poetry-astralab-3.jpg
   - type: image
-    image: media/images/eternal-poetry-astralab-flyer.jpg
+    image: media/images/eternal-poetry-article-july-2022.jpg
     size: text
 ---

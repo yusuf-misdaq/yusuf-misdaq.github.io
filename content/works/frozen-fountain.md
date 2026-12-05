@@ -13,6 +13,7 @@ blocks:
     body: <p><em>Frozen Fountain</em> is an art book consisting of 70 plates of experimental photography &amp; poetry. It is a collaboration between German photographer Harry Nizard &amp; English/Afghan poet Yusuf Misdaq.</p><p>It began in late 2007 and was completed in 2009, with the two artists never having met in person, but sending back ideas, suggestions, refinements and re-tunings over an intense and fruitful period.</p>
   - type: gallery
     style: carousel
+    counter: plate
     images:
       - media/images/frozen-fountain-plate-1.jpg
       - media/images/frozen-fountain-plate-2.jpg

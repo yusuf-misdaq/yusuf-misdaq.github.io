@@ -62,7 +62,7 @@ class Deck extends Component {
     if (e.key === 'ArrowRight') { e.preventDefault(); this.go(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(-1); }
   }
-  render({ images, caption }) {
+  render({ images, caption, word }) {
     const n = images.length, cur = this.state.cur;
     return html`<figure class="w-wide deckwrap">
       <div class="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label=${'plate ' + (cur + 1) + ' of ' + n + '. use the arrow keys or tap to turn'}
@@ -82,7 +82,7 @@ class Deck extends Component {
       </div>
       <div class="dctl">
         <button type="button" aria-label="previous plate" onClick=${() => this.go(-1)}>←</button>
-        <span class="dcount">plate ${cur + 1} / ${n}</span>
+        <span class="dcount">${word ? word + ' ' : ''}${cur + 1} / ${n}</span>
         <button type="button" aria-label="next plate" onClick=${() => this.go(1)}>→</button>
       </div>
       <${Cap} text=${caption} />
@@ -138,7 +138,7 @@ function Block({ b, i }) {
     case 'gallery': {
       const imgs = (b.images || []).filter(Boolean);
       if (!imgs.length) return null;
-      if (b.style === 'carousel') return html`<${Deck} images=${imgs} caption=${b.caption} />`;
+      if (b.style === 'carousel') return html`<${Deck} images=${imgs} caption=${b.caption} word=${b.counter || ''} />`;
       if (b.style === 'triptych') {
         // side by side at one height, each as wide as its own shape; stacked on phones
         const fit = (e) => { const im = e.currentTarget; if (im.naturalWidth) im.style.flexGrow = (im.naturalWidth / im.naturalHeight).toFixed(4); };

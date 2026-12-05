@@ -252,6 +252,7 @@ content:
                 label: Style
                 type: select
                 options: { values: [strip, grid, triptych, carousel] }
+              - { name: counter, label: "Carousel counter word (optional), e.g. plate → plate 2 / 6", type: string }
               - { name: caption, label: Caption, type: string }
           - name: video
             label: Video (YouTube or Vimeo)

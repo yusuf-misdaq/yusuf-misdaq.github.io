@@ -7,7 +7,7 @@ import yaml from 'js-yaml';
 
 const dir = 'content/works';
 const slugify = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'untitled';
-const tile = (slug, d) => ({ slug, title: d.title, form: d.form || 'music', year: d.year != null ? String(d.year) : '', details: d.details || '', line: d.line || '', cover: d.cover || '' });
+const tile = (slug, d) => ({ slug, title: d.title, form: d.form || 'music', year: d.year != null ? String(d.year) : '', details: d.details || '', line: d.line || '', cover: d.cover || '', tags: Array.isArray(d.tags) ? d.tags : [] });
 
 // works saved in the older single list (content/works.json) are kept, so nothing added there is lost
 let older = [];

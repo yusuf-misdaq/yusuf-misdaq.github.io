@@ -3,7 +3,12 @@ import { html, render, Component as PreactComponent } from './vendor/preact-htm.
 import { loadContent, pageProps } from './site.js';
 
 class DCLogic extends PreactComponent {
-  constructor(p) { super(p); this.state = {}; }
+  constructor(p) {
+    super(p);
+    let cat = null;
+    try { cat = new URLSearchParams(location.search).get('cat'); } catch (e) {}
+    this.state = cat ? { cat } : {};
+  }
   render() { const v = Object.assign({ SITE: window.CONTENT, FOOT: window.FOOT_LINKS || {} }, this.renderVals()); return (this.props.part === 'strip' ? tplStrip : tpl)(v); }
 }
 
@@ -202,7 +207,7 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
   }
   works() {
-    return (CONTENT.works || []).filter((w) => !w.hidden && w.title).map((w) => ({ t: w.title, cat: w.form || 'music', y: w.year ? +w.year : null, meta: (w.details || '').replace(/\s+[-–|]\s+/g, ' · '), line: w.line || '', cover: w.cover || '', href: w.slug ? 'work.html?w=' + encodeURIComponent(w.slug) : '#' }));
+    return (CONTENT.works || []).filter((w) => !w.hidden && w.title).map((w) => ({ t: w.title, cat: w.form || 'music', y: w.year ? +w.year : null, meta: (w.details || '').replace(/\s+[-–|]\s+/g, ' · '), line: w.line || '', cover: w.cover || '', href: w.slug ? 'work.html?w=' + encodeURIComponent(w.slug) : '#', tags: Array.isArray(w.tags) ? w.tags : [] }));
   }
   makeBase() {
     const V = {
@@ -325,7 +330,7 @@ class Component extends DCLogic {
       this._fk1 = this.flecks(this._seed + 11, dens);
       this._fk2 = this.flecks(this._seed + 977, dens);
     }
-    let items = cat === 'all' ? this._base.slice() : this._base.filter((w) => w.cat === cat);
+    let items = cat === 'all' ? this._base.slice() : this._base.filter((w) => w.cat === cat || (w.tags || []).includes(cat));
     if (sort !== 'random') {
       const dir = sort === 'oldest' ? 1 : -1;
       items.sort((a, b) => {

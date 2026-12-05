@@ -120,6 +120,12 @@ content:
         type: select
         options:
           values: [music, film, novel, poetry, painting, sculpture, spaces]
+      - name: tags
+        label: Also file under (optional)
+        type: select
+        options:
+          multiple: true
+          values: [music, film, novel, poetry, painting, sculpture, spaces]
       - { name: year, label: Year, type: string }
       - { name: details, label: "Details line, e.g. lp · 19 tracks · 2013", type: string }
       - { name: line, label: One line about it (on the tile and at the top of its page), type: text }

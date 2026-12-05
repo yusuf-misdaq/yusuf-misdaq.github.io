@@ -12,7 +12,7 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 
 /* footer */
 #foot{margin-top:80px}
-#foot .foot{margin:0 !important;border-radius:0;padding:44px 44px calc(100px + env(safe-area-inset-bottom)) !important;color:#F4EBD6;display:flex;flex-direction:column;gap:30px}
+#foot .foot{background:#1E2B55;margin:0 !important;border-radius:0;padding:44px 44px calc(100px + env(safe-area-inset-bottom)) !important;color:#F4EBD6;display:flex;flex-direction:column;gap:30px}
 .fcall{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:27px;letter-spacing:-0.03em;color:#D6B25E;text-transform:lowercase;text-align:center;margin:0}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.07em;text-transform:lowercase}
 .flinks a{color:#E3C47E;text-underline-offset:4px}.flinks a:hover{color:#F4EBD6}

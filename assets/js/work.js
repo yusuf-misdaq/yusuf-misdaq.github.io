@@ -139,7 +139,7 @@ class Work extends Component {
             ${work.details ? html`<p class="wk-meta">${work.details.replace(/\s+[-\u2013|]\s+/g, ' \u00b7 ')}</p>` : null}
             ${work.line ? html`<p class="wk-line">${work.line}</p>` : null}
           </div>
-          ${hasCover ? html`<img class="wk-cover above" src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
+          ${hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
         </section>
         <a class="wk-back" href="works.html">← all selected works</a>
         <div class="blocks">${(work.blocks || []).map((b, i) => html`<${Block} b=${b} i=${i} />`)}</div>

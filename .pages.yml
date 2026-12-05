@@ -124,6 +124,7 @@ content:
       - { name: details, label: "Details line, e.g. lp · 19 tracks · 2013", type: string }
       - { name: line, label: One line about it (on the tile and at the top of its page), type: text }
       - { name: cover, label: Cover image (top of its page; music covers also show on the tile's hover), type: image, options: { path: media/images } }
+      - { name: coverWhole, label: "Show the whole cover on the project page (no square crop)", type: boolean }
       - { name: hidden, label: Hide this work from the site, type: boolean }
       # --- its project page: a stack of blocks, in any order ---
       - name: blocks

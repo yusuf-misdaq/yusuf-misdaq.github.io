@@ -65,7 +65,7 @@ class Contact extends Component {
         ${intro ? html`<p class="ct-intro">${intro}</p>` : null}
         <section class="ct-now lapis">
           <${Flecks} list=${cachedFlecks('ctnow', 1)} />
-          ${currently ? html`<p class="above ct-cur"><span class="ct-tag">currently</span>${currently}</p>` : null}
+          ${currently ? html`<p class="above ct-cur"><span class="ct-tag">yusuf currently:</span>${currently}</p>` : null}
           ${time ? html`<p class="above ct-time">${time}</p>` : null}
         </section>
 

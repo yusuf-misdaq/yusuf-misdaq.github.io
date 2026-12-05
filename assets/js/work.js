@@ -196,7 +196,7 @@ class Work extends Component {
         </section>
         <a class="wk-back" href="works.html">← all selected works</a>
         <div class="blocks">${(work.blocks || []).map((b, i) => html`<${Block} b=${b} i=${i} />`)}</div>
-        <p class="wk-tags"><span class="wk-tl">filed under</span>${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
+        <p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
         <nav class="wk-nav" aria-label="more works">
           ${prev ? html`<a href=${'work.html?w=' + encodeURIComponent(prev.slug)}>← ${prev.title}</a>` : html`<span></span>`}
           ${next ? html`<a href=${'work.html?w=' + encodeURIComponent(next.slug)} style="text-align: right">${next.title} →</a>` : null}

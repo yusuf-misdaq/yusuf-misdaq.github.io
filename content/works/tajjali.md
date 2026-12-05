@@ -1,6 +1,6 @@
 ---
 title: "Tajjali "
-form: spaces
+form: painting
 year: "2023"
 details: painting · woodwork · ai 
 line: 'early ai art experiments met with painting and found wood "un-frames" in

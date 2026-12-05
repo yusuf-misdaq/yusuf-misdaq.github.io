@@ -85,6 +85,14 @@ function Block({ b, i }) {
     case 'gallery': {
       const imgs = (b.images || []).filter(Boolean);
       if (!imgs.length) return null;
+      if (b.style === 'triptych') {
+        // side by side at one height, each as wide as its own shape; stacked on phones
+        const fit = (e) => { const im = e.currentTarget; if (im.naturalWidth) im.style.flexGrow = (im.naturalWidth / im.naturalHeight).toFixed(4); };
+        return html`<figure class=${'w-wide' + tight}>
+          <div class="trip" aria-label="triptych">${imgs.map((src) => html`<img src=${src} alt="" loading="lazy" onLoad=${fit} />`)}</div>
+          <${Cap} text=${b.caption} />
+        </figure>`;
+      }
       return html`<figure class=${(b.style === 'grid' ? 'w-wide' : 'w-full') + tight}>
         <div class=${b.style === 'grid' ? 'grid' : 'strip'} tabindex="0" aria-label="gallery">${imgs.map((src) => html`<img src=${src} alt="" loading="lazy" />`)}</div>
         <${Cap} text=${b.caption} />

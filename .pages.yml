@@ -243,7 +243,7 @@ content:
               - name: style
                 label: Style
                 type: select
-                options: { values: [strip, grid] }
+                options: { values: [strip, grid, triptych] }
               - { name: caption, label: Caption, type: string }
           - name: video
             label: Video (YouTube or Vimeo)

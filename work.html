@@ -168,6 +168,9 @@ a.half:hover .go{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 @media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+.trip{display:flex;gap:10px;align-items:flex-start}
+.trip img{flex:1 1 0;min-width:0;width:0;height:auto;display:block}
+@media (max-width:640px){.trip{flex-direction:column}.trip img{width:100%;flex:none !important}}
 
 /* video */
 .vid{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden;border-radius:2px}

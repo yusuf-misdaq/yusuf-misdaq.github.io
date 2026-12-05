@@ -82,8 +82,8 @@ class Contact extends Component {
                   <label class="ct-dear" for="ct-msg">Dear Yusuf,</label>
                   <textarea id="ct-msg" name="message" required rows="9" placeholder=${(reasons.find((r) => r.key === reason) || {}).prompt || 'write your letter here…'}></textarea>
                   ${(EXTRA[reason] || []).map((x) => html`<label class="ct-f"><span>${x.label}</span><input name=${x.k} type="text" /></label>`)}
-                  <label class="ct-f ct-sign"><span><b>Name</b> ~ accountability and courage, no more anonymity</span><input name="name" type="text" required autocomplete="name" /></label>
-                  <label class="ct-f"><span><b>E-mail</b> ~ if you want a reply</span><input name="email" type="email" autocomplete="email" /></label>
+                  <label class="ct-f ct-sign"><span><b>name</b></span><input name="name" type="text" required autocomplete="name" /></label>
+                  <label class="ct-f"><span><b>e-mail</b></span><input name="email" type="email" autocomplete="email" /></label>
                   <input type="checkbox" name="botcheck" class="ct-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
                   <p class="ct-human">responses will come in human time; please account for human time and the fact that I may not be able to respond to all messages</p>
                   ${error ? html`<p class="ct-err" role="alert">${error}</p>` : null}

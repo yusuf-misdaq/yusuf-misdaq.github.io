@@ -50,4 +50,8 @@ blocks:
       Coming back down to my spirit land
       Coming back to my spirit land
       Frozen in a block of ice...
+  - type: image
+    image: media/images/a163230994810.jpg
+    size: wide
+    caption: album artwork by Omar Misdaq
 ---

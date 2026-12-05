@@ -65,3 +65,10 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 #foot{margin-top:0}
 #foot .foot{padding-bottom:calc(36px + env(safe-area-inset-bottom)) !important}
 }
+
+/* phones: the menu buttons say what they are (home, selected works…); the shifting aliases are for computers only */
+@media (max-width: 760px){
+.mi .poe{display:none !important}
+.mi .real{display:flex !important;opacity:1 !important;color:#E3C47E;font-weight:800;font-size:16px;letter-spacing:-0.03em}
+.mi .gen{display:none !important}
+}

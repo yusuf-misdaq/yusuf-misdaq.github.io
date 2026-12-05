@@ -148,6 +148,7 @@ content:
             label: Poster (your words in the big poster type)
             fields:
               - { name: text, label: Words, type: text }
+              - { name: by, label: "Attribution under the words (optional), e.g. Your Dark Myriads, track 1", type: string }
               - name: colour
                 label: Colour
                 type: select

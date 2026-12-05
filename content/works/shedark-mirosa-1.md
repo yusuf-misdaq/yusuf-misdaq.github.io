@@ -21,12 +21,12 @@ blocks:
       image: media/images/a159664451610.jpg
       focus: center
       title: SHEDARK
-      line: it was rough
+      line: “I don’t want it to go, but they take it away”
     right:
       image: media/images/a411725018310.jpg
       focus: center
       title: MIROSA
-      line: "it will be okay "
+      line: “I shall now attempt to move magically”
   - type: poster
     text: |
       I wanna see if ur serious 
@@ -36,6 +36,7 @@ blocks:
       Yes - You and your beautiful silhouette, 
       Yes, put you inside my warm pyramid, 
       Gave you the key so get rid of it
+    by: Your Dark Myriads, track 1
     colour: pink
     size: medium
     tight: false
@@ -44,6 +45,11 @@ blocks:
     images:
       - media/images/shedark-mirosa-usb-salt.jpg
       - media/images/shedark-mirosa-childhood.jpg
+  - type: poster
+    text: O, Power of this universe, enter my being! O, Power of Love! Enter my being! I can (see You) I know I can (see You).
+    by: Mirosa, track 12
+    colour: pink
+    size: medium
   - type: credits
     text: >-
       Released September 11, 2020

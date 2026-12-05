@@ -123,6 +123,7 @@ figure{margin-top:0;margin-bottom:0}
 .poster.huge .pt{font-size:clamp(56px,11vw,168px)}
 .poster.large .pt{font-size:clamp(40px,7vw,104px)}
 .poster.medium .pt{font-size:clamp(28px,4.4vw,64px)}
+.poster .pby{position:relative;z-index:1;margin:22px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.05em;text-transform:lowercase;opacity:.85}
 .poster.c-lapis,.poster.c-ink{background:var(--ink);color:var(--ground)}
 .poster.c-pink{background:var(--pink);color:var(--ink)}
 .poster.c-gold{background:var(--gold);color:var(--ink)}
@@ -216,11 +217,11 @@ a.half:hover .go{opacity:1}
 .credits pre{margin:0;white-space:pre-wrap;columns:2 260px;column-gap:40px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;line-height:1.7;letter-spacing:-0.05em;color:var(--ochre);text-transform:lowercase}
 
 /* previous / next */
-.wk-tags{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:96px 0 0;padding-top:22px;border-top:1px solid rgba(30,43,85,.18);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase}
+.wk-tags{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:22px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase}
 .wk-tl{color:var(--ochre);margin-right:6px}
 .wk-tags a{color:var(--ink);text-decoration:none;padding:3px 10px;border:1.5px solid var(--ink);border-radius:999px;transition:background .2s,color .2s}
 .wk-tags a:hover{background:var(--ink);color:var(--gold2)}
-.wk-nav{display:flex;justify-content:space-between;gap:16px;margin-top:22px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.07em;text-transform:lowercase}
+.wk-nav{display:flex;justify-content:space-between;gap:16px;margin-top:96px;padding-top:22px;border-top:1px solid rgba(30,43,85,.18);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.07em;text-transform:lowercase}
 .wk-nav a{color:var(--ink);text-underline-offset:4px;max-width:45%}
 .wk-missing{margin:120px auto;text-align:center;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-size:22px;text-transform:lowercase}
 @media (max-width:760px){.wk-hero{grid-template-columns:1fr;padding:32px 24px}.wk-cover{width:100%;max-width:420px;transform:none}.blocks{gap:48px;margin-top:48px}.prose img{width:100%;margin:1.2em 0}.page{padding:0 16px}.page > .foot{margin-left:-16px;margin-right:-16px}.w-full .cap{padding:0 16px}}

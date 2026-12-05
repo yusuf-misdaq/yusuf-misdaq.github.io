@@ -2,7 +2,7 @@
 title: Ziyara EP
 form: music
 year: "2022"
-details: electronic · hip-hop · afghanistan
+details: electronic · hip-hop · afghanistan · 2022
 line: a three part movement of water through music
 cover: media/images/a163230994810.jpg
 hidden: false
@@ -12,7 +12,7 @@ blocks:
     size: wide
   - type: text
     dropcap: true
-    body: '<p>Written and produced shortly after the return of the Taliban to Afghanistan, but encompassing broader themes of homeland, diaspora and a meditation on the root emotion, separation, seen through political, human and spiritual lenses (on tracks 1, 2 and 3 respectively).</p><p>Water.</p>'
+    body: '<p>Written and produced shortly after the return of the Taliban to Afghanistan, but encompassing broader themes of homeland and diaspora. A meditation on the root emotion associated with separation, both in politics, in human love &amp; spirituality (i.e. the separation and reunion of creature / creator) - tracks 1, 2 and 3 respectively.</p><p>Water.</p>'
   - type: links
     items:
       - label: listen on bandcamp

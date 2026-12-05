@@ -170,6 +170,15 @@ function Block({ b, i }) {
     case 'divider':
       if (b.style === 'band') return html`<div class="w-full lapisband"><${Flecks} list=${cachedFlecks('band' + i, 0.8)} /></div>`;
       return html`<div class="divider" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#1E2B55" stroke-width="3"></circle><circle cx="22" cy="22" r="7" fill="#D6B25E"></circle></svg></div>`;
+    case 'verse': {
+      // a long verse kept compact: two balanced centred columns on wide screens; on phones the lines run on, split by small marks
+      const lines = String(b.text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return null;
+      return html`<figure class=${'w-wide verse v-' + (b.colour || 'turquoise') + tight}>
+        <div class="vlines">${lines.map((l, k) => html`<span class="vl">${l}</span>${k < lines.length - 1 ? html`<span class="vsep" aria-hidden="true"> / </span>` : null}`)}</div>
+        ${b.by ? html`<figcaption class="vby">— ${b.by}</figcaption>` : null}
+      </figure>`;
+    }
     case 'credits':
       return html`<div class=${'w-text credits' + tight}><pre>${b.text}</pre></div>`;
     default:

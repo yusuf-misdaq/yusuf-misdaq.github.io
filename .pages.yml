@@ -304,6 +304,16 @@ content:
                 label: Style
                 type: select
                 options: { values: [glyph, band] }
+          - name: verse
+            label: Verse (a long poem or lyric kept compact, in two centred columns)
+            fields:
+              - { name: text, label: "Lines (one per line)", type: text }
+              - { name: by, label: "Attribution (optional), e.g. Ziyara, track 1", type: string }
+              - name: colour
+                label: Colour
+                type: select
+                options: { values: [turquoise, pink, lapis, cream] }
+              - { name: tight, label: Sit closer to the block above, type: boolean }
           - name: credits
             label: Credits
             fields:

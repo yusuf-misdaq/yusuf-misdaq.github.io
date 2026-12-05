@@ -1,5 +1,5 @@
 ---
-title: Ziara EP
+title: Ziyara EP
 form: music
 year: "2022"
 details: electronic · hip-hop · afghanistan
@@ -8,7 +8,46 @@ cover: media/images/a163230994810.jpg
 hidden: false
 blocks:
   - type: text
-    body: <p>written and produced shortly after the return of the taliban to
-      afghanistan but encompassing broader themes of homeland, disasporic</p>
-    dropcap: false
+    dropcap: true
+    body: '<p>Written and produced shortly after the return of the Taliban to Afghanistan, but encompassing broader themes of homeland, diaspora and a meditation on the root emotion, separation, seen through political, human and spiritual lenses (on tracks 1, 2 and 3 respectively).</p><p>Water.</p>'
+  - type: links
+    items:
+      - label: listen on bandcamp
+        url: https://ymisdaq.bandcamp.com/album/ziyara-ep-2022
+  - type: verse
+    colour: turquoise
+    by: Ziyara, track 1
+    text: |-
+      I gone from the ocean of power
+      To the embryonic fluid
+      I flew into the first tears
+      Out into a world of rainy years
+      And drops
+      And falls
+      Gotas de lluvia
+      雨を降れ
+      I spit words to the whitecaps of my origin
+      I pray
+      While my jewels get washed in
+      The foam of the waves
+      Somewhere, my young heart
+      Fell off a waterfall
+      I woke up early one day, a man
+      Dewdrops fresh-formed on the flowertops
+      I cried salty tears, a second time
+      ~While they were wasting time
+      Looking for Martian water
+      and Evian springs ~
+      I was spitting rhymes
+      Making babies with semen and blue ink
+      Lapis drinks, with crystal glasses
+      filled up from the aqua sink
+      Writing lines that turn into dark bubbles
+      I sweat for years
+      Finding more trouble 'til I get to taste
+      The zam-zam of Abraham
+      And make a second go-round
+      Coming back down to my spirit land
+      Coming back to my spirit land
+      Frozen in a block of ice...
 ---

@@ -407,6 +407,31 @@ content:
           - { name: text, label: Bio text, type: rich-text, options: { format: html, path: media/images } }
           - { name: hidden, label: Hide this version, type: boolean }
 
+  - name: contact
+    label: Contact
+    type: file
+    path: content/contact.json
+    format: json
+    fields:
+      - { name: intro, label: "Opening line above everything (optional)", type: text }
+      - { name: currently, label: "Currently (shown in the blue box: what you're doing, how fast you reply, open for commissions…)", type: text }
+      - name: reasons
+        label: "What brings you here? (the choices, in order)"
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+        fields:
+          - { name: label, label: Choice, type: string, required: true }
+          - { name: prompt, label: "Faint hint inside the letter (optional)", type: string }
+          - { name: key, label: "Code (leave as is; commission / press / collaboration add extra fields)", type: string }
+          - { name: hidden, label: Hide this choice, type: boolean }
+      - name: elsewhere
+        label: "Elsewhere links at the bottom"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: url, label: Link, type: string, required: true }
+
   - name: settings
     label: Site settings
     type: file

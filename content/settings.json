@@ -2,7 +2,7 @@
   "links": {
     "bandcamp": "https://ymisdaq.bandcamp.com",
     "instagram": "",
-    "contact": ""
+    "contact": "contact.html"
   },
   "menu": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "label": "contact",
-      "link": "",
+      "link": "contact.html",
       "names": [
         "inroad circles",
         "to humans",

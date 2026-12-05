@@ -19,8 +19,9 @@ blocks:
     by: By Yusuf Misdaq
     place: Benghazi, Libya, March 2011
     text: |-
-      The sun has downed on an ever living
+      The sun has downed on an ever-living
       And freshly breathing Egypt.
+
       We drive the waves
       My long hair dangling into sight from wind of window.
       As the blue ocean
@@ -51,7 +52,6 @@ blocks:
       fairest ritual
       of interplay
       and janissary swings
-
       Don’t flap your wings or
       Turn on your things
       Just drive on and in the night
@@ -80,12 +80,14 @@ blocks:
       Dust is falling
       Dots are falling
       Love is calling.
+
       Say the beautiful words of LIFE
       And say them empty or full or
       Fried or alive it makes no difference to the
       Air out there
       Which can only help and support your
       Sturdying frame.
+
       Don’t hold back your ANYTHING In a box
       Marked with your name
       Engraved in ego-steel.

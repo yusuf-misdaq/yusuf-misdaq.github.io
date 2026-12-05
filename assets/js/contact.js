@@ -73,13 +73,14 @@ class Contact extends Component {
           ? html`<section class="ct-done"><p class="ct-done-1">your letter is on its way.</p><p class="ct-done-2">thank you. it will be read in human time.</p><button type="button" class="ct-again" onClick=${() => this.setState({ sent: false, reason: null })}>write another</button></section>`
           : html`<section class="ct-ask">
             <h2 class="ct-q">what brings you here?</h2>
+            <p class="ct-sub">choose one if it fits, then write below.</p>
             <div class="ct-reasons" role="group" aria-label="what brings you here">
               ${reasons.map((r) => html`<button type="button" class=${'ct-r' + (reason === r.key ? ' on' : '')} aria-pressed=${reason === r.key ? 'true' : 'false'} onClick=${() => this.setState({ reason: r.key })}>${r.label}</button>`)}
             </div>
-            ${reason
+            ${true
               ? html`<form class="ct-letter" onSubmit=${(e) => this.send(e)}>
                   <label class="ct-dear" for="ct-msg">Dear Yusuf,</label>
-                  <textarea id="ct-msg" name="message" required rows="9" placeholder=${(reasons.find((r) => r.key === reason) || {}).prompt || ''}></textarea>
+                  <textarea id="ct-msg" name="message" required rows="9" placeholder=${(reasons.find((r) => r.key === reason) || {}).prompt || 'write your letter here…'}></textarea>
                   ${(EXTRA[reason] || []).map((x) => html`<label class="ct-f"><span>${x.label}</span><input name=${x.k} type="text" /></label>`)}
                   <label class="ct-f ct-sign"><span><b>Name</b> ~ accountability and courage, no more anonymity</span><input name="name" type="text" required autocomplete="name" /></label>
                   <label class="ct-f"><span><b>E-mail</b> ~ if you want a reply</span><input name="email" type="email" autocomplete="email" /></label>

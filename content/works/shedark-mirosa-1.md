@@ -28,14 +28,7 @@ blocks:
       title: MIROSA
       line: “I shall now attempt to move magically”
   - type: poster
-    text: |
-      I wanna see if ur serious 
-      Just want to see you if you're serious, 
-      Yes, wanna be with you for these periods, 
-      Yes, wanna stare into your myriads, 
-      Yes - You and your beautiful silhouette, 
-      Yes, put you inside my warm pyramid, 
-      Gave you the key so get rid of it
+    text: "i wanna see if ur serious just want to see you if ur serious, yes, wanna be with you for these periods, yes, wanna stare into your myriads, yes - you and your beautiful silhouette, yes, put you inside my warm pyramid, gave you the key so get rid of it..."
     by: Your Dark Myriads, track 1
     colour: pink
     size: medium

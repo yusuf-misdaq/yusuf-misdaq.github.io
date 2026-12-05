@@ -19,6 +19,7 @@ blocks:
         url: https://ymisdaq.bandcamp.com/album/ziyara-ep-2022
   - type: verse
     colour: turquoise
+    frame: woodblock
     by: Ziyara, track 1
     text: |-
       I gone from the ocean of power

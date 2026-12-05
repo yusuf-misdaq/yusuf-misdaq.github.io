@@ -174,7 +174,7 @@ function Block({ b, i }) {
       // a long verse kept compact: two balanced centred columns on wide screens; on phones the lines run on, split by small marks
       const lines = String(b.text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       if (!lines.length) return null;
-      return html`<figure class=${'w-wide verse v-' + (b.colour || 'turquoise') + tight}>
+      return html`<figure class=${'w-wide verse v-' + (b.colour || 'turquoise') + (b.frame === 'woodblock' ? ' f-wood' : '') + tight}>
         <div class="vlines">${lines.map((l, k) => html`<span class="vl">${l}</span>${k < lines.length - 1 ? html`<span class="vsep" aria-hidden="true"> / </span>` : null}`)}</div>
         ${b.by ? html`<figcaption class="vby">— ${b.by}</figcaption>` : null}
       </figure>`;

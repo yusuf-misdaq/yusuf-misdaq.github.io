@@ -313,6 +313,10 @@ content:
                 label: Colour
                 type: select
                 options: { values: [turquoise, pink, lapis, cream] }
+              - name: frame
+                label: Frame
+                type: select
+                options: { values: [none, woodblock] }
               - { name: tight, label: Sit closer to the block above, type: boolean }
           - name: credits
             label: Credits

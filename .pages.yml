@@ -424,13 +424,6 @@ content:
           - { name: prompt, label: "Faint hint inside the letter (optional)", type: string }
           - { name: key, label: "Code (leave as is; commission / press / collaboration add extra fields)", type: string }
           - { name: hidden, label: Hide this choice, type: boolean }
-      - name: elsewhere
-        label: "Elsewhere links at the bottom"
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Label, type: string, required: true }
-          - { name: url, label: Link, type: string, required: true }
 
   - name: settings
     label: Site settings

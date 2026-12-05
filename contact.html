@@ -215,8 +215,12 @@ a.half:hover .go{opacity:1}
 .ct-time{margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase;color:var(--gold2)}
 .ct-q{margin:0 0 18px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:clamp(30px,5vw,44px);line-height:1;letter-spacing:-0.045em;text-transform:lowercase}
 .ct-sub{margin:-6px 0 16px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;color:var(--ochre)}
-.ct-reasons{display:flex;flex-wrap:wrap;gap:10px}
-.ct-r{all:unset;cursor:pointer;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.05em;text-transform:lowercase;color:var(--ink);transition:background .25s,color .25s}
+.ct-reasons{display:flex;flex-wrap:wrap;gap:8px}
+/* no footer on this page; leave room above the music strip */
+#foot{display:none}
+#app{padding-bottom:90px}
+@media (max-width:760px){#app{padding-bottom:0}}
+.ct-r{all:unset;cursor:pointer;padding:10px 14px;border:2px solid var(--ink);border-radius:999px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.05em;text-transform:lowercase;color:var(--ink);transition:background .25s,color .25s}
 .ct-r:hover{background:var(--panel)}
 .ct-r.on{background:var(--ink);color:var(--gold2)}
 .ct-r:focus-visible{outline:2px solid var(--gold);outline-offset:3px}

@@ -2,14 +2,30 @@
   "intro": "",
   "currently": "building a new home for my work on the web, and HIRA on the hill.",
   "reasons": [
-    { "key": "commission", "label": "a commission or booking", "prompt": "what do you have in mind?", "hidden": false },
-    { "key": "press", "label": "press or an interview", "prompt": "tell me about the piece.", "hidden": false },
-    { "key": "collaboration", "label": "a collaboration", "prompt": "what would we make together?", "hidden": false },
-    { "key": "hira", "label": "HIRA", "prompt": "visiting, helping, building…", "hidden": false },
-    { "key": "hello", "label": "just to say something", "prompt": "", "hidden": false }
+    {
+      "key": "commission",
+      "label": "a commission or booking",
+      "prompt": "",
+      "hidden": false
+    },
+    {
+      "key": "press",
+      "label": "press or an interview",
+      "prompt": "",
+      "hidden": false
+    },
+    {
+      "key": "collaboration",
+      "label": "a collaboration",
+      "prompt": "",
+      "hidden": false
+    },
+    {
+      "key": "misc",
+      "label": "misc.",
+      "prompt": "",
+      "hidden": false
+    }
   ],
-  "elsewhere": [
-    { "label": "bandcamp", "url": "https://ymisdaq.bandcamp.com" },
-    { "label": "eternal poetry", "url": "https://eternal.yusufmisdaq.com" }
-  ]
+  "elsewhere": []
 }

@@ -7,6 +7,9 @@ line: a three part movement of water through music
 cover: media/images/a163230994810.jpg
 hidden: false
 blocks:
+  - type: video
+    url: https://www.youtube.com/watch?v=XlptQA_C2CE
+    size: wide
   - type: text
     dropcap: true
     body: '<p>Written and produced shortly after the return of the Taliban to Afghanistan, but encompassing broader themes of homeland, diaspora and a meditation on the root emotion, separation, seen through political, human and spiritual lenses (on tracks 1, 2 and 3 respectively).</p><p>Water.</p>'
@@ -54,4 +57,7 @@ blocks:
     image: media/images/a163230994810.jpg
     size: wide
     caption: album artwork by Omar Misdaq
+  - type: video
+    url: https://youtu.be/btMZIFtbxRg
+    size: wide
 ---

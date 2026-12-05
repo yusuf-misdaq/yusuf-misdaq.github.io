@@ -70,7 +70,7 @@ class Contact extends Component {
         </section>
 
         ${sent
-          ? html`<section class="ct-done"><p class="ct-done-1">your letter is on its way.</p><p class="ct-done-2">thank you. it will be read in human time.</p><button type="button" class="ct-again" onClick=${() => this.setState({ sent: false, reason: null })}>write another</button></section>`
+          ? html`<section class="ct-done"><p class="ct-done-1">your letter is on its way.</p><p class="ct-done-2">thank you. it will be read in human time.</p></section>`
           : html`<section class="ct-ask">
             <h2 class="ct-q">what brings you here?</h2>
             <p class="ct-sub">choose one if it fits, then write below.</p>

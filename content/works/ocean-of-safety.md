@@ -25,7 +25,7 @@ blocks:
   - type: image
     image: media/images/ocean-of-safety-fairfax-county-times-2014.jpg
     size: text
-    caption: Fairfax County Times, Arts Section, November 2014
+    caption: Fairfax County Times, Arts Section, October 2014
   - type: text
     body: <h2 class="tc">Previous Screenings</h2><ul><li>October – December 2014 · McLean, VA · multiple home screenings</li><li>January 3rd 2015 · Silver Spring, MD · Sufi community gathering / home screening</li><li>February 2015 · Leesburg, VA · home screening</li><li>April 29th 2015 · New York Public Library @ 42nd St, NYC · private screening</li><li>August 2015 · Honolulu, Hawai’i · home screening</li><li>October 16th 2015 · The New School, Manhattan, NYC · academic class screening</li><li>October 16th 2015 · Harlem, NYC · home screening</li><li>February 16th 2016 · Honolulu, Hawai’i · home screening</li><li>March 8th 2018 · SOAS University of London, UK · academic class screening</li><li>December 21st 2019 · Celebration Center, Falls Church, VA · public screening</li><li>Spring 2023 · Foundation for Spirituality &amp; the Arts, Charleston, SC · public screening</li></ul>
   - type: image

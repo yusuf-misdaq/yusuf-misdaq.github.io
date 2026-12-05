@@ -38,6 +38,58 @@ class Video extends Component {
   }
 }
 
+// a deck of plates you flip through: tap or drag the top one, arrows, or the keyboard. loops round.
+class Deck extends Component {
+  constructor(p) {
+    super(p);
+    this.state = { cur: 0 };
+    const n = p.images.length;
+    this.tilt = Array.from({ length: n }, (_, i) => (i === 0 ? 0 : ((i % 2 ? 1 : -1) * (1.2 + Math.random() * 2.6))));
+  }
+  go(d) {
+    const n = this.props.images.length;
+    this.setState({ cur: (this.state.cur + d + n) % n, dir: d });
+  }
+  down(e) { this.x0 = e.clientX; this.t0 = Date.now(); }
+  up(e) {
+    if (this.x0 == null) return;
+    const dx = e.clientX - this.x0; this.x0 = null;
+    if (Math.abs(dx) > 40) return this.go(dx < 0 ? 1 : -1);
+    const r = e.currentTarget.getBoundingClientRect();
+    this.go(e.clientX < r.left + r.width * 0.3 ? -1 : 1);
+  }
+  key(e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); this.go(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(-1); }
+  }
+  render({ images, caption }) {
+    const n = images.length, cur = this.state.cur;
+    return html`<figure class="w-wide deckwrap">
+      <div class="deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label=${'plate ' + (cur + 1) + ' of ' + n + '. use the arrow keys or tap to turn'}
+        onPointerDown=${(e) => this.down(e)} onPointerUp=${(e) => this.up(e)} onPointerCancel=${() => { this.x0 = null; }} onKeyDown=${(e) => this.key(e)}>
+        ${images.map((src, i) => {
+          let d = (i - cur + n) % n; // 0 = on top, 1, 2 … underneath
+          const gone = d === n - 1 && n > 2; // the one just turned away
+          const t = this.tilt[i];
+          let tf, z, op = 1;
+          if (d === 0) { tf = 'translate(0,0) rotate(' + (t * 0.35).toFixed(2) + 'deg)'; z = n + 1; }
+          else if (gone) { tf = 'translate(-118%, 4%) rotate(-14deg)'; z = n + 2; op = 0; }
+          else { const k = Math.min(d, 3); tf = 'translate(' + (k * 12) + 'px,' + (k * -9) + 'px) rotate(' + t.toFixed(2) + 'deg) scale(' + (1 - k * 0.035).toFixed(3) + ')'; z = n - d; op = d > 3 ? 0 : 1; }
+          return html`<div class=${'dcard' + (d === 0 ? ' top' : '')} style=${'transform:' + tf + ';z-index:' + z + ';opacity:' + op} aria-hidden=${d === 0 ? 'false' : 'true'}>
+            <img src=${src} alt=${d === 0 ? 'plate ' + (i + 1) : ''} loading=${i < 3 ? 'eager' : 'lazy'} draggable="false" />
+          </div>`;
+        })}
+      </div>
+      <div class="dctl">
+        <button type="button" aria-label="previous plate" onClick=${() => this.go(-1)}>←</button>
+        <span class="dcount">plate ${cur + 1} / ${n}</span>
+        <button type="button" aria-label="next plate" onClick=${() => this.go(1)}>→</button>
+      </div>
+      <${Cap} text=${caption} />
+    </figure>`;
+  }
+}
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -85,6 +137,7 @@ function Block({ b, i }) {
     case 'gallery': {
       const imgs = (b.images || []).filter(Boolean);
       if (!imgs.length) return null;
+      if (b.style === 'carousel') return html`<${Deck} images=${imgs} caption=${b.caption} />`;
       if (b.style === 'triptych') {
         // side by side at one height, each as wide as its own shape; stacked on phones
         const fit = (e) => { const im = e.currentTarget; if (im.naturalWidth) im.style.flexGrow = (im.naturalWidth / im.naturalHeight).toFixed(4); };

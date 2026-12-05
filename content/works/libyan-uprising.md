@@ -82,7 +82,6 @@ blocks:
       Love is calling.
       Say the beautiful words of LIFE
       And say them empty or full or
-
       Fried or alive it makes no difference to the
       Air out there
       Which can only help and support your
@@ -94,6 +93,7 @@ blocks:
       Be glass and make
       Babies of
       Frankincense.
+
       If there is life in clouds
       And life in wood
       Then there is life in you.

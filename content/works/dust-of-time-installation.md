@@ -1,6 +1,6 @@
 ---
 title: "Dust of Time "
-form: spaces
+form: space
 year: "2019"
 details: "installation · sculpture of light, silk, & glass · glendale public
   library, la "

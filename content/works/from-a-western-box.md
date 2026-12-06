@@ -4,7 +4,7 @@ form: music
 year: '2004'
 details: lp · nefisa uk · 2004
 line: debut lp. instrumental hip-hop from the war-on-terror years.
-cover: ''
+cover: media/images/from-a-western-box-cover.jpg
 hidden: false
 blocks:
   - type: links

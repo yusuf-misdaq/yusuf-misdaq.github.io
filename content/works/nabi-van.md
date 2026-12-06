@@ -1,6 +1,6 @@
 ---
 title: Nabi Van
-form: spaces
+form: space
 year: '2022'
 details: van life · a moving library, office, kitchen and sleeping space · 2020–2022
 line: a Dodge Ram ProMaster 2500, transformed into a wooden wonderland during COVID time.

@@ -4,7 +4,7 @@ form: music
 year: '2019'
 details: ep · 2019
 line: released december 27, 2019, the same day as dust of time.
-cover: ''
+cover: media/images/warm-kingdom-cover.jpg
 hidden: false
 blocks:
   - type: links

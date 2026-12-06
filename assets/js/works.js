@@ -56,6 +56,7 @@ ${(v.sorts || []).map((c) => html`
 
 <div class="totem ${v.tidyCls}">
 <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false"><defs><filter id="boil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1" result="n"><animate attributeName="seed" values="1;5;9;3" dur="0.44s" calcMode="discrete" repeatCount="indefinite"></animate></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="boilHard" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="2" seed="2" result="n2"><animate attributeName="seed" values="2;8;4;11;6" dur="0.5s" calcMode="discrete" repeatCount="indefinite"></animate></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n2" scale="6" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><clipPath id="planetClip"><circle cx="60" cy="60" r="36"></circle></clipPath><clipPath id="mtnClip"><rect x="0" y="0" width="120" height="100"></rect></clipPath></defs></svg>
+${!(v.cards || []).length ? html`<p class="wk-empty">talks, interviews and lectures will gather here.</p>` : null}
 ${(v.cards || []).map((it) => html`
 <div class="slot" style="margin-top: ${it.gap}px">
 ${(it.hasG) ? html`
@@ -217,7 +218,7 @@ class Component extends DCLogic {
       poetry: ['notebook'],
       painting: ['canvas', 'frame'],
       sculpture: ['clay', 'vessel'],
-      spaces: ['rug', 'cushion'],
+      space: ['rug', 'cushion'],
       talk: ['notebook']
     };
     const T = ['#A9583A', '#7A3E3E', '#5F6B4E', '#8E6B2E', '#2E4A8C', '#6B5A3A', '#9B5A55', '#3E5560'];
@@ -325,7 +326,7 @@ class Component extends DCLogic {
       else { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; }
     }
     const s = this.state || {};
-    const cat = s.cat || 'all';
+    const cat = s.cat === 'spaces' ? 'space' : (s.cat || 'all');
     // 'all' starts random; a single category starts newest first
     const sort = s.sort || (cat === 'all' ? 'random' : 'newest');
     const ink = this.props.ink ?? '#1E2B55';
@@ -349,8 +350,7 @@ class Component extends DCLogic {
         return dir * (a.y - b.y);
       });
     }
-    // a category only shows once it has at least one work in it
-    const forms = ['all', 'music', 'film', 'novel', 'poetry', 'painting', 'sculpture', 'spaces', 'talk'].filter((c) => c === 'all' || c === cat || this._base.some((w) => w.cat === c || (w.tags || []).includes(c)));
+    const forms = ['all', 'music', 'film', 'novel', 'poetry', 'painting', 'sculpture', 'space', 'talk'];
     const cats = forms.map((c) => ({
       label: c,
       on: c === cat ? 'tx-on' : '',

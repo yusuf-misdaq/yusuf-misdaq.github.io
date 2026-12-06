@@ -1,6 +1,6 @@
 ---
 title: HIRA
-form: spaces
+form: space
 year: "2026"
 details: outdoor art space · san fernando, los angeles · 2026 (ongoing)
 line: a ¼ acre of mystery above the foothills, 25 minutes from l.a.

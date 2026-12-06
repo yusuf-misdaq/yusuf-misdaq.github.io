@@ -6,5 +6,9 @@ details: lp · nefisa uk · 2004
 line: debut lp. instrumental hip-hop from the war-on-terror years.
 cover: ''
 hidden: false
-blocks: []
+blocks:
+  - type: links
+    items:
+      - label: listen on bandcamp
+        url: https://ymisdaq.bandcamp.com/album/from-a-western-box-2004
 ---

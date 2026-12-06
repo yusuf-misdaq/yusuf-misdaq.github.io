@@ -86,8 +86,8 @@ blocks:
     style: glyph
   - type: links
     items:
-      - label: bandcamp
-        url: https://bandcamp.com
+      - label: listen on bandcamp
+        url: https://ymisdaq.bandcamp.com/album/if-you-ask-me-yes-2013
       - label: spotify
         url: https://spotify.com
       - label: buy the vinyl

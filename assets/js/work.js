@@ -111,15 +111,26 @@ class HalfVideo extends Component {
 
 // lines that start misted and come into focus when they scroll into view
 class Mist extends Component {
+  // checked on every scroll (not an observer), so it behaves the same on every phone and browser:
+  // clear while the lyric's middle is within the central part of the screen, misted otherwise
   componentDidMount() {
     const el = this.base;
-    let reduce = false;
-    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('clear'); return; }
-    this.io = new IntersectionObserver((es) => es.forEach((x) => { el.classList.toggle('clear', x.isIntersecting); }), { rootMargin: '-12% 0px -18% 0px' });
-    this.io.observe(el);
+    let queued = false;
+    this.check = () => {
+      queued = false;
+      const r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+      const mid = r.top + r.height / 2;
+      el.classList.toggle('clear', mid > h * 0.12 && mid < h * 0.8);
+    };
+    this.onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(this.check); } };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.check();
   }
-  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+  }
   render({ text }) { return html`<p class="mist">“${text}”</p>`; }
 }
 

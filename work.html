@@ -119,7 +119,7 @@ figure{margin-top:0;margin-bottom:0}
 
 /* poster */
 .poster{position:relative;overflow:hidden;border-radius:2px;padding:clamp(28px,4vw,52px) clamp(24px,4vw,48px)}
-.poster .pt{position:relative;z-index:1;margin:0;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;letter-spacing:-0.05em;line-height:.9;text-transform:lowercase;text-align:left;overflow-wrap:anywhere}
+.poster .pt{position:relative;z-index:1;margin:0;white-space:pre-line;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;letter-spacing:-0.05em;line-height:.9;text-transform:lowercase;text-align:left;overflow-wrap:anywhere}
 .poster.huge .pt{font-size:clamp(56px,11vw,168px)}
 .poster.large .pt{font-size:clamp(40px,7vw,104px)}
 .poster.medium .pt{font-size:clamp(28px,4.4vw,64px)}
@@ -203,6 +203,16 @@ a.half:hover .go{opacity:1}
 .vsep{display:none}
 .vby{margin:28px 0 0;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.05em;text-transform:lowercase;opacity:.9}
 @media (max-width:640px){.vlines{column-count:1;text-align:center;line-height:1.7}.vl{display:inline}.vsep{display:inline;opacity:.55;font-style:normal}}
+.hvid{position:relative;width:100%;max-width:440px;aspect-ratio:16/9;margin-bottom:26px;background:var(--ink);overflow:hidden}
+.hvid button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.hvid img{width:100%;height:100%;max-width:none;margin:0;object-fit:cover;display:block}
+.hvid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}
+.hvid button:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.hvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* poster that breathes between pink and gold */
+.poster.c-pinkgold{color:var(--ink);background:var(--pink);animation:pinkgold 4s ease-in-out infinite}
+@keyframes pinkgold{0%,40%{background:var(--pink)}50%,90%{background:var(--gold)}100%{background:var(--pink)}}
+@media (prefers-reduced-motion: reduce){.poster.c-pinkgold{animation:none}}
 .trip{display:flex;gap:10px;align-items:flex-start}
 .trip img{flex:1 1 0;min-width:0;width:0;height:auto;display:block}
 @media (max-width:640px){.trip{flex-direction:column}.trip img{width:100%;flex:none !important}}

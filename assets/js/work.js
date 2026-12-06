@@ -90,6 +90,19 @@ class Deck extends Component {
   }
 }
 
+// a video inside half of a split block: its thumbnail first, the player after a press
+class HalfVideo extends Component {
+  render({ url, title }) {
+    const src = videoSource(url);
+    return html`<div class="above hvid">${this.state.on
+      ? html`<iframe src=${src.embed} title=${title || 'video'} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+      : html`<button type="button" aria-label=${'play video' + (title ? ': ' + title : '')} onClick=${() => this.setState({ on: true })}>
+          ${src.thumb ? html`<img src=${src.thumb} alt="" loading="lazy" />` : null}
+          <span class="play"><svg width="24" height="24" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg></span>
+        </button>`}</div>`;
+  }
+}
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -124,10 +137,11 @@ function Block({ b, i }) {
       const half = (h, side) => {
         if (!h) return html`<div></div>`;
         const inner = html`${panel === 'lapis' ? html`<${Flecks} list=${cachedFlecks('split' + i + side, 0.9)} />` : null}
-          ${h.image ? html`<img class=${'above s-' + shape} src=${h.image} alt=${h.title || ''} loading="lazy" style=${'object-position: ' + (focus[h.focus] || 'center')} />` : null}
-          <h3 class="above">${h.title}</h3>${h.line ? html`<p class="above">${h.line}</p>` : null}${h.link ? html`<span class="go above">${h.linkText || 'more'} →</span>` : null}`;
+          ${h.video && videoSource(h.video) ? html`<${HalfVideo} url=${h.video} title=${h.title} />`
+            : h.image ? html`<img class=${'above s-' + shape} src=${h.image} alt=${h.title || ''} loading="lazy" style=${'object-position: ' + (focus[h.focus] || 'center')} />` : null}
+          ${h.title ? html`<h3 class="above">${h.title}</h3>` : null}${h.line ? html`<p class="above">${h.line}</p>` : null}${h.link ? html`<span class="go above">${h.linkText || 'more'} →</span>` : null}`;
         const cls = 'half p-' + panel + ' t-' + text;
-        return h.link ? html`<a class=${cls} href=${h.link}>${inner}</a>` : html`<div class=${cls}>${inner}</div>`;
+        return h.link && !h.video ? html`<a class=${cls} href=${h.link}>${inner}</a>` : html`<div class=${cls}>${inner}</div>`;
       };
       return html`<div class=${'w-wide split' + tight}>${half(b.left, 'l')}${half(b.right, 'r')}</div>`;
     }

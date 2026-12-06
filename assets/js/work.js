@@ -196,8 +196,8 @@ function Block({ b, i }) {
       if (!b.file) return null;
       return html`<figure class=${width(b.size, 'wide') + ' clip' + tight}><video src=${b.file} autoplay muted loop playsinline preload="metadata"></video><${Cap} text=${b.caption} /></figure>`;
     case 'audio':
-      if (!b.file) return null;
-      return html`<div class=${'w-text' + tight}><div class="aud"><span>${b.title}</span><audio src=${b.file} controls preload="none"></audio></div></div>`;
+      if (!b.file && !b.url) return null;
+      return html`<div class=${'w-text' + tight}><div class="aud"><span>${b.title}</span><audio src=${b.file || b.url} controls preload="none"></audio></div></div>`;
     case 'links':
       return html`<nav class=${'w-wide links' + tight} aria-label="links">${(b.items || []).filter((l) => l && l.url).map((l) => html`<a href=${l.url} target=${/^https?:/.test(l.url) ? '_blank' : '_self'} rel="noopener">${l.label || l.url}</a>`)}</nav>`;
     case 'pinned':

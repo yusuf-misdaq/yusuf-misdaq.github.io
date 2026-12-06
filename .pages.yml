@@ -119,13 +119,13 @@ content:
         label: Form
         type: select
         options:
-          values: [music, film, novel, poetry, painting, sculpture, spaces]
+          values: [music, film, novel, poetry, painting, sculpture, spaces, talk]
       - name: tags
         label: Also file under (optional)
         type: select
         options:
           multiple: true
-          values: [music, film, novel, poetry, painting, sculpture, spaces]
+          values: [music, film, novel, poetry, painting, sculpture, spaces, talk]
       - { name: year, label: Year, type: string }
       - { name: details, label: "Details line, e.g. lp · 19 tracks · 2013", type: string }
       - { name: line, label: One line about it (on the tile and at the top of its page), type: text }
@@ -291,6 +291,7 @@ content:
             fields:
               - { name: title, label: Title, type: string }
               - { name: file, label: "Audio file (mp3)", type: file, options: { path: media/audio, extensions: [mp3, m4a, ogg] } }
+              - { name: url, label: "Or a link to the audio file (e.g. from archive.org, for long talks)", type: string }
           - name: pinned
             label: Pinned image beside scrolling text
             fields:

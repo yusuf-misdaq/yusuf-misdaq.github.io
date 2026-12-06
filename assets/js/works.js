@@ -2,12 +2,15 @@
 import { html, render, Component as PreactComponent } from './vendor/preact-htm.js';
 import { loadContent, pageProps } from './site.js';
 
+const KEEP = (window.__worksKeep = window.__worksKeep || {});
+
 class DCLogic extends PreactComponent {
   constructor(p) {
     super(p);
     let cat = null;
     try { cat = new URLSearchParams(location.search).get('cat'); } catch (e) {}
-    this.state = cat ? { cat } : {};
+    // within one visit the page keeps its first random layout, filter and order (coming back shows the same page)
+    this.state = cat ? { cat } : Object.assign({}, KEEP.state || {});
   }
   render() { const v = Object.assign({ SITE: window.CONTENT, FOOT: window.FOOT_LINKS || {} }, this.renderVals()); return (this.props.part === 'strip' ? tplStrip : tpl)(v); }
 }
@@ -175,9 +178,6 @@ class Component extends DCLogic {
       });
     } catch (e) {}
   }
-  componentDidUpdate() {
-    this.watchGlyphs();
-  }
   componentDidMount() {
     try {
       if (typeof IntersectionObserver !== 'undefined') {
@@ -315,11 +315,19 @@ class Component extends DCLogic {
     this._col = col;
     return col;
   }
+  componentDidUpdate() {
+    this.watchGlyphs();
+    KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort };
+  }
   renderVals() {
-    if (!this._base) this._base = this.makeBase();
+    if (!this._base) {
+      if (KEEP.base) { this._base = KEEP.base; this._seed = KEEP.seed; }
+      else { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; }
+    }
     const s = this.state || {};
     const cat = s.cat || 'all';
-    const sort = s.sort || 'random';
+    // 'all' starts random; a single category starts newest first
+    const sort = s.sort || (cat === 'all' ? 'random' : 'newest');
     const ink = this.props.ink ?? '#1E2B55';
     const ground = this.props.ground ?? '#F4EBD6';
     const speckle = this.props.speckle ?? 'medium';
@@ -347,14 +355,14 @@ class Component extends DCLogic {
       label: c,
       on: c === cat ? 'tx-on' : '',
       pressed: c === cat ? 'true' : 'false',
-      pick: () => this.setState({ cat: c })
+      pick: () => this.setState({ cat: c, sort: undefined })
     }));
     const sorts = ['random', 'newest', 'oldest', 'order'].map((c) => ({
       label: c,
       on: c === sort ? 'tx-on' : '',
       pressed: c === sort ? 'true' : 'false',
       pick: () => {
-        if (c === 'random' && sort === 'random') { this._base = this.makeBase(); this._colKey = null; this.setState({ k: (s.k || 0) + 1 }); }
+        if (c === 'random' && sort === 'random') { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; this._colKey = null; this.setState({ k: (s.k || 0) + 1 }); }
         else this.setState({ sort: c });
       }
     }));

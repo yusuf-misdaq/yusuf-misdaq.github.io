@@ -21,88 +21,63 @@ blocks:
         lines: |-
           I point my sword into the Universe
           And I start to cry
+        credits: "Y. Misdaq: guitar, flute, synth, vocal · recorded in Manoa, Honolulu"
       - title: Bed of Truth
         image: media/images/misted-almond-legacy-02.jpg
         lines: |-
           We forget our names and remember other things
+        credits: "Y. Misdaq: vocal, guitar · Ysao Marhaban: drum, synth · recorded in Manoa, Honolulu"
       - title: I Know Why
         image: media/images/misted-almond-legacy-03.jpg
         lines: |-
           They’re in touch with a fear we’ve forgot
           An awe of the All
+          A call fresh from the fall
+        credits: "Y. Misdaq: vocal, guitar · Yerevan Mellowegg: drum, synth · recorded in Manoa, Honolulu"
       - title: I Know How
         image: media/images/misted-almond-legacy-04.jpg
         lines: |-
           I’m blind as the sun, smiling equal at everyone
+        credits: "Y. Misdaq: vocal, guitar · Yerevan Mellowegg: drum, synth · recorded in Manoa, Honolulu"
       - title: Love Is the Water of Life
         image: media/images/misted-almond-legacy-05.jpg
         lines: |-
-          Duty is beauty when your heart is a Spring
+          That’s how it is with these burdens I live with
+          Think I can handle it, but I’m weak and diluted
+        credits: "Y. Misdaq: vocal, guitar · Yaxis Merriweather: flute · recorded in Manoa, Honolulu"
       - title: Inches from the Deep
         image: media/images/misted-almond-legacy-06.jpg
         lines: |-
           Black boy sheep star gazer of the desert
           Gave you all his love through your headphones
+        credits: "Y. Misdaq: vocals · Yessicome Majestus: synth, drum, flutes · recorded in Makiki, Honolulu"
       - title: Blood Is Blind
         image: media/images/misted-almond-legacy-07.jpg
         lines: |-
           Blood ain’t love
           But it’ll take you there
           To the mountain air
+        credits: "Y. Misdaq: vocal · Yulsius Madessi: harmonium, drum, synth · recorded in Makiki, Honolulu"
       - title: Orbs
         image: media/images/misted-almond-legacy-08.jpg
         lines: |-
           Something there inside your orbs has been
           Floating inside me forever
-      - title: Beautiful Trees
+        credits: "Y. Misdaq: vocal, guitar · Yakupjaan Manchuria: synth · recorded in Makiki, Honolulu"
+      - title: Byeuwtifl Trees
         image: media/images/misted-almond-legacy-09.jpg
         lines: |-
           What happened to sitting down
           With no lights and just sound?
           Is music not enough?
-        lightsoff: true
-      - title: Beautiful Skies
-        image: media/images/misted-almond-legacy-10.jpg
-        lines: |-
+
           I seek feelings, and the romance of things
-          It has misted
+          ~ It has misted ~
           Now we just make lists of things
-  - type: ensemble
-    title: the Y.M. ensemble
-    members:
-      - name: Yusuf Misdaq
-        plays: guitar, flute, synth, vocal
-        'on': misted almond legacy
-      - name: Ysao Marhaban
-        plays: guitar, drum, synth, vocal
-        'on': bed of truth
-      - name: Yerevan Mellowegg
-        plays: guitar, drum, synth, vocal
-        'on': i know why, i know how
-      - name: Yasna Mahalo
-        plays: guitar, vocal
-        'on': love is the water of life
-      - name: Yaxis Merriweather
-        plays: flute
-        'on': love is the water of life
-      - name: Yessicome Majestus
-        plays: synth, drum, flutes, vocals
-        'on': inches from the deep
-      - name: Yulsius Madessi
-        plays: harmonium, drum, synth, vocal
-        'on': blood is blind
-      - name: Yakupjaan Manchuria
-        plays: guitar, synth, vocal
-        'on': orbs
-      - name: Yin-Mang
-        plays: synth, drum, guitar
-        'on': beautiful skies
-      - name: Yoshi Mercurius
-        plays: vocal
-        'on': beautiful skies
+        credits: "Y. Misdaq: vocal, guitar · Yin-Mang: synth, drum · recorded in Makiki, Honolulu"
   - type: almonds
     text: I look up, and I see almonds falling from the sky
-    by: Beautiful Skies, track 10
+    by: Byeuwtifl Trees, track 9
   - type: credits
     text: |-
       Written, produced, recorded & mixed by Yusuf 'Yoshi' Misdaq at Nefisa Studio, Manoa & Makiki, Honolulu, in the Kingdom of Hawai'i

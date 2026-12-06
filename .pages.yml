@@ -343,7 +343,7 @@ content:
                   - { name: title, label: Song, type: string }
                   - { name: image, label: Picture, type: image, options: { path: media/images } }
                   - { name: lines, label: Lyric lines, type: text }
-                  - { name: lightsoff, label: "Add the 'listen with no lights' button", type: boolean }
+                  - { name: credits, label: "Credits line in small type (optional)", type: string }
               - { name: tight, label: Sit closer to the block above, type: boolean }
           - name: ensemble
             label: Ensemble (names that reveal what they play)

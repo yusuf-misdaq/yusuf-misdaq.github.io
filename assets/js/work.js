@@ -116,26 +116,11 @@ class Mist extends Component {
     let reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce || !('IntersectionObserver' in window)) { el.classList.add('clear'); return; }
-    this.io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { el.classList.add('clear'); this.io.disconnect(); } }), { rootMargin: '0px 0px -18% 0px' });
+    this.io = new IntersectionObserver((es) => es.forEach((x) => { el.classList.toggle('clear', x.isIntersecting); }), { rootMargin: '-12% 0px -18% 0px' });
     this.io.observe(el);
   }
   componentWillUnmount() { if (this.io) this.io.disconnect(); }
-  render({ text }) { return html`<p class="mist">${text}</p>`; }
-}
-
-// "listen with no lights": the page goes dark except the music strip
-function lightsOff() {
-  if (document.querySelector('.nolights')) return;
-  const o = document.createElement('div');
-  o.className = 'nolights';
-  o.innerHTML = '<button type="button">lights on</button>';
-  const off = () => { o.classList.remove('on'); setTimeout(() => o.remove(), 900); document.removeEventListener('keydown', esc); window.removeEventListener('popstate', off); };
-  const esc = (e) => { if (e.key === 'Escape') off(); };
-  o.addEventListener('click', off);
-  document.addEventListener('keydown', esc);
-  window.addEventListener('popstate', off);
-  document.body.appendChild(o);
-  requestAnimationFrame(() => o.classList.add('on'));
+  render({ text }) { return html`<p class="mist">“${text}”</p>`; }
 }
 
 // a falling of small almonds behind a closing line
@@ -241,7 +226,7 @@ function Block({ b, i }) {
             <p class="lfno">${String(k + 1).padStart(2, '0')}</p>
             <h3 class="lftitle">${x.title}</h3>
             <${Mist} text=${x.lines || ''} />
-            ${x.lightsoff ? html`<button type="button" class="lfoff" onClick=${lightsOff}>listen with no lights</button>` : null}
+            ${x.credits ? html`<p class="lfcred">${x.credits}</p>` : null}
           </div>
         </section>`)}</div>`;
     }
@@ -255,7 +240,7 @@ function Block({ b, i }) {
     case 'almonds':
       return html`<figure class=${'w-wide almonds' + tight}>
         <div class="alm-fall" aria-hidden="true">${ALMONDS.map((a) => html`<i style=${'left:' + a.x + '%;animation-duration:' + a.d + 's;animation-delay:' + a.delay + 's;--s:' + a.s + ';--r:' + a.r + 'deg'}></i>`)}</div>
-        <p class="alm-text">${b.text}</p>
+        <p class="alm-text">“${b.text}”</p>
         ${b.by ? html`<figcaption class="alm-by">— ${b.by}</figcaption>` : null}
       </figure>`;
     case 'credits':

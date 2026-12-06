@@ -14,6 +14,9 @@ blocks:
   - type: video
     url: https://www.youtube.com/watch?v=5bB0aoZgoYA
     size: wide
+    look: lapis
+    label: Here
+    caption: Here, video by Y. Misdaq
   - type: text
     dropcap: true
     body: '<p>Biology met Faith and said, Yes. Scripture met Science and said, Yes. We met in the Spirit world and we said, Yes.</p><p>Written, produced and performed by Yusuf ‘Yoshi’ Misdaq, following in the joyful, citrus energy flow of albums like <em>Flowers &amp; Trees</em> and poetry books like <em>The Butterfly Gate</em> – <em>Yes</em> remains one of Yusuf’s “most favourite, messy albums”.</p><p>The album features a wild embrace of electronic and acoustic, ambient, dub and hip-hop, all side-by-side in a trademark sound that could only belong to the bright, starry-eyed Afghan artist known as Yoshi. Two beautiful piano pieces showcase Misdaq’s artistry: one an entirely improvised piano piece (the 4-part mind-bender and ego-blender whose title is too long to write here), and the other a gentle love ballad played with such precision and care on the 200-year-old upright piano that was gifted to Misdaq by Goldsmiths Professor Emeritus of Ethnomusicology, John Baily.</p><p><em>Are You a Diamond-Studded Library</em> is a love song comprised of a series of cryptic but intriguing questions. “Listen to that track carefully and you can hear my nose whistle,” said Yoshi.</p>'
@@ -51,17 +54,27 @@ blocks:
     panel: cream
     left:
       video: https://youtu.be/8QBx4qvM1kY
+      title: Cho Sun Dynasty Jewel
     right:
       video: https://youtu.be/ysBwOVfcBvo
+      title: Don’t Be Sad Ones
   - type: poster
-    text: "Harmonize with everyone you meet / Sympathize with everything you hate / You done nothing here to be so proud / Look inside your heart before you speak / Sing inside your head before you hate / Rebuild what you wrecked and then create / Your best friends stab you in the front / But honesty that stings ain’t the thing / Deep inside your self you find space / Stars, like the thoughts you soon face / Rising up above you find grace / Grace is all the thing you need to chase / If even just a trace is what you taste / Run for your perfection, it’s a race!"
-    by: Cho Sun Dynasty Jewel, track 4
+    text: |-
+      Oh, my brother, when the night befalls us
+      Light the candle if the moon don’t call us
+      We stay talkin’ underneath the stars
+      Laughing at the simple things of this life
+      Listen to the midnight birds
+    by: The City is a Golden Forest, track 8
     colour: pinkgold
     size: medium
     width: wide
   - type: video
     url: https://www.youtube.com/watch?v=QLK-IegrfI0
-    size: full
+    size: wide
+    look: lapis
+    label: Perfect
+    caption: Perfect, video by Y. Misdaq, filmed in Malawi
   - type: links
     items:
       - label: listen on bandcamp

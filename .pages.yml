@@ -272,6 +272,11 @@ content:
                 options: { values: [wide, text, full] }
               - { name: caption, label: Caption, type: string }
               - { name: poster, label: Still image before it plays (optional), type: image, options: { path: media/images } }
+              - name: look
+                label: Before it plays, show
+                type: select
+                options: { values: [thumbnail, lapis] }
+              - { name: label, label: "Title inside the lapis frame (optional), e.g. the song name", type: string }
           - name: clip
             label: Short silent clip (loops like a moving photo)
             fields:

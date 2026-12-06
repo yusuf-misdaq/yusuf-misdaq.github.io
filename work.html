@@ -214,6 +214,10 @@ a.half:hover .go{opacity:1}
 .poster.c-pinkgold{color:var(--ink);background:var(--pink);animation:pinkgold 4s ease-in-out infinite}
 @keyframes pinkgold{0%,40%{background:var(--pink)}50%,90%{background:var(--gold)}100%{background:var(--pink)}}
 @media (prefers-reduced-motion: reduce){.poster.c-pinkgold{animation:none}}
+.vid .vlapis{flex-direction:column;gap:22px}
+.vlabel{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-0.05em;text-transform:lowercase;color:var(--gold2)}
+.vtri{transition:transform .2s ease,filter .2s ease}
+.vid .vlapis:hover .vtri,.vid .vlapis:focus-visible .vtri{transform:scale(1.15);filter:drop-shadow(0 0 10px rgba(214,178,94,.6))}
 .trip{display:flex;gap:10px;align-items:flex-start}
 .trip img{flex:1 1 0;min-width:0;width:0;height:auto;display:block}
 @media (max-width:640px){.trip{flex-direction:column}.trip img{width:100%;flex:none !important}}

@@ -4,7 +4,8 @@ form: music
 year: '2005'
 details: lp · 2005
 line: a summery contemplation of childhood and purity.
-cover: ''
+cover: media/images/flowers-trees-cover.jpg
+page: yellow
 hidden: false
 blocks:
   - type: links
@@ -18,12 +19,38 @@ blocks:
       - by: The Wire
         text: |-
           Brighton-based beatnik rapper-producer Yoshi is of Afghan origin and makes opium-scented, idyllic hip-hop that hankers for a new Daisy Age. Flowers & Trees is naive, infantile even, but unabashedly so. The opening track features a series of children discussing ecology issues, samples from gardening programmes and similarly themed soundbytes. But its seguing of musical scenery and ecstatic bursts of citrus, electric energy make it feel like some sort of acid, childhood flashback. Similarly, tracks like "Dream" are saved from lazy, looping trip-hop tropery by their lateral sound leaps and abrupt left-turns. Rapped sentiments like, "Love is the answer to American wars," may make some blanche, but Yoshi's art, as well as his heart, is in the right place.
+  - type: poster
+    text: |-
+      Inside my mind I'm a still baby of peace,
+      Walkin' 'round with my blanket, trynna to find a warm place to keep,
+      Every moment where my soul ran free,
+      I recorded it, then mixed it with one of my hip-hop beats,
+      Inside my mind I'm still down for the cause,
+      Speakin' honest with these bones that move inside my jaws,
+      I'm thinking 'love is the answer to American wars'
+    by: Dream, track 4
+    colour: lapis
+    size: medium
+    width: wide
+  - type: voices
+    style: press
+    items:
       - by: Hip-Hop Connection
         text: |-
           Yoshi is a real one-man DIY operation, thankfully without ever compromising quality... Marrying DJ Shadow's aural patchwork approach with Danger Mouse's disregard for sample chiefing, Yoshi is patently enjoying complete freedom of sound... Beautiful.
       - by: The Source
         text: |-
           Undoubtedly creative and colorfully experimental with his liberal and left-field sampling, abrupt disorienting shifts in musical style, and well-picked collaborations (Rahma Ali and The Pipettes contribute)... A very welcome breeze through the overtly self-conscious hip-hop scene.
+  - type: poster
+    text: |-
+      I'm just a little kid lost in the flowers & trees,
+      I'm tryin to scrape a little moss from the powers that be,
+      I'm tryin to be my own man independently,
+      I'm gonna make a little money if it's meant to be.
+    by: Home, track 14
+    colour: pink
+    size: medium
+    width: wide
   - type: voices
     title: The People
     style: people
@@ -44,6 +71,19 @@ blocks:
         where: Huddersfield, UK
         text: |-
           The best thing is in 'when u see the future' and those xylophone sticks kick in, that's genius man, seriously. I didn't see that coming at all, it made me laugh aloud the first few times I heard it, and a broad smile everytime now. And thats awesome, I mean I can think of plenty of records that get that headnod reaction, that get feet tapping or make me smile, you know, but I can't remember the last time some music made me laugh like, just sheerly out of amusement ... Seriously though, the BEST thing is actually the inspiration you've given me. I've been feeling so much music recently, all kinds of ish and just really getting the urge to express myself in creative ways that I haven't felt for a few years and that I thought wouldn't come back. But when you say "I had a dream last night about a piece of art and I promised to myself that I'd make a start", it slapped me like a one-hit cure for procrastination. Its become part of my mantra as I get up in the morning, because what's the point of all these ideas, these revelations and crazy stuff rattling around my head if I'm not going to put it down some how, get it into the world and share it with people?
+  - type: poster
+    text: |-
+      let's listen for a change, feel how time sounds
+      It sounds like birds up on a tree,
+      Invisible songs, they appear from nowhere,
+      The voice of God in my ears like a prayer
+    by: Flowers & Trees, track 6
+    colour: mint
+    size: medium
+    width: wide
+  - type: voices
+    style: people
+    items:
       - by: Ana
         where: California, USA
         text: |-

@@ -298,7 +298,7 @@ class Work extends Component {
       return html`<div class="page"><${Header} here="selected works" /><main class="wk"><p class="wk-missing">this work isn't here. <a href="works.html">back to selected works</a></p></main></div>`;
     }
     const hasCover = !!work.cover && !work.hideCover;
-    return html`<div class="page">
+    return html`<div class=${'page' + (work.page && work.page !== 'cream' ? ' pg-' + work.page : '')}>
       <${Header} here="selected works" />
       <main class="wk">
         <section class=${'wk-hero lapis' + (hasCover ? '' : ' nocover')}>
@@ -340,5 +340,9 @@ export async function mount(el) {
   const at = list.findIndex((w) => w.slug === slug);
   document.title = work ? work.title.toLowerCase() + ' · yusuf misdaq' : 'yusuf misdaq';
   render(html`<${Work} work=${work} prev=${at > 0 ? list[at - 1] : null} next=${at >= 0 && at < list.length - 1 ? list[at + 1] : null} />`, el);
-  return () => render(null, el);
+  // a project can colour the whole page (e.g. bright yellow); the shell behind it follows, and goes back after
+  const shell = document.getElementById('shell');
+  const PG = { yellow: '#F7D648', pink: '#EFC3D0', mint: '#D3ECD8' };
+  if (shell) shell.style.background = (work && PG[work.page]) || '';
+  return () => { if (shell) shell.style.background = ''; render(null, el); };
 }

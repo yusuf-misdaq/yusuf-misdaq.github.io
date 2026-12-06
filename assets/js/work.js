@@ -141,6 +141,19 @@ class Mist extends Component {
 // a falling of small almonds behind a closing line
 const ALMONDS = Array.from({ length: 22 }, (_, k) => ({ x: (k * 37 + 11) % 100, d: 7 + ((k * 13) % 9), delay: -((k * 5.3) % 14), s: 0.6 + ((k * 7) % 6) / 10, r: (k * 47) % 360 }));
 
+// a letter from a listener: long ones fold, with "keep reading"
+class Letter extends Component {
+  render({ v }) {
+    const long = (v.text || '').length > 420;
+    const open = this.state.open || !long;
+    return html`<figure class=${'vletter' + (open ? '' : ' folded')}>
+      <blockquote class="vtext">“${v.text}”</blockquote>
+      ${long ? html`<button type="button" class="vmore" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !this.state.open })}>${open ? 'fold' : 'keep reading'}</button>` : null}
+      <figcaption class="vwho"><b>${v.by}</b>${v.where ? html`, ${v.where}` : null}</figcaption>
+    </figure>`;
+  }
+}
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -258,6 +271,20 @@ function Block({ b, i }) {
         <p class="alm-text">“${b.text}”</p>
         ${b.by ? html`<figcaption class="alm-by">— ${b.by}</figcaption>` : null}
       </figure>`;
+    case 'voices': {
+      const vs = (b.items || []).filter((v) => v && v.text);
+      if (!vs.length) return null;
+      if (b.style === 'people') {
+        return html`<section class=${'w-wide voices people' + tight}>
+          ${b.title ? html`<h2 class="vhead">${b.title}</h2>` : null}
+          <div class="vcols">${vs.map((v) => html`<${Letter} v=${v} />`)}</div>
+        </section>`;
+      }
+      return html`<section class=${'w-wide voices press' + tight}>
+        ${b.title ? html`<h2 class="vhead">${b.title}</h2>` : null}
+        ${vs.map((v) => html`<figure class="vpress"><figcaption class="vout">${v.by}</figcaption><blockquote class="vtext">“${v.text}”</blockquote></figure>`)}
+      </section>`;
+    }
     case 'credits':
       return html`<div class=${'w-text credits' + tight}><pre>${b.text}</pre></div>`;
     default:

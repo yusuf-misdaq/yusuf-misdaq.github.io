@@ -365,6 +365,22 @@ content:
             fields:
               - { name: text, label: Line, type: string }
               - { name: by, label: Attribution, type: string }
+          - name: voices
+            label: Voices (press quotes or letters from listeners)
+            fields:
+              - { name: title, label: Heading, type: string }
+              - name: style
+                label: Style
+                type: select
+                options: { values: [press, people] }
+              - name: items
+                label: Quotes
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{fields.by}" } }
+                fields:
+                  - { name: text, label: Words (without the outer quotation marks), type: text }
+                  - { name: by, label: "Who (outlet, or name)", type: string }
+                  - { name: where, label: "Where (for people), e.g. Amman, Jordan", type: string }
           - name: credits
             label: Credits
             fields:

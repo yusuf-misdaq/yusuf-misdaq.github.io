@@ -21,13 +21,14 @@ blocks:
           Brighton-based beatnik rapper-producer Yoshi is of Afghan origin and makes opium-scented, idyllic hip-hop that hankers for a new Daisy Age. Flowers & Trees is naive, infantile even, but unabashedly so. The opening track features a series of children discussing ecology issues, samples from gardening programmes and similarly themed soundbytes. But its seguing of musical scenery and ecstatic bursts of citrus, electric energy make it feel like some sort of acid, childhood flashback. Similarly, tracks like "Dream" are saved from lazy, looping trip-hop tropery by their lateral sound leaps and abrupt left-turns. Rapped sentiments like, "Love is the answer to American wars," may make some blanche, but Yoshi's art, as well as his heart, is in the right place.
   - type: poster
     text: |-
-      Inside my mind I'm a still baby of peace,
-      Walkin' 'round with my blanket, trynna to find a warm place to keep,
-      Every moment where my soul ran free,
-      I recorded it, then mixed it with one of my hip-hop beats,
-      Inside my mind I'm still down for the cause,
-      Speakin' honest with these bones that move inside my jaws,
-      I'm thinking 'love is the answer to American wars'
+      inside my mind i'm a still a baby of peace,
+      walkin' 'round with my blanket,
+      trynna to find a warm place to keep,
+      every moment where my soul ran free...
+
+      inside my mind i'm still down for the cause,
+      speakin' honest with these bones that move inside my jaws,
+      i'm thinking 'love is the answer to american wars'
     by: Dream, track 4
     colour: lapis
     size: medium

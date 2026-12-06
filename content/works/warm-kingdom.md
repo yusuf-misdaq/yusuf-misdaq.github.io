@@ -1,0 +1,14 @@
+---
+title: Warm Kingdom
+form: music
+year: '2019'
+details: ep · 2019
+line: released december 27, 2019, the same day as dust of time.
+cover: ''
+hidden: false
+blocks:
+  - type: links
+    items:
+      - label: listen on bandcamp
+        url: https://ymisdaq.bandcamp.com/album/warm-kingdom-ep-2019
+---

@@ -37,6 +37,7 @@ blocks:
       I ain’t content with what my memories say
       I raise the stakes every single day
       I ain’t content with what these reveries say
+
       I wanna know what the future says
       In the black unknown jet-streams of tomorrow
       In history, I study the future and I kiss oxygen before I breathe it in

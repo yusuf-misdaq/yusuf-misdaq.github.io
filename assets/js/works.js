@@ -257,6 +257,7 @@ class Component extends DCLogic {
     let h = 0;
     for (let i = 0; i < key.length; i++) h = (Math.imul(h, 31) + key.charCodeAt(i)) | 0;
     const rnd = this.rng(h);
+    const narrow = key.split('|')[1] !== 'all';
     const W = 1216, CW = 340, GW = 130;
     const pool = ['planet', 'moonThin', 'orbit', 'egg', 'seek', 'arc', 'wave', 'mountain', 'afghan', 'allah'];
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
@@ -271,8 +272,9 @@ class Component extends DCLogic {
       let nf = rnd();
       for (let tries = 0; tries < 6 && Math.abs(nf - f) < 0.25; tries++) nf = rnd();
       f = nf;
-      const big = n > 0 && rnd() < 0.12;
-      let gap = big ? 220 + rnd() * 260 : 12 + rnd() * 60;
+      // inside a category (music, poetry…) the clearings are smaller and rarer; 'all' keeps its wide ones
+      const big = n > 0 && rnd() < (narrow ? 0.07 : 0.12);
+      let gap = big ? (narrow ? 150 + rnd() * 110 : 220 + rnd() * 260) : (narrow ? 10 + rnd() * 38 : 12 + rnd() * 60);
       const wild = rnd() < 0.22;
       const rot = wild ? (rnd() < 0.5 ? -1 : 1) * (4.5 + rnd() * 5) : (rnd() - 0.5) * 5;
       let gmode = '', gf = 0, gBot = 0;

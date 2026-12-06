@@ -112,15 +112,19 @@ class HalfVideo extends Component {
 // lines that start misted and come into focus when they scroll into view
 class Mist extends Component {
   // checked on every scroll (not an observer), so it behaves the same on every phone and browser:
-  // clear while the lyric's middle is within the central part of the screen, misted otherwise
+  // the mist lifts gradually as the lyric approaches the centre of the screen, and returns as it leaves
   componentDidMount() {
     const el = this.base;
     let queued = false;
     this.check = () => {
       queued = false;
       const r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
-      const mid = r.top + r.height / 2;
-      el.classList.toggle('clear', mid > h * 0.12 && mid < h * 0.8);
+      // gradual: fully clear only near the centre of the screen, thickening smoothly towards the edges
+      const d = Math.abs(r.top + r.height / 2 - h / 2) / h; // 0 at the centre, 0.5 at the top or bottom edge
+      const k = Math.min(1, Math.max(0, (d - 0.07) / 0.33)); // clear within ~7% of centre, full mist by ~40%
+      const e = k * k * (3 - 2 * k); // ease
+      el.style.filter = el.style.webkitFilter = 'blur(' + (e * 9).toFixed(2) + 'px)';
+      el.style.opacity = (1 - e * 0.72).toFixed(3);
     };
     this.onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(this.check); } };
     window.addEventListener('scroll', this.onScroll, { passive: true });

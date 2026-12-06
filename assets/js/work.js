@@ -109,6 +109,38 @@ class HalfVideo extends Component {
   }
 }
 
+// lines that start misted and come into focus when they scroll into view
+class Mist extends Component {
+  componentDidMount() {
+    const el = this.base;
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('clear'); return; }
+    this.io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { el.classList.add('clear'); this.io.disconnect(); } }), { rootMargin: '0px 0px -18% 0px' });
+    this.io.observe(el);
+  }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  render({ text }) { return html`<p class="mist">${text}</p>`; }
+}
+
+// "listen with no lights": the page goes dark except the music strip
+function lightsOff() {
+  if (document.querySelector('.nolights')) return;
+  const o = document.createElement('div');
+  o.className = 'nolights';
+  o.innerHTML = '<button type="button">lights on</button>';
+  const off = () => { o.classList.remove('on'); setTimeout(() => o.remove(), 900); document.removeEventListener('keydown', esc); window.removeEventListener('popstate', off); };
+  const esc = (e) => { if (e.key === 'Escape') off(); };
+  o.addEventListener('click', off);
+  document.addEventListener('keydown', esc);
+  window.addEventListener('popstate', off);
+  document.body.appendChild(o);
+  requestAnimationFrame(() => o.classList.add('on'));
+}
+
+// a falling of small almonds behind a closing line
+const ALMONDS = Array.from({ length: 22 }, (_, k) => ({ x: (k * 37 + 11) % 100, d: 7 + ((k * 13) % 9), delay: -((k * 5.3) % 14), s: 0.6 + ((k * 7) % 6) / 10, r: (k * 47) % 360 }));
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -200,6 +232,32 @@ function Block({ b, i }) {
         ${b.by ? html`<figcaption class="vby">— ${b.by}</figcaption>` : null}
       </figure>`;
     }
+    case 'leaf': {
+      // the album as a booklet: song by song, a picture beside a misted lyric, alternating sides
+      const items = (b.items || []).filter((x) => x && (x.title || x.lines));
+      return html`<div class=${'w-wide leaf' + tight}>${items.map((x, k) => html`<section class=${'lf' + (k % 2 ? ' flip' : '') + (x.image ? '' : ' noimg')}>
+          ${x.image ? html`<img class="lfimg" src=${x.image} alt="" loading="lazy" />` : null}
+          <div class="lftext">
+            <p class="lfno">${String(k + 1).padStart(2, '0')}</p>
+            <h3 class="lftitle">${x.title}</h3>
+            <${Mist} text=${x.lines || ''} />
+            ${x.lightsoff ? html`<button type="button" class="lfoff" onClick=${lightsOff}>listen with no lights</button>` : null}
+          </div>
+        </section>`)}</div>`;
+    }
+    case 'ensemble': {
+      const ms = (b.members || []).filter((m) => m && m.name);
+      return html`<div class=${'w-wide ens' + tight}>
+        ${b.title ? html`<h3 class="enstitle">${b.title}</h3>` : null}
+        <ul class="enslist">${ms.map((m) => html`<li tabindex="0"><span class="ensname">${m.name}</span><span class="ensplays">${m.plays}${m.on ? html`<em> · ${m.on}</em>` : null}</span></li>`)}</ul>
+      </div>`;
+    }
+    case 'almonds':
+      return html`<figure class=${'w-wide almonds' + tight}>
+        <div class="alm-fall" aria-hidden="true">${ALMONDS.map((a) => html`<i style=${'left:' + a.x + '%;animation-duration:' + a.d + 's;animation-delay:' + a.delay + 's;--s:' + a.s + ';--r:' + a.r + 'deg'}></i>`)}</div>
+        <p class="alm-text">${b.text}</p>
+        ${b.by ? html`<figcaption class="alm-by">— ${b.by}</figcaption>` : null}
+      </figure>`;
     case 'credits':
       return html`<div class=${'w-text credits' + tight}><pre>${b.text}</pre></div>`;
     default:

@@ -1,10 +1,15 @@
 ---
 title: She Was a Staunch Republican to the End
 form: painting
-year: ''
-details: oil · [year]
-line: a woman at a romney rally.
-cover: ''
+year: '2007'
+details: oil on wood panel · london & brighton · october 2007
+line: '(j. m. otera)'
+cover: media/images/she-was-a-staunch-republican-to-the-end.jpg
+coverWhole: true
 hidden: false
-blocks: []
+blocks:
+  - type: image
+    image: media/images/she-was-a-staunch-republican-to-the-end.jpg
+    size: text
+    caption: 'She Was a Staunch Republican to the End (J. M. Otera). Oil on wood panel, London & Brighton, October 2007'
 ---

@@ -152,7 +152,7 @@ content:
               - name: colour
                 label: Colour
                 type: select
-                options: { values: [lapis, pink, gold, red, ink, cream, pinkgold, mint] }
+                options: { values: [lapis, pink, gold, red, ink, cream, pinkgold, mint, lapispink] }
               - name: size
                 label: Type size
                 type: select

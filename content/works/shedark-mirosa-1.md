@@ -30,7 +30,7 @@ blocks:
   - type: poster
     text: "i wanna see if ur serious just want to see you if ur serious, yes, wanna be with you for these periods, yes, wanna stare into your myriads, yes - you and your beautiful silhouette, yes, put you inside my warm pyramid, gave you the key so get rid of it..."
     by: Your Dark Myriads, track 1
-    colour: pink
+    colour: lapispink
     size: medium
     tight: false
   - type: gallery

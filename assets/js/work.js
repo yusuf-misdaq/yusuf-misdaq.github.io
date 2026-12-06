@@ -161,7 +161,7 @@ function Block({ b, i }) {
       const photo = !!b.image;
       return html`<div class=${width(b.width, 'wide') + tight}>
         <div class=${'poster ' + (b.size || 'large') + ' c-' + (b.colour || 'lapis') + (photo ? ' photo' : '')} style=${photo ? '--pimg: url(' + JSON.stringify(b.image) + ')' : ''}>
-          ${!photo && (b.colour || 'lapis') === 'lapis' ? html`<${Flecks} list=${cachedFlecks('poster' + i, 1)} />` : null}
+          ${!photo && ['lapis', 'lapispink'].includes(b.colour || 'lapis') ? html`<${Flecks} list=${cachedFlecks('poster' + i, 1)} />` : null}
           ${!photo && b.colour === 'mint' ? html`<${Flecks} list=${cachedFlecks('mint' + i, 2.6)} recolor="#E58FAE" />` : null}
           <p class="pt">${b.text}</p>
           ${b.by ? html`<p class="pby">— ${b.by}</p>` : null}

@@ -385,6 +385,11 @@ content:
                   - { name: text, label: Words (without the outer quotation marks), type: text }
                   - { name: by, label: "Who (outlet, or name)", type: string }
                   - { name: where, label: "Where (for people), e.g. Amman, Jordan", type: string }
+          - name: bandcamp
+            label: Bandcamp player (one track)
+            fields:
+              - { name: code, label: "Paste Bandcamp's embed code here (Share / Embed → small player)", type: text }
+              - { name: title, label: Track name (for screen readers), type: string }
           - name: credits
             label: Credits
             fields:

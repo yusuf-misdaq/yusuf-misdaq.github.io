@@ -285,6 +285,13 @@ function Block({ b, i }) {
         ${vs.map((v) => html`<figure class="vpress"><figcaption class="vout">${v.by}</figcaption><blockquote class="vtext">“${v.text}”</blockquote></figure>`)}
       </section>`;
     }
+    case 'bandcamp': {
+      // a Bandcamp player: paste Bandcamp's embed code (or its player link); only bandcamp.com players are shown
+      const m = String(b.code || '').match(/https:\/\/bandcamp\.com\/EmbeddedPlayer\/[A-Za-z0-9=\/_.-]+/);
+      if (!m) return null;
+      const src = m[0].replace(/size=large/, 'size=small');
+      return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
+    }
     case 'credits':
       return html`<div class=${'w-text credits' + tight}><pre>${b.text}</pre></div>`;
     default:

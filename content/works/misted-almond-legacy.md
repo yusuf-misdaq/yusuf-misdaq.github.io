@@ -73,9 +73,11 @@ blocks:
         link: https://ymisdaq.bandcamp.com/track/blood-is-blind
         image: media/images/misted-almond-legacy-07.jpg
         lines: |-
-          Blood ain’t love
-          But it’ll take you there
-          To the mountain air
+          Blood is what you are
+          It’s what you cannot escape
+          It’s what you try to transfuse & lose
+          The strange madness of your
+          family you hate.
         credits: "Y. Misdaq: vocal · Yulsius Madessi: harmonium, drum, synth · recorded in Makiki, Honolulu"
       - title: Orbs
         length: '3:14'

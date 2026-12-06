@@ -19,7 +19,13 @@ blocks:
     caption: Here, video by Y. Misdaq
   - type: text
     dropcap: true
-    body: '<p>Biology met Faith and said, Yes. Scripture met Science and said, Yes. We met in the Spirit world and we said, Yes.</p><p>Written, produced and performed by Yusuf ‘Yoshi’ Misdaq, following in the joyful, citrus energy flow of albums like <em>Flowers &amp; Trees</em> and poetry books like <em>The Butterfly Gate</em> – <em>Yes</em> remains one of Yusuf’s “most favourite, messy albums”.</p><p>The album features a wild embrace of electronic and acoustic, ambient, dub and hip-hop, all side-by-side in a trademark sound that could only belong to the bright, starry-eyed Afghan artist known as Yoshi. Two beautiful piano pieces showcase Misdaq’s artistry: one an entirely improvised piano piece (the 4-part mind-bender and ego-blender whose title is too long to write here), and the other a gentle love ballad played with such precision and care on the 200-year-old upright piano that was gifted to Misdaq by Goldsmiths Professor Emeritus of Ethnomusicology, John Baily.</p><p><em>Are You a Diamond-Studded Library</em> is a love song comprised of a series of cryptic but intriguing questions. “Listen to that track carefully and you can hear my nose whistle,” said Yoshi.</p>'
+    body: '<p>Biology met Faith and said, Yes. Scripture met Science and said, Yes. We met in the Spirit world and we said, Yes.</p><p>Written, produced and performed by Yusuf ‘Yoshi’ Misdaq, following in the joyful, citrus energy flow of albums like <em>Flowers &amp; Trees</em> and poetry books like <em>The Butterfly Gate</em> – <em>Yes</em> remains one of Yusuf’s “most favourite, messy albums”.</p>'
+  - type: quote
+    style: poster
+    text: “This album lies far beyond ideas of human love. It extends to a far broader place. If anyone’s sick of love songs, they’ll dig it.”
+    by: Yusuf ‘Yoshi’ Misdaq
+  - type: text
+    body: '<p>The album features a wild embrace of electronic and acoustic, ambient, dub and hip-hop, all side-by-side in a trademark sound that could only belong to the bright, starry-eyed Afghan artist known as Yoshi. Two beautiful piano pieces showcase Misdaq’s artistry: one an entirely improvised piano piece (the 4-part mind-bender and ego-blender whose title is too long to write here), and the other a gentle love ballad played with such precision and care on the 200-year-old upright piano that was gifted to Misdaq by Goldsmiths Professor Emeritus of Ethnomusicology, John Baily.</p><p><em>Are You a Diamond-Studded Library</em> is a love song comprised of a series of cryptic but intriguing questions. “Listen to that track carefully and you can hear my nose whistle,” said Yoshi.</p>'
   - type: poster
     text: |-
       Birds are brewing secrets
@@ -33,7 +39,13 @@ blocks:
   - type: wrap
     image: media/images/if-you-ask-me-yes.webp
     side: left
-    body: '<p>“The album was funded by a Kickstarter campaign. I raised over five and a half thousand dollars in under 30 days. It was remarkable, and one of the first times I had dared / allowed myself to ask for help from others.</p><p>It is an epic album, it runs long, and I got very excited, which you can hear in the ecstatic utterances of many of the songs. The songs are life and spirit affirming. I suppose it’s all in the album title, really.</p><p>I created a physical CD copy that was held in a fabric sleeve hand-woven by a friend and featuring 33 stitches in dark green, my favorite colour.”</p>'
+    body: '<p>“The album was funded by a Kickstarter campaign. I raised over five and a half thousand dollars in under 30 days. It was remarkable, and one of the first times I had dared / allowed myself to ask for help from others.</p>'
+  - type: quote
+    style: poster
+    text: “When I recorded these sessions at the studio, the engineers were all laughing with me, we all got high together on these vocals, on this spirit.”
+    by: Yusuf ‘Yoshi’ Misdaq
+  - type: text
+    body: '<p>“It is an epic album, it runs long, and I got very excited, which you can hear in the ecstatic utterances of many of the songs. The songs are life and spirit affirming. I suppose it’s all in the album title, really.</p><p>I created a physical CD copy that was held in a fabric sleeve hand-woven by a friend and featuring 33 stitches in dark green, my favorite colour.”</p>'
   - type: poster
     text: |-
       I raise the stakes every single day

@@ -9,7 +9,7 @@ hidden: false
 blocks:
   - type: text
     dropcap: true
-    body: '<p>A website that was first conceived in 2016, this project was finally completed in 2022. Intended as a tribute to the powers of poetry, random, and as an archive project for Yusuf Misdaq’s continuously expanding body of poetry / verse. <em>Eternal Poetry</em> is living code.</p><p>To infiltrate the glow and behold the power, simply change your direction to:</p>'
+    body: '<p>A website that was first conceived in 2016, this project was finally realized in 2022, and refined to its present iteration in 2025. Intended as a tribute to the powers of poetry, random, and as an archive project for Yusuf Misdaq’s continuously expanding body of poetry / verse. <em>Eternal Poetry</em> is living code.</p><p>To infiltrate the glow and behold the power, simply change your direction to:</p>'
   - type: links
     items:
       - label: eternal.yusufmisdaq.com

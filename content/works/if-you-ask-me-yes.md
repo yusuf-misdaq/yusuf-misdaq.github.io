@@ -60,11 +60,14 @@ blocks:
       title: Don’t Be Sad Ones
   - type: poster
     text: |-
-      Oh, my brother, when the night befalls us
-      Light the candle if the moon don’t call us
-      We stay talkin’ underneath the stars
-      Laughing at the simple things of this life
-      Listen to the midnight birds
+      oh, my brother, when the
+      night befalls us
+      light the candle if the
+      moon don’t call us
+
+      we stay talkin’ underneath the stars
+      laughing at the simple things of this life
+      listen to the midnight birds
     by: The City is a Golden Forest, track 8
     colour: pinkgold
     size: medium

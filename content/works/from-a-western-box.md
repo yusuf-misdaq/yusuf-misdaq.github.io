@@ -73,7 +73,7 @@ blocks:
           I love the mesh of analog samples with the digital production, it works really well. The end of 'Sunline', when the sample kicks in (T.S Eliot?) is just a beautiful moment.
   - type: credits
     text: |-
-      Written, produced & performed by Y. Misdaq aka Yoshi
+      Written, produced & performed by Y. Misdaq
       Released on CD, March 5, 2004
       Recorded at Nefisa Studio, Brighton, U.K.
       Mastered at Mockin' Bird Studio, Brighton, U.K.

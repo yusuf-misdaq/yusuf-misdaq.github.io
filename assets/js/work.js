@@ -223,9 +223,9 @@ function Block({ b, i }) {
       return html`<div class=${'w-wide leaf' + tight}>${items.map((x, k) => html`<section class=${'lf' + (k % 2 ? ' flip' : '') + (x.image ? '' : ' noimg')}>
           ${x.image ? html`<img class="lfimg" src=${x.image} alt="" loading="lazy" />` : null}
           <div class="lftext">
-            <p class="lfno">${String(k + 1).padStart(2, '0')}</p>
-            <h3 class="lftitle">${x.title}</h3>
-            <${Mist} text=${x.lines || ''} />
+            <p class="lfno">${String(k + 1).padStart(2, '0')}${x.length ? html` · ${x.length}` : null}</p>
+            <h3 class="lftitle">${x.link ? html`<a href=${x.link}>${x.title}</a>` : x.title}</h3>
+            ${x.lines ? html`<${Mist} text=${x.lines} />` : null}
             ${x.credits ? html`<p class="lfcred">${x.credits}</p>` : null}
           </div>
         </section>`)}</div>`;

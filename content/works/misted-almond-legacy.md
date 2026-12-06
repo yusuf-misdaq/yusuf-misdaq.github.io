@@ -67,6 +67,7 @@ blocks:
         length: '2:37'
         link: https://ymisdaq.bandcamp.com/track/the-shock-of-no
         image: media/images/misted-almond-legacy-10.jpg
+        credits: "Y. Misdaq: vocal, guitar, synth · recorded in Makiki, Honolulu"
       - title: Blood is Blind
         length: '4:50'
         link: https://ymisdaq.bandcamp.com/track/blood-is-blind

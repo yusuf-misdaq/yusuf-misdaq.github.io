@@ -7,6 +7,9 @@ line: ''
 cover: ''
 hidden: false
 blocks:
+- type: soundcloud
+  url: https://soundcloud.com/nefisa-uk/the-ballad-of-poo-poo-mcgee
+  title: 'listen: yusuf reads the story'
 - type: text
   body: '<p>Paul was playing with his little toy car. He was just one year of age. All of the other noises around him, his house, his mother, his father, life, all were muted. Baby Paul was sitting on a carpet that had been hand-made in Iraq, and had somehow ended up in this middle-class town home in New Jersey. He touched the car, a sporty convertible. It was hard and cold. He pressed down on it as hard as he could, and it didn’t break. Since he couldn’t break it, he looked at the car and let himself be open to anything else he might notice about it. It was really shiny. It was yellow. He really liked the shiny yellow car. He brought it up close to his face. It was so shiny, he wanted to press it against his cheek, which felt hot. So he did it. And he felt the shiny yellow car cool him down. And that felt nice. Paul pulled the yellow car back to look at it with slightly crossed eyes, and he gave it a kiss. That was how he said ‘thank you’.</p>
 

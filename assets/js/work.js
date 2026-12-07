@@ -374,6 +374,13 @@ function Block({ b, i }) {
       const src = m[0].replace(/size=large/, 'size=small');
       return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
     }
+    case 'soundcloud': {
+      // a SoundCloud player: paste the track's address (or its share link); only soundcloud.com tracks are shown
+      const m = String(b.url || '').match(/https:\/\/(?:www\.|m\.)?soundcloud\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+/);
+      if (!m) return null;
+      const src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(m[0].replace(/\/\/(www|m)\./, '//')) + '&color=%231e2b55&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false';
+      return html`<div class=${'w-text scloud' + tight}>${b.title ? html`<p class="sc-t">${b.title}</p>` : null}<iframe src=${src} title=${b.title || 'SoundCloud player'} loading="lazy" allow="autoplay"></iframe></div>`;
+    }
     case 'credits':
       return html`<div class=${'w-text credits' + tight}><pre>${b.text}</pre></div>`;
     default:

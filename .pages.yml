@@ -400,6 +400,11 @@ content:
             fields:
               - { name: code, label: "Paste Bandcamp's embed code here (Share / Embed → small player)", type: text }
               - { name: title, label: Track name (for screen readers), type: string }
+          - name: soundcloud
+            label: SoundCloud player (one track)
+            fields:
+              - { name: url, label: "The track's SoundCloud address (or its Share link)", type: string }
+              - { name: title, label: "Words above the player, e.g. listen: yusuf reads the story", type: string }
           - name: credits
             label: Credits
             fields:

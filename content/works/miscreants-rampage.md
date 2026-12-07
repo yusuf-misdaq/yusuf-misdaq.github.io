@@ -7,6 +7,9 @@ line: ''
 cover: ''
 hidden: false
 blocks:
+- type: soundcloud
+  url: https://soundcloud.com/nefisa-uk/miscreants-rampage
+  title: 'listen: yusuf reads the story'
 - type: text
   body: '<p>“I’m jiggered,” he said, drunken and shirtless, sitting on the green lawn with his loose chest steadily reddening in the strong summer sun. He let out a giggle because he didn’t know what the word ‘jiggered’ meant, he just liked the sound of it. The woman he was trying to talk to politely ignored him and proceeded to speak to her own two children in a forced manner, so as to deny his existence and will him away. He got the message in the end. He wandered down the narrow walkway of the ornate park, subjecting any others who crossed paths with him to his aggressive armpit odour. ‘Get a whiff of that!’ he would say in his mind to all of the respectable passers by who flared their noses, widened their eyes, air vomited with their mouths. Their general facial expressions of disgust or revulsion at his appearance or smell created within this drunk man an equal disgust for them, which completed the rounded circle of life.</p>
 

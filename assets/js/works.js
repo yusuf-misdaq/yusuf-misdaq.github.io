@@ -322,6 +322,12 @@ class Component extends DCLogic {
   componentDidUpdate() {
     this.watchGlyphs();
     KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort };
+    // keep the address in step with the chosen category, so coming back always shows the latest one
+    try {
+      const c = (this.state || {}).cat, u = new URL(location.href);
+      if (c && c !== 'all') u.searchParams.set('cat', c); else u.searchParams.delete('cat');
+      if (u.href !== location.href) history.replaceState(history.state, '', u.href);
+    } catch (e) {}
   }
   renderVals() {
     if (!this._base) {

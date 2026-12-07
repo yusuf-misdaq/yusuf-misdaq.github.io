@@ -2,7 +2,7 @@
 title: Do You Want to Be Happy?
 form: talk
 year: '2025'
-details: meditations on film, art and life · astralab spring film series · los angeles · 2025
+details: spring 2025
 line: a short talk on film, art and life, before a screening of the runner.
 cover: media/images/astralab-spring-screenings-2025.jpg
 coverWhole: true

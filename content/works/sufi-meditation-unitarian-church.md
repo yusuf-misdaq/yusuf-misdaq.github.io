@@ -2,7 +2,7 @@
 title: Aspects of Sufi Meditation
 form: talk
 year: '2023'
-details: a talk & guided meditation · unitarian church, charleston, south carolina · foundation for spirituality & the arts · april 29, 2023
+details: a talk & guided meditation · charleston, south carolina · april 29, 2023
 line: a guided sufi meditation in charleston, during the residency at the foundation for spirituality & the arts.
 cover: media/images/sufi-meditation-unitarian-church.jpg
 hidden: false

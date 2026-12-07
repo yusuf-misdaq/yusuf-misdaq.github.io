@@ -296,6 +296,15 @@ content:
               - { name: title, label: Title, type: string }
               - { name: file, label: "Audio file (mp3)", type: file, options: { path: media/audio, extensions: [mp3, m4a, ogg] } }
               - { name: url, label: "Or a link to the audio file (e.g. from archive.org, for long talks)", type: string }
+              - name: chapters
+                label: "Chapters (optional): tap to jump, e.g. 6:40 · the talk begins"
+                type: object
+                list: true
+                fields:
+                  - { name: time, label: "Time (m:ss or h:mm:ss)", type: string }
+                  - { name: label, label: Chapter, type: string }
+              - { name: transcript, label: "Transcript file (.vtt or .srt, e.g. exported from MacWhisper) for 'follow along'", type: file, options: { path: media/transcripts, extensions: [vtt, srt] } }
+              - { name: cues, label: "Or paste the .srt / .vtt text here instead", type: text }
           - name: pinned
             label: Pinned image beside scrolling text
             fields:

@@ -154,6 +154,83 @@ class Letter extends Component {
   }
 }
 
+// --- talks: an audio player with chapters and a transcript that follows along ---
+const toSec = (t) => {
+  const p = String(t || '').trim().replace(',', '.').split(':').map(Number);
+  if (p.some(isNaN)) return null;
+  return p.reduce((a, x) => a * 60 + x, 0);
+};
+const clock = (sec) => {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, x = String(sec % 60).padStart(2, '0');
+  return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x;
+};
+// a talk starting pauses the music strip, so the two don't play over each other
+const quietStrip = () => { const b = document.querySelector('#strip .pp[aria-label="pause music"]'); if (b) b.click(); };
+// reads .vtt or .srt subtitles (what Whisper / MacWhisper export) into timed lines
+function parseCues(txt) {
+  const out = [];
+  String(txt || '').replace(/\r/g, '').split(/\n\s*\n/).forEach((block) => {
+    const lines = block.split('\n').filter((l) => l.trim() !== '');
+    const k = lines.findIndex((l) => l.includes('-->'));
+    if (k < 0) return;
+    const [a, z] = lines[k].split('-->').map((t) => toSec(t.trim().split(/\s+/)[0]));
+    const text = lines.slice(k + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+    if (a != null && text) out.push({ a, z: z == null ? a : z, text });
+  });
+  return out;
+}
+class Listen extends Component {
+  constructor(p) {
+    super(p);
+    this.state = { cues: null, open: false, cur: -1, ch: -1 };
+  }
+  componentDidMount() {
+    const b = this.props.b;
+    if (b.cues) this.setState({ cues: parseCues(b.cues) });
+    else if (b.transcript) fetch(b.transcript).then((r) => (r.ok ? r.text() : '')).then((t) => this.setState({ cues: parseCues(t) })).catch(() => {});
+  }
+  chapters() {
+    return (this.props.b.chapters || []).map((c) => ({ at: toSec(c.time), label: c.label })).filter((c) => c.at != null && c.label).sort((x, y) => x.at - y.at);
+  }
+  seek(t) {
+    const a = this.audio; if (!a) return;
+    const go = () => { try { a.currentTime = t; } catch (e) {} this.tick(); };
+    if (a.readyState >= 1) go(); else a.addEventListener('loadedmetadata', go, { once: true });
+    const p = a.play(); if (p && p.catch) p.catch(() => {});
+  }
+  tick() {
+    const a = this.audio; if (!a) return;
+    const t = a.currentTime;
+    const cues = this.state.cues || [];
+    let cur = -1;
+    for (let i = 0; i < cues.length; i++) { if (cues[i].a <= t + 0.05) cur = i; else break; }
+    const chs = this.chapters();
+    let ch = -1;
+    for (let i = 0; i < chs.length; i++) { if (chs[i].at <= t + 0.05) ch = i; else break; }
+    if (cur !== this.state.cur || ch !== this.state.ch) this.setState({ cur, ch }, () => this.follow());
+  }
+  follow() {
+    // keep the spoken line in view inside the transcript box only (the page itself never jumps)
+    const box = this.box; if (!box || !this.state.open || Date.now() < (this.hold || 0)) return;
+    const el = box.querySelector('.tl.on'); if (!el) return;
+    const top = el.offsetTop - box.clientHeight * 0.35;
+    box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+  render({ b }) {
+    const { cues, open, cur, ch } = this.state;
+    const chs = this.chapters();
+    return html`<div class="w-text listen">
+      <div class="aud">${b.title ? html`<span>${b.title}</span>` : null}<audio ref=${(el) => { this.audio = el; }} src=${b.file || b.url} controls preload="metadata" onPlay=${quietStrip} onTimeUpdate=${() => this.tick()} onSeeked=${() => this.tick()}></audio></div>
+      ${chs.length ? html`<ol class="chap">${chs.map((c, i) => html`<li><button type="button" class=${i === ch ? 'on' : ''} onClick=${() => this.seek(c.at)}><span class="ct">${clock(c.at)}</span>${c.label}</button></li>`)}</ol>` : null}
+      ${cues && cues.length ? html`<button type="button" class="tbtn" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !open }, () => this.follow())}>${open ? 'hide the words' : 'follow along'}</button>` : null}
+      ${open && cues ? html`<div class="tbox" ref=${(el) => { this.box = el; }} onWheel=${() => { this.hold = Date.now() + 4000; }} onTouchMove=${() => { this.hold = Date.now() + 4000; }}>
+          ${cues.map((c, i) => html`<button type="button" class=${'tl' + (i === cur ? ' on' : i < cur ? ' past' : '')} onClick=${() => this.seek(c.a)}><span class="ct">${clock(c.a)}</span>${c.text}</button>`)}
+        </div>` : null}
+    </div>`;
+  }
+}
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -225,6 +302,7 @@ function Block({ b, i }) {
       return html`<figure class=${width(b.size, 'wide') + ' clip' + tight}><video src=${b.file} autoplay muted loop playsinline preload="metadata"></video><${Cap} text=${b.caption} /></figure>`;
     case 'audio':
       if (!b.file && !b.url) return null;
+      if ((b.chapters && b.chapters.length) || b.transcript || b.cues) return html`<${Listen} b=${b} />`;
       return html`<div class=${'w-text' + tight}><div class="aud"><span>${b.title}</span><audio src=${b.file || b.url} controls preload="none"></audio></div></div>`;
     case 'links':
       return html`<nav class=${'w-wide links' + tight} aria-label="links">${(b.items || []).filter((l) => l && l.url).map((l) => html`<a href=${l.url} target=${/^https?:/.test(l.url) ? '_blank' : '_self'} rel="noopener">${l.label || l.url}</a>`)}</nav>`;

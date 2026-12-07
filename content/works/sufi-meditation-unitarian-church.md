@@ -1,0 +1,16 @@
+---
+title: Sufi Meditation at the Unitarian Church
+form: talk
+year: '2023'
+details: sufi meditation · unitarian church, charleston, south carolina · april 2023
+line: a guided sufi meditation in charleston, during the residency at the foundation for spirituality & the arts.
+cover: ''
+hidden: false
+blocks:
+  - type: text
+    dropcap: true
+    body: '<p>A Sufi meditation for Charleston’s communities, led by Yusuf Misdaq at the Unitarian Church as part of his 2023 Spring Residency with the Foundation for Spirituality &amp; the Arts: rhythmic chanting, breath, and a focus on the human heart and creativity.</p>'
+  - type: audio
+    title: sufi meditation
+    url: https://archive.org/download/Unitarian-church-Sufi-Meditation/King%20St%20copy.m4a
+---

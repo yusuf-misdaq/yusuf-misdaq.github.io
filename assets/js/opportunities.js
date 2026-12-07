@@ -23,7 +23,8 @@ ${(v.menu || []).map((m) => html`
 <h2 class="oph">future opportunities</h2>
 <div class="ops">
 ${(v.ops || []).map((o) => html`
-<article class="op lapis" style="--r: ${o.rot}deg">
+<div class="opw">
+<article class=${'op lapis' + (v.pick === o.t ? ' on' : '')} style="--r: ${o.rot}deg" role="button" tabindex="0" aria-pressed=${v.pick === o.t ? 'true' : 'false'} onClick=${() => v.choose(o.t)} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v.choose(o.t); } }}>
 <span class="fx" aria-hidden="true">${(o.fk || []).map((f) => html`<i class="fk" style="left: ${f.x}%; top: ${f.y}%; width: ${f.w}px; height: ${f.h}px; transform: translate(-50%, -50%) rotate(${f.r}deg); opacity: ${f.o}; background: ${f.c}; border-radius: ${f.br}; filter: blur(${f.b}px)"></i>`)}</span>
 <div class="above">
 <h3 class="opt">${o.t}</h3>
@@ -32,6 +33,8 @@ ${(v.ops || []).map((o) => html`
 <p class="opm">payment: ${o.pay}</p>
 </div>
 </article>
+${v.pick === o.t ? html`<a class="op-take" href=${'contact.html?opp=' + encodeURIComponent(o.t)}>take opportunity?</a>` : null}
+</div>
 `)}
 </div>
 </main>
@@ -129,6 +132,8 @@ class Component extends DCLogic {
       fkFoot: this._fkFoot || (this._fkFoot = this.flecks(Math.floor(Math.random() * 1e9), 1.6)),
       ops: this._ops,
       menu: menu,
+      pick: this._pick || null,
+      choose: (t) => { this._pick = this._pick === t ? null : t; this.forceUpdate(); },
       holdOn: () => { this._hold = true; },
       holdOff: () => { this._hold = false; }
     };

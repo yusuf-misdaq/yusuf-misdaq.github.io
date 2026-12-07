@@ -39,7 +39,7 @@ class Contact extends Component {
     const reason = this.props.reasons.find((r) => r.key === this.state.reason);
     const data = {
       access_key: ACCESS_KEY,
-      subject: '[' + (reason ? reason.label : 'letter') + '] from ' + f.name.value.trim(),
+      subject: (this.props.opp ? 'opportunity: ' + this.props.opp + ' · ' : '') + '[' + (reason ? reason.label : 'letter') + '] from ' + f.name.value.trim(),
       from_name: f.name.value.trim(),
       name: f.name.value.trim(),
       reason: reason ? reason.label : '',
@@ -57,7 +57,7 @@ class Contact extends Component {
       this.setState({ sending: false, error: 'the letter didn’t go through. please try again in a moment.' });
     }
   }
-  render({ currently, reasons, intro, elsewhere }) {
+  render({ currently, reasons, intro, elsewhere, opp }) {
     const { reason, sending, sent, error, time } = this.state;
     return html`<div class="page">
       <${Header} here="contact" />
@@ -73,13 +73,14 @@ class Contact extends Component {
           ? html`<section class="ct-done"><p class="ct-done-1">your letter is on its way.</p><p class="ct-done-2">thank you. it will be read in human time.</p></section>`
           : html`<section class="ct-ask">
             <h2 class="ct-q">what brings you here?</h2>
+            ${opp ? html`<p class="ct-opp">about: <b>${opp}</b></p>` : null}
             <div class="ct-reasons" role="group" aria-label="what brings you here">
               ${reasons.map((r) => html`<button type="button" class=${'ct-r' + (reason === r.key ? ' on' : '')} aria-pressed=${reason === r.key ? 'true' : 'false'} onClick=${() => this.setState({ reason: r.key })}>${r.label}</button>`)}
             </div>
             ${true
               ? html`<form class="ct-letter" onSubmit=${(e) => this.send(e)}>
                   <label class="ct-dear" for="ct-msg">Dear Yusuf,</label>
-                  <textarea id="ct-msg" name="message" required rows="9" placeholder=${(reasons.find((r) => r.key === reason) || {}).prompt || 'your letter....'}></textarea>
+                  <textarea id="ct-msg" name="message" required rows="9" defaultValue=${this.props.opp ? 'opportunity: ' + this.props.opp + '\n\n' : ''} placeholder=${(reasons.find((r) => r.key === reason) || {}).prompt || 'your letter....'}></textarea>
                   ${(EXTRA[reason] || []).map((x) => html`<label class="ct-f"><span>${x.label}</span><input name=${x.k} type="text" /></label>`)}
                   <label class="ct-f ct-sign"><span><b>name</b></span><input name="name" type="text" required autocomplete="name" /></label>
                   <label class="ct-f"><span><b>e-mail</b></span><input name="email" type="email" autocomplete="email" /></label>
@@ -102,6 +103,8 @@ export async function mount(el) {
   const c = (window.CONTENT.contact && !Array.isArray(window.CONTENT.contact) ? window.CONTENT.contact : null) || {};
   const reasons = (c.reasons || []).filter((r) => r && r.label && !r.hidden).map((r, i) => ({ key: r.key || 'r' + i, label: r.label, prompt: r.prompt || '' }));
   const elsewhere = (c.elsewhere || []).filter((l) => l && l.label && l.url);
-  render(html`<${Contact} currently=${c.currently || ''} intro=${c.intro || ''} reasons=${reasons} elsewhere=${elsewhere} />`, el);
+  let opp = '';
+  try { opp = (new URLSearchParams(location.search).get('opp') || '').slice(0, 120); } catch (e) {}
+  render(html`<${Contact} opp=${opp} currently=${c.currently || ''} intro=${c.intro || ''} reasons=${reasons} elsewhere=${elsewhere} />`, el);
   return () => render(null, el);
 }

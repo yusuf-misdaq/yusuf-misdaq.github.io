@@ -4,7 +4,8 @@ form: talk
 year: '2025'
 details: meditations on film, art and life · astralab spring film series · los angeles · 2025
 line: a short talk on film, art and life, before a screening of the runner.
-cover: ''
+cover: media/images/astralab-spring-screenings-2025.jpg
+coverWhole: true
 hidden: false
 blocks:
   - type: text
@@ -20,4 +21,8 @@ blocks:
       - { time: '5:37', label: why I love cinema }
       - { time: '10:47', label: the knowledge of the heart }
       - { time: '12:06', label: what you see was destined for you }
+  - type: image
+    image: media/images/astralab-spring-screenings-2025.jpg
+    size: text
+    caption: 'Astralab Spring Screenings: seven international art-house films on the theme of “slow change”, April–May 2025'
 ---

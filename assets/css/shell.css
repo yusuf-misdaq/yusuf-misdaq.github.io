@@ -72,3 +72,6 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .mi .real{display:flex !important;opacity:1 !important;color:#E3C47E;font-weight:800;font-size:16px;letter-spacing:-0.03em}
 .mi .gen{display:none !important}
 }
+
+/* the page you're on: its menu button's words are underlined (as well as the gold outline) */
+.mi[aria-current="page"] .poe,.mi[aria-current="page"] .real,.mi[aria-current="page"] .gen{text-decoration:underline;text-decoration-color:#E3C47E;text-decoration-thickness:2px;text-underline-offset:3px}

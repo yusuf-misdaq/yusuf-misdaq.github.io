@@ -6,6 +6,7 @@ details: meditations on film, art and life · astralab spring film series · los
 line: a short talk on film, art and life, before a screening of the runner.
 cover: media/images/astralab-spring-screenings-2025.jpg
 coverWhole: true
+hideCover: true
 hidden: false
 blocks:
   - type: text

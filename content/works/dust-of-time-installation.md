@@ -1,5 +1,5 @@
 ---
-title: "Dust of Time "
+title: "Dust of Time installation"
 form: space
 year: "2019"
 details: "installation · sculpture of light, silk, & glass · glendale public

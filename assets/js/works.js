@@ -216,6 +216,7 @@ class Component extends DCLogic {
       music: ['crop'],
       film: ['reel', 'canister'],
       novel: ['notebook'],
+      'short story': ['notebook'],
       poetry: ['notebook'],
       painting: ['canvas', 'frame'],
       sculpture: ['clay', 'vessel'],
@@ -224,7 +225,7 @@ class Component extends DCLogic {
     };
     const T = ['#A9583A', '#7A3E3E', '#5F6B4E', '#8E6B2E', '#2E4A8C', '#6B5A3A', '#9B5A55', '#3E5560'];
     const list = this.works().map((w, i) => {
-      const pool = V[w.cat];
+      const pool = V[w.cat] || ['notebook'];
       return Object.assign({}, w, {
         i: i,
         v: pool[Math.floor(Math.random() * pool.length)],
@@ -359,7 +360,7 @@ class Component extends DCLogic {
         return dir * (a.y - b.y);
       });
     }
-    const forms = ['all', 'music', 'film', 'novel', 'poetry', 'painting', 'sculpture', 'space', 'talk'];
+    const forms = ['all', 'music', 'film', 'novel', 'short story', 'poetry', 'painting', 'sculpture', 'space', 'talk'];
     const cats = forms.map((c) => ({
       label: c,
       on: c === cat ? 'tx-on' : '',

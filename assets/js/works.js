@@ -208,7 +208,8 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
   }
   works() {
-    return (CONTENT.works || []).filter((w) => !w.hidden && w.title).map((w) => ({ t: w.title, cat: w.form || 'music', y: w.year ? +w.year : null, meta: (w.details || '').replace(/\s+[-–|]\s+/g, ' · '), line: w.line || '', cover: w.cover || '', href: w.slug ? 'work.html?w=' + encodeURIComponent(w.slug) : '#', tags: Array.isArray(w.tags) ? w.tags : [] }));
+    return (CONTENT.works || []).filter((w) => !w.hidden && w.title).map((w) => ({ t: w.title, cat: w.form || 'music', y: w.year ? +w.year : null, meta: (w.details || '').replace(/\s+[-–|]\s+/g, ' · '), line: w.line || '', cover: (w.form === 'talk' ? '' : w.cover) || '', // talks show as plain lapis tiles
+ href: w.slug ? 'work.html?w=' + encodeURIComponent(w.slug) : '#', tags: Array.isArray(w.tags) ? w.tags : [] }));
   }
   makeBase() {
     const V = {

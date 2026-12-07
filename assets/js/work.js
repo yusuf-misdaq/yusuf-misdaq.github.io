@@ -386,7 +386,7 @@ class Work extends Component {
     if (!work) {
       return html`<div class="page"><${Header} here="selected works" /><main class="wk"><p class="wk-missing">this work isn't here. <a href="works.html">back to selected works</a></p></main></div>`;
     }
-    const hasCover = !!work.cover && !work.hideCover;
+    const hasCover = !!work.cover && !work.hideCover && work.form !== 'talk'; // talks keep a text-only header
     return html`<div class=${'page' + (work.page && work.page !== 'cream' ? ' pg-' + work.page : '')}>
       <${Header} here="selected works" />
       <main class="wk">

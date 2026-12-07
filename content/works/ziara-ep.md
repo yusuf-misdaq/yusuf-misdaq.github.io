@@ -2,7 +2,7 @@
 title: Ziyara EP
 form: music
 year: "2022"
-details: "electronic · hip-hop · 2022 · afghanistan"
+details: "electronic · hip-hop · 2022 · kabul, afghanistan + simi valley, usa"
 line: a three part movement of water through music
 cover: media/images/a163230994810.jpg
 hidden: false

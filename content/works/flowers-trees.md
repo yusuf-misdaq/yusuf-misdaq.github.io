@@ -2,7 +2,7 @@
 title: Flowers & Trees
 form: music
 year: '2005'
-details: "2005"
+details: "hip-hop · instrumental · 2005 · brighton, uk"
 line: a summery contemplation of childhood and purity.
 cover: media/images/flowers-trees-cover.jpg
 page: yellow

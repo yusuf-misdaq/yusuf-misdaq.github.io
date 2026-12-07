@@ -2,7 +2,7 @@
 title: Libyan Uprising
 form: film
 year: '2011'
-details: journalism · democracy now! · arab spring · 2011
+details: "journalism · libya · 2011"
 line: the final report, as field producer and director.
 cover: https://i.ytimg.com/vi/_jljrS7lTM0/hqdefault.jpg
 hidden: false

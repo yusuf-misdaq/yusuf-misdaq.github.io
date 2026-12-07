@@ -2,7 +2,7 @@
 title: "Tajjali "
 form: painting
 year: "2023"
-details: painting · woodwork · ai 
+details: "digital collage, photography, a.i. · charleston, south carolina · 2023"
 line: 'early ai art experiments met with painting and found wood "un-frames" in
   charleston, south carolina   '
 cover: media/images/ldr07884-1.jpg

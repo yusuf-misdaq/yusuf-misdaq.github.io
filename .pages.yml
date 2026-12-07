@@ -304,7 +304,7 @@ content:
                   - { name: time, label: "Time (m:ss or h:mm:ss)", type: string }
                   - { name: label, label: Chapter, type: string }
               - { name: transcript, label: "Transcript file (.vtt or .srt, e.g. exported from MacWhisper) for 'follow along'", type: file, options: { path: media/transcripts, extensions: [vtt, srt] } }
-              - { name: cues, label: "Or paste the .srt / .vtt text here instead", type: text }
+              - { name: cues, label: "Or paste the transcript here: .srt / .vtt text follows along; plain text (e.g. from Voice Memos) is shown to read", type: text }
           - name: pinned
             label: Pinned image beside scrolling text
             fields:

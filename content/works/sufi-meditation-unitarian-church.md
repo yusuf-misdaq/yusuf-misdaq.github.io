@@ -13,4 +13,13 @@ blocks:
   - type: audio
     title: sufi meditation
     url: https://archive.org/download/Unitarian-church-Sufi-Meditation/King%20St%20copy.m4a
+    transcript: media/transcripts/sufi-meditation-unitarian-church.srt
+    chapters:
+      - { time: '0:00', label: welcome }
+      - { time: '1:07', label: Yusuf begins }
+      - { time: '4:24', label: 'sohbat: the gathering' }
+      - { time: '24:20', label: 'muhasaba: self-auditing' }
+      - { time: '34:14', label: 'rabita: connection' }
+      - { time: '39:29', label: breathing }
+      - { time: '45:40', label: 'dhikr: chanting together' }
 ---

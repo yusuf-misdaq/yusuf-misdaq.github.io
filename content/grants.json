@@ -1,0 +1,279 @@
+{
+  "items": [
+    {
+      "section": "writers",
+      "title": "Wisconsin Institute for Creative Writing fellowships",
+      "by": "University of Wisconsin–Madison",
+      "amount": "at least $40,000 + health benefits",
+      "deadline": "2027-01-01",
+      "when": "",
+      "who": "poets and fiction writers with an MFA/PhD and no more than one book",
+      "link": "https://creativewriting.wisc.edu/fellowsapply/",
+      "show": true
+    },
+    {
+      "section": "writers",
+      "title": "Steinbeck Fellows Program",
+      "by": "San José State University",
+      "amount": "$15,000",
+      "deadline": "2027-01-04",
+      "when": "",
+      "who": "emerging writers of fiction, drama, creative nonfiction and biography (no poetry)",
+      "link": "https://www.sjsu.edu/steinbeck/",
+      "show": true
+    },
+    {
+      "section": "writers",
+      "title": "Biography Fellowships",
+      "by": "Leon Levy Center for Biography",
+      "amount": "$72,000 + writing space in new york",
+      "deadline": "2027-01-04",
+      "when": "",
+      "who": "writers working on a biography; first-time biographers preferred",
+      "link": "https://llcb.ws.gc.cuny.edu/fellowships/biography-fellowships/",
+      "show": true
+    },
+    {
+      "section": "writers",
+      "title": "Money for Women: poetry & creative nonfiction",
+      "by": "Barbara Deming Memorial Fund",
+      "amount": "$500–$3,000 ($25 fee)",
+      "deadline": "2027-01-31",
+      "when": "opens january 1",
+      "who": "feminist women writers in the us and canada",
+      "link": "https://demingfund.org/apply",
+      "show": true
+    },
+    {
+      "section": "writers",
+      "title": "Speculative Literature Foundation grants",
+      "by": "Speculative Literature Foundation",
+      "amount": "small grants, free to apply",
+      "deadline": "2027-05-31",
+      "when": "",
+      "who": "writers of speculative fiction: sci-fi, fantasy, folklore, ghost stories",
+      "link": "https://speculativeliterature.org/grants/",
+      "show": true
+    },
+    {
+      "section": "musicians",
+      "title": "Fromm Foundation Composer Fellowship",
+      "by": "Composers Conference",
+      "amount": "tuition + housing at the 2027 conference",
+      "deadline": "2027-01-02",
+      "when": "",
+      "who": "composers",
+      "link": "https://www.composersconference.org/fromm-foundation-composer-fellowship",
+      "show": true
+    },
+    {
+      "section": "musicians",
+      "title": "New Music Creator Fund",
+      "by": "New Music USA",
+      "amount": "up to $5,000",
+      "deadline": "2027-01-07",
+      "when": "",
+      "who": "us music creators in any genre",
+      "link": "https://newmusicusa.org/program/new-music-creator-fund/",
+      "show": true
+    },
+    {
+      "section": "musicians",
+      "title": "Commissioning Program",
+      "by": "Koussevitzky Music Foundation",
+      "amount": "commission for a new work",
+      "deadline": "2027-01-15",
+      "when": "",
+      "who": "composers, applying with a performing group",
+      "link": "https://www.koussevitzky.org/how-to-apply/",
+      "show": true
+    },
+    {
+      "section": "musicians",
+      "title": "Morton Gould Young Composer Awards",
+      "by": "The ASCAP Foundation",
+      "amount": "$500–$5,000",
+      "deadline": "2027-02-07",
+      "when": "",
+      "who": "composers aged 13 to 29 in the us",
+      "link": "https://www.ascapfoundation.org/",
+      "show": true
+    },
+    {
+      "section": "musicians",
+      "title": "Financial assistance",
+      "by": "MusiCares",
+      "amount": "help with rent, bills and health costs",
+      "deadline": "",
+      "when": "rolling",
+      "who": "music professionals facing hardship",
+      "link": "https://musicares.org/get-help/",
+      "show": true
+    },
+    {
+      "section": "visual artists",
+      "title": "Individual Support Grant",
+      "by": "Adolph & Esther Gottlieb Foundation",
+      "amount": "$25,000",
+      "deadline": "2027-01-15",
+      "when": "",
+      "who": "painters, sculptors and printmakers with 20+ years of mature work, in financial need",
+      "link": "https://www.gottliebfoundation.org/",
+      "show": true
+    },
+    {
+      "section": "visual artists",
+      "title": "Artist grants",
+      "by": "Pollock-Krasner Foundation",
+      "amount": "up to $50,000",
+      "deadline": "",
+      "when": "rolling",
+      "who": "professional painters, sculptors and works-on-paper artists",
+      "link": "https://pkf.org/",
+      "show": true
+    },
+    {
+      "section": "visual artists",
+      "title": "Medical Emergency Grants",
+      "by": "Rauschenberg Foundation / NYFA",
+      "amount": "up to $5,000",
+      "deadline": "",
+      "when": "rolling",
+      "who": "visual and media artists with a recent medical, dental or mental health emergency",
+      "link": "https://www.nyfa.org/?p=1511",
+      "show": true
+    },
+    {
+      "section": "visual artists",
+      "title": "Emergency Grant",
+      "by": "Adolph & Esther Gottlieb Foundation",
+      "amount": "one-time help",
+      "deadline": "",
+      "when": "rolling",
+      "who": "painters, sculptors and printmakers facing a sudden emergency",
+      "link": "https://www.gottliebfoundation.org/",
+      "show": true
+    },
+    {
+      "section": "visual artists",
+      "title": "Grants for Visual Artists",
+      "by": "Harpo Foundation",
+      "amount": "up to $10,000 ($15 fee)",
+      "deadline": "",
+      "when": "next round opens february 2027",
+      "who": "under-recognized us visual artists, 21+",
+      "link": "https://www.harpofoundation.org/",
+      "show": true
+    },
+    {
+      "section": "artists",
+      "title": "Residency (winter cycle)",
+      "by": "Yaddo",
+      "amount": "free residency, room, board and studio",
+      "deadline": "2026-12-20",
+      "when": "",
+      "who": "artists of all nations: visual art, writing, composition, performance, film",
+      "link": "https://www.yaddo.org/",
+      "show": true
+    },
+    {
+      "section": "artists",
+      "title": "Artist-in-Residence",
+      "by": "Appalachian Trail Conservancy",
+      "amount": "residency on the trail",
+      "deadline": "2027-01-03",
+      "when": "",
+      "who": "artists of all disciplines",
+      "link": "https://appalachiantrail.org/",
+      "show": true
+    },
+    {
+      "section": "artists",
+      "title": "Artist-in-Residence (summer 2027)",
+      "by": "Rocky Mountain National Park",
+      "amount": "two-week residency in the park",
+      "deadline": "2027-01-15",
+      "when": "",
+      "who": "artists of all creative disciplines; closes early at 75 applications",
+      "link": "https://www.nps.gov/romo/getinvolved/apply-for-the-rmnp-artist-in-residence-program.htm",
+      "show": true
+    },
+    {
+      "section": "artists",
+      "title": "Fellowships",
+      "by": "MacDowell",
+      "amount": "residency + need-based stipends",
+      "deadline": "2027-02-10",
+      "when": "opens january 15",
+      "who": "artists of all disciplines, from anywhere",
+      "link": "https://www.macdowell.org/",
+      "show": true
+    },
+    {
+      "section": "artists",
+      "title": "Emergency Grants",
+      "by": "Foundation for Contemporary Arts",
+      "amount": "$500–$3,000",
+      "deadline": "",
+      "when": "rolling, reviewed monthly",
+      "who": "experimental artists with a sudden chance to show work or a last-minute cost",
+      "link": "https://www.foundationforcontemporaryarts.org/grants/emergency-grants/process/",
+      "show": true
+    },
+    {
+      "section": "general",
+      "title": "Awesome Foundation grants",
+      "by": "Awesome Foundation",
+      "amount": "$1,000, no strings attached",
+      "deadline": "",
+      "when": "monthly",
+      "who": "anyone: individuals, groups, any kind of idea",
+      "link": "https://www.awesomefoundation.org/en",
+      "show": true
+    },
+    {
+      "section": "general",
+      "title": "Microgrants",
+      "by": "Small Ponds Charity",
+      "amount": "$100–$1,000",
+      "deadline": "",
+      "when": "rolling",
+      "who": "anyone with a project that helps their community; no nonprofit needed",
+      "link": "https://www.smallpondscharity.org/microgrants",
+      "show": true
+    },
+    {
+      "section": "general",
+      "title": "Community Leaders Grants",
+      "by": "CitizensNYC",
+      "amount": "up to $5,000",
+      "deadline": "2027-02-01",
+      "when": "",
+      "who": "resident-led community projects in new york city",
+      "link": "https://www.citizensnyc.org/clg/",
+      "show": true
+    },
+    {
+      "section": "general",
+      "title": "Project Microgrants",
+      "by": "Arts Council for Long Beach",
+      "amount": "microgrant",
+      "deadline": "2027-02-15",
+      "when": "",
+      "who": "free public projects that benefit long beach residents",
+      "link": "https://artslb.org/programs/grants/microgrants/",
+      "show": true
+    },
+    {
+      "section": "general",
+      "title": "Project Micro Grant",
+      "by": "Wild Wonder Foundation",
+      "amount": "micro grant",
+      "deadline": "",
+      "when": "opens january 1, 2027",
+      "who": "projects bringing nature journaling to communities and individuals",
+      "link": "https://www.wildwonder.org/grants",
+      "show": true
+    }
+  ]
+}

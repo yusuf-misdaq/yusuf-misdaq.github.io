@@ -432,6 +432,30 @@ content:
           - { name: showInTicker, label: Also show in the ticker, type: boolean }
           - { name: tickerText, label: "Short ticker text (optional, otherwise the title is used)", type: string }
 
+  - name: grants
+    label: Grants (under opportunities)
+    type: file
+    path: content/grants.json
+    format: json
+    fields:
+      - name: items
+        label: Grants
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.section} · {fields.title}"
+        fields:
+          - { name: section, label: Section, type: select, options: { values: [writers, musicians, visual artists, artists, general] } }
+          - { name: title, label: Name of the grant, type: string, required: true }
+          - { name: by, label: Who gives it, type: string }
+          - { name: amount, label: "Amount, e.g. up to $5,000", type: string }
+          - { name: deadline, label: "Deadline (it hides itself the day after)", type: date }
+          - { name: when, label: "Or a note, e.g. rolling / opens february 2027", type: string }
+          - { name: who, label: Who can apply, type: string }
+          - { name: link, label: Link to the funder's page, type: string, required: true }
+          - { name: show, label: Show on the site, type: boolean, default: true }
+
   - name: inspirations
     label: Inspirations wall
     type: file

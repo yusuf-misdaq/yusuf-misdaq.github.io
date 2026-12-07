@@ -37,6 +37,21 @@ ${v.pick === o.t ? html`<a class="op-take" href=${'contact.html?opp=' + encodeUR
 </div>
 `)}
 </div>
+${v.grants ? html`<section class="gr" aria-labelledby="gr-h">
+<h2 class="oph gr-h" id="gr-h">grants</h2>
+${v.grants.intro ? html`<p class="gr-intro">${v.grants.intro}</p>` : null}
+${v.grants.sections.map((sec) => html`<div class="gr-sec">
+<h3 class="gr-st">${sec.name}</h3>
+<ul class="gr-list">${sec.items.map((g) => html`<li><a class="gr-card" href=${g.link} target="_blank" rel="noopener">
+<span class="gr-t">${g.title}</span>
+<span class="gr-by">${g.by}</span>
+${g.amount ? html`<span class="gr-a">${g.amount}</span>` : null}
+${g.who ? html`<span class="gr-who">${g.who}</span>` : null}
+<span class="gr-d">${g.when}</span>
+</a></li>`)}</ul>
+</div>`)}
+<p class="gr-more">find more: ${v.grants.more.map((m, i) => html`${i ? ' · ' : ''}<a href=${m.url} target="_blank" rel="noopener">${m.label}</a>`)}</p>
+</section>` : null}
 </main>
 </div>
 `;
@@ -111,6 +126,34 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._t) clearInterval(this._t);
   }
+  grantVals() {
+    // grants list: grouped into sections, anything past its deadline hides itself
+    // the list file is stored as { items: [...] }, and the loader hands back just the items
+    const raw = CONTENT.grants, list = Array.isArray(raw) ? raw : (raw && raw.items) || [];
+    if (!list.length) return null;
+    const g = { items: list, intro: 'for artists, from around the web. deadlines change, so always check the funder’s own page before applying.' };
+    const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+    const today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const M = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const nice = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? M[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : s; };
+    const order = ['writers', 'musicians', 'visual artists', 'artists', 'general'];
+    const live = g.items.filter((x) => x && x.title && x.link && x.show !== false && (!x.deadline || x.deadline >= today));
+    const names = order.concat([...new Set(live.map((x) => x.section || 'general'))].filter((n) => !order.includes(n)));
+    const sections = names.map((name) => ({
+      name,
+      items: live.filter((x) => (x.section || 'general') === name)
+        .sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'))
+        .map((x) => Object.assign({}, x, { when: [x.deadline ? 'deadline ' + nice(x.deadline) : '', x.when || ''].filter(Boolean).join(' · ') }))
+    })).filter((s) => s.items.length);
+    if (!sections.length) return null;
+    const more = [
+      { label: 'nyfa source', url: 'https://source.nyfa.org/' },
+      { label: 'artrabbit', url: 'https://www.artrabbit.com/artist-opportunities' },
+      { label: 'funds for writers', url: 'https://fundsforwriters.com/grants/' },
+      { label: 'creative capital opportunities', url: 'https://creative-capital.org/' }
+    ];
+    return { intro: g.intro || '', sections, more };
+  }
   renderVals() {
     if (!this._seed) this._seed = Math.floor(Math.random() * 1e9);
     const defs = this.menuDefs();
@@ -128,7 +171,9 @@ class Component extends DCLogic {
       const raw = (CONTENT.opportunities || []).filter((o) => o.open && o.title).map((o) => ({ t: o.title, where: o.where || '', d: o.description || '', pay: o.payment || '' }));
       this._ops = raw.map((o, k) => Object.assign({}, o, { rot: ((Math.random() - 0.5) * 2.4).toFixed(2), fk: this.flecks(this._seed + 900 + k * 13, 0.55) }));
     }
+    if (this._grants === undefined) this._grants = this.grantVals();
     return {
+      grants: this._grants,
       fkFoot: this._fkFoot || (this._fkFoot = this.flecks(Math.floor(Math.random() * 1e9), 1.6)),
       ops: this._ops,
       menu: menu,
@@ -140,7 +185,7 @@ class Component extends DCLogic {
   }
 }
 
-export const files = ["opportunities", "settings"];
+export const files = ["opportunities", "settings", "grants"];
 const defaults = {"menuRotation": "slowly"};
 export async function mount(el) {
   await loadContent(files);

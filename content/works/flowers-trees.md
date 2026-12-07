@@ -2,7 +2,7 @@
 title: Flowers & Trees
 form: music
 year: '2005'
-details: lp · 2005
+details: "2005"
 line: a summery contemplation of childhood and purity.
 cover: media/images/flowers-trees-cover.jpg
 page: yellow

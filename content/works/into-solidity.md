@@ -2,7 +2,7 @@
 title: Into Solidity
 form: poetry
 year: ''
-details: poetry · vol. 2 · [year]
+details: ""
 line: from detachment toward solid ground.
 cover: ''
 hidden: false

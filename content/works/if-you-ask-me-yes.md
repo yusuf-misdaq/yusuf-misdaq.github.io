@@ -2,7 +2,7 @@
 title: If You Ask Me, Yes
 form: music
 year: '2013'
-details: lp · 19 tracks · 2013
+details: "2013"
 line: future hip-hop, world-folk, dub, spoken word and found sound.
 cover: media/images/if-you-ask-me-yes.webp
 hidden: false

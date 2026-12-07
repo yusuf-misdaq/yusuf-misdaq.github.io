@@ -2,7 +2,7 @@
 title: Frozen Fountain
 form: poetry
 year: '2009'
-details: art book · 73 pages · 70 plates / poems · 2007–09
+details: "2007–09 · 73 pages"
 line: seventy plates with photographer harry nizard.
 cover: media/images/frozen-fountain-plate-1.jpg
 coverWhole: true

@@ -2,7 +2,7 @@
 title: From a Western Box
 form: music
 year: '2004'
-details: hip-hop · electronica · ambient · march 5, 2004
+details: "hip-hop · electronica · ambient · 2004"
 line: debut lp. instrumental hip-hop from the war-on-terror years.
 cover: media/images/from-a-western-box-cover.jpg
 hidden: false

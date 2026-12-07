@@ -2,7 +2,7 @@
 title: Maborosi, Grief, and How It Touches Everything
 form: talk
 year: '2025'
-details: spring 2025
+details: "astralab, los angeles · spring 2025"
 line: grief, faith and a film i have loved since i was young.
 cover: media/images/maborosi-still.jpg
 hideCover: true

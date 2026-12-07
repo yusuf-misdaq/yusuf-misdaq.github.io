@@ -30,6 +30,7 @@ if (fs.existsSync(dir)) {
     if (data.year != null) data.year = String(data.year);
     fs.writeFileSync(dir + '/' + slug + '.json', JSON.stringify(data));
     if (data.title) seen.add(key(data.title));
+    seen.add('slug:' + slug); // a renamed work keeps its file name, so its old title never comes back from the older list
     if (!data.hidden && data.title) items.push(tile(slug, data));
   }
 } else {
@@ -37,7 +38,7 @@ if (fs.existsSync(dir)) {
   fs.mkdirSync(dir, { recursive: true });
 }
 for (const w of older) {
-  if (seen.has(key(w.title))) continue;
+  if (seen.has(key(w.title)) || (w.slug && seen.has('slug:' + w.slug))) continue;
   const slug = w.slug || slugify(w.title);
   if (!fs.existsSync(dir + '/' + slug + '.json')) fs.writeFileSync(dir + '/' + slug + '.json', JSON.stringify(Object.assign({}, w, { slug, blocks: w.blocks || [] })));
   items.push(tile(slug, w));

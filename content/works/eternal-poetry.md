@@ -2,7 +2,7 @@
 title: Eternal Poetry
 form: poetry
 year: '2022'
-details: code · archive · random · 2022
+details: "code · ongoing"
 line: 'living code: an archive of poems and lyrics, read at random.'
 cover: media/images/eternal-poetry-charleston-2023.jpg
 hidden: false

@@ -2,7 +2,7 @@
 title: Misted Almond Legacy
 form: music
 year: "2017"
-details: lp · hawai’i · 2017
+details: "2017 · hawai’i"
 line: love songs on a bare lo-fi backdrop.
 cover: media/images/a016460265110.jpg
 hidden: false

@@ -2,7 +2,7 @@
 title: Ocean of Safety
 form: film
 year: '2014'
-details: experimental feature film · digital projection · 45 mins · 2014
+details: "experimental feature film · 45 mins · 2014"
 line: two hundred films remixed into one mosaic, starring michael douglas as humanity.
 cover: media/images/ocean-of-safety-poster.jpg
 coverWhole: true

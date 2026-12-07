@@ -1,8 +1,8 @@
 ---
-title: Sufi Meditation at the Unitarian Church
+title: Aspects of Sufi Meditation
 form: talk
 year: '2023'
-details: sufi meditation · unitarian church, charleston, south carolina · april 29, 2023
+details: a talk & guided meditation · unitarian church, charleston, south carolina · foundation for spirituality & the arts · april 29, 2023
 line: a guided sufi meditation in charleston, during the residency at the foundation for spirituality & the arts.
 cover: media/images/sufi-meditation-unitarian-church.jpg
 hidden: false
@@ -14,7 +14,7 @@ blocks:
     image: media/images/sufi-meditation-unitarian-church.jpg
     size: wide
   - type: audio
-    title: sufi meditation
+    title: aspects of sufi meditation
     url: https://archive.org/download/Unitarian-church-Sufi-Meditation/King%20St%20copy.m4a
     transcript: media/transcripts/sufi-meditation-unitarian-church.srt
     chapters:

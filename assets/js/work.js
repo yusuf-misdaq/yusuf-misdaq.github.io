@@ -183,7 +183,7 @@ function parseCues(txt) {
 class Listen extends Component {
   constructor(p) {
     super(p);
-    this.state = { cues: null, open: false, cur: -1, ch: -1 };
+    this.state = { cues: null, open: true, cur: -1, ch: -1 };
   }
   componentDidMount() {
     const b = this.props.b;
@@ -223,14 +223,14 @@ class Listen extends Component {
     const { cues, open, cur, ch } = this.state;
     const chs = this.chapters();
     return html`<div class="w-text listen">
-      <div class="aud">${b.title ? html`<span>${b.title}</span>` : null}<audio ref=${(el) => { this.audio = el; }} src=${b.file || b.url} controls preload="metadata" onPlay=${quietStrip} onTimeUpdate=${() => this.tick()} onSeeked=${() => this.tick()}></audio></div>
       ${chs.length ? html`<ol class="chap">${chs.map((c, i) => html`<li><button type="button" class=${i === ch ? 'on' : ''} onClick=${() => this.seek(c.at)}><span class="ct">${clock(c.at)}</span>${c.label}</button></li>`)}</ol>` : null}
-      ${this.state.plain ? html`<button type="button" class="tbtn" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !open })}>${open ? 'hide the words' : 'read the words'}</button>` : null}
+      <div class="aud">${b.title ? html`<span>${b.title}</span>` : null}<audio ref=${(el) => { this.audio = el; }} src=${b.file || b.url} controls preload="metadata" onPlay=${quietStrip} onTimeUpdate=${() => this.tick()} onSeeked=${() => this.tick()}></audio></div>
       ${open && this.state.plain ? html`<div class="tbox plain">${this.state.plain.map((t) => html`<p>${t}</p>`)}</div>` : null}
-      ${cues && cues.length ? html`<button type="button" class="tbtn" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !open }, () => this.follow())}>${open ? 'hide the words' : 'follow along'}</button>` : null}
       ${open && cues ? html`<div class="tbox" ref=${(el) => { this.box = el; }} onWheel=${() => { this.hold = Date.now() + 4000; }} onTouchMove=${() => { this.hold = Date.now() + 4000; }}>
           ${cues.map((c, i) => html`<button type="button" class=${'tl' + (i === cur ? ' on' : i < cur ? ' past' : '')} onClick=${() => this.seek(c.a)}><span class="ct">${clock(c.a)}</span>${c.text}</button>`)}
         </div>` : null}
+      ${this.state.plain ? html`<button type="button" class="tbtn" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !open })}>${open ? 'hide the words' : 'read the words'}</button>` : null}
+      ${cues && cues.length ? html`<button type="button" class="tbtn" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !open }, () => this.follow())}>${open ? 'hide the words' : 'follow along'}</button>` : null}
     </div>`;
   }
 }

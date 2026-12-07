@@ -1,8 +1,8 @@
 ---
 title: Miscreants Rampage
 form: short story
-year: ''
-details: ''
+year: '2024'
+details: "11 min. read · 2024"
 line: ''
 cover: ''
 hidden: false

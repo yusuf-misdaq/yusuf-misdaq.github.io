@@ -1,8 +1,8 @@
 ---
 title: The Ballad of Poo-poo McGee
 form: short story
-year: ''
-details: ''
+year: '2022'
+details: "45 min. read · 2022"
 line: ''
 cover: ''
 hidden: false

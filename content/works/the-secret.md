@@ -1,8 +1,8 @@
 ---
 title: The Secret
 form: short story
-year: ''
-details: ''
+year: '2020'
+details: "9 min. read · 2020"
 line: ''
 cover: ''
 hidden: false

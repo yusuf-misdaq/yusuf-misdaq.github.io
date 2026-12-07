@@ -1,8 +1,8 @@
 ---
 title: Together
 form: short story
-year: ''
-details: ''
+year: '2025'
+details: "44 min. read · 2025"
 line: ''
 cover: ''
 hidden: false

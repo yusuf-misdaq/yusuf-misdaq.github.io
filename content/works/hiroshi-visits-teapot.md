@@ -1,14 +1,16 @@
 ---
 title: Hiroshi Visits Teapot
 form: short story
-year: ''
-details: ''
+year: '2025'
+details: "6 min. read · 2025"
 line: ''
 cover: ''
 hidden: false
 blocks:
 - type: text
-  body: '<p><em>Transcribed voice message from Hiroshi Matsura, Deputy Technical Officer of the corporation, to his close colleague Yoshio, June 1st, 2034 [translated from Japanese]</em></p>
+  body: '<p><em>For Sorina and Alex</em></p>
+
+    <p><em>Transcribed voice message from Hiroshi Matsura, Deputy Technical Officer of the corporation, to his close colleague Yoshio, June 1st, 2034 [translated from Japanese]</em></p>
 
     <p>Yes, I arrived at Los Angeles. The trip was easy, nice food on the plane, except the rice was hard. And it was not what I expected. In the morning I woke in my hotel, which was a boring miserable place, and I watched the sun go down. I thought it was meant to rise, but it looked like it was going down. Am I going crazy? Anyway, before the conference I saw parrots outside the hotel window. Parrots! And it keeps saying I love you, I love you. What a strange way to start the day! Anyway, the conference was the usual stupidity, lots of glad-handers and suck-ups and more Americans than I thought there would be. I think we will get the contract. My pants are too small, I needed to get elastic ones.</p>
 

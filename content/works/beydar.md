@@ -4,7 +4,8 @@ form: space
 year: '2020'
 details: activation pulse · online · 2020
 line: a collaborative spiritual activation for the Afghan diaspora.
-cover: ''
+cover: media/images/beydar-logo.jpg
+coverWhole: true
 hidden: false
 blocks:
   - type: text

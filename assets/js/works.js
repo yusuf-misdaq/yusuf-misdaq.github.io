@@ -41,16 +41,15 @@ ${(v.fk1 || []).map((f) => html`
 </div>
 </section>
 
-<div class="mono" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 40px; margin-top: 22px">
-<nav class="flt" aria-label="filter by form">
+<div class="fbar">
+<nav class="flt cats" aria-label="filter by form">
 ${(v.cats || []).map((c) => html`
 <button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>
 `)}
 </nav>
-<nav class="flt" aria-label="order">
-${(v.sorts || []).map((c) => html`
-<button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>
-`)}
+<nav class="srt mono" aria-label="order">
+<span class="srt-l" aria-hidden="true">sort</span>
+<span class="srt-pill">${(v.sorts || []).map((c) => html`<button class="sx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</span>
 </nav>
 </div>
 

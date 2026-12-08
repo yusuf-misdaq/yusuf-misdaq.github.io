@@ -67,6 +67,21 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .tx:focus-visible{outline:2px solid #2E4A8C;outline-offset:2px}
 .tx-on{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px}
 .sep{color:#7A5A1E;opacity:.6}
+/* categories (what you're looking at): bold heading type, gold underline on the current one */
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 40px;margin-top:22px}
+.cats{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.03em;gap:0 20px}
+.cats .tx{color:#2E4A8C;padding:8px 0}
+.cats .tx:hover{color:var(--ink)}
+.cats .tx-on{color:var(--ink);text-decoration:underline;text-decoration-color:#E3C47E;text-decoration-thickness:3px;text-underline-offset:6px}
+/* sort (how it's arranged): small, boxed, like a switch */
+.srt{display:flex;align-items:center;gap:10px;font-size:12px}
+.srt-l{color:#7A5A1E;letter-spacing:-0.04em}
+.srt-pill{display:inline-flex;border:1.5px solid #1E2B55;border-radius:999px;padding:3px;gap:2px}
+.sx{border:none;background:none;cursor:pointer;font:inherit;letter-spacing:-0.04em;text-transform:lowercase;color:#1E2B55;padding:6px 12px;min-height:32px;border-radius:999px;transition:background .15s}
+.sx:hover{background:rgba(227,196,126,.35)}
+.sx:focus-visible{outline:2px solid #2E4A8C;outline-offset:2px}
+.sx.tx-on{background:#E3C47E;color:#1E2B55;font-weight:600;text-decoration:none}
+@media (max-width:640px){.fbar{flex-direction:column;align-items:flex-start;gap:4px}.cats{font-size:17px;gap:0 16px}.srt{margin-top:6px}.sx{padding:6px 10px}}
 
 /* the totem */
 .totem{position:relative;padding:56px 0 40px}

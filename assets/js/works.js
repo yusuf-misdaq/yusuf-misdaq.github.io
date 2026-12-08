@@ -359,8 +359,9 @@ class Component extends DCLogic {
       });
     }
     const forms = ['all', 'music', 'film', 'novel', 'short story', 'poetry', 'painting', 'sculpture', 'space', 'talk'];
+    const shown = (c) => (c === 'short story' ? 'short-story' : c); // how a category's name is written on screen
     const cats = forms.map((c) => ({
-      label: c,
+      label: shown(c),
       on: c === cat ? 'tx-on' : '',
       pressed: c === cat ? 'true' : 'false',
       pick: () => this.setState({ cat: c, sort: undefined })
@@ -399,7 +400,7 @@ class Component extends DCLogic {
       sorts: sorts,
       cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + cardSpeckle, cardSpeckle, sort === 'order'),
       tidyCls: sort === 'order' ? 'tidy' : '',
-      line1: cat === 'all' ? 'selected works' : cat,
+      line1: cat === 'all' ? 'selected works' : shown(cat),
       line2: String(n),
       posterCollage: (this.props.posterPhoto ?? 'collage') === 'collage',
       posterPainting: (this.props.posterPhoto ?? 'collage') === 'painting',

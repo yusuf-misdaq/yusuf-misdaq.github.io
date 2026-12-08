@@ -198,6 +198,12 @@ class Component extends DCLogic {
       const days = dayNo(this.moonPhaseTime(k)) - t0;
       if (days >= 0 && days <= 7 && (!best || days < best.days)) best = { days, full: (k % 1) !== 0 };
     }
+    // the three days after a new moon: a short note that a new lunar month has begun
+    for (let i = 0; i < 6; i++) {
+      const k = k0 + i;
+      const ago = t0 - dayNo(this.moonPhaseTime(k));
+      if (ago >= 1 && ago <= 3) return { label: '\u{1F319}', cls: 'tmoon', text: 'We are in a new lunar month — the new moon was ' + (ago === 1 ? 'one day' : ago === 2 ? 'two days' : 'three days') + ' ago' };
+    }
     if (!best) return null;
     const icon = best.full ? '\u{1F315}' : '\u{1F319}';
     if (best.days === 0) return { label: 'tonight', cls: 'tday', text: icon + ' ' + (best.full ? 'The moon is full!' : 'The moon is new'), tonight: true };

@@ -48,7 +48,6 @@ ${(v.cats || []).map((c) => html`
 `)}
 </nav>
 <nav class="srt mono" aria-label="order">
-<span class="srt-l" aria-hidden="true">sort</span>
 <span class="srt-pill">${(v.sorts || []).map((c) => html`<button class="sx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</span>
 </nav>
 </div>

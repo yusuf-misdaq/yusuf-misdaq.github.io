@@ -46,3 +46,30 @@ for (const w of older) {
 }
 fs.writeFileSync('content/works.json', JSON.stringify({ items }, null, 2) + '\n');
 console.log('prepared ' + items.length + ' works');
+
+// ---- yushall: stills and sounds sent from the phone ----
+// the iPhone Shortcut drops files into media/yushall named by the moment they were sent:
+//   20261209-122100.jpg  (a still)    20261209-122100.txt  (its caption, optional)    20261209-122400.m4a  (a sound)
+// a sound sent within 20 minutes of a still joins that still; a sound on its own becomes a sound-only post.
+{
+  const ydir = 'media/yushall';
+  const stamp = (n) => { const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/.exec(n); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null; };
+  const posts = [];
+  if (fs.existsSync(ydir)) {
+    const names = fs.readdirSync(ydir).filter((n) => !n.startsWith('.')).sort();
+    const stem = (n) => n.replace(/\.[^.]+$/, '');
+    const caption = (s) => { const f = ydir + '/' + s + '.txt'; return fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim() : ''; };
+    for (const n of names) if (/\.(jpe?g|png|webp)$/i.test(n) && stamp(n) != null) posts.push({ id: stem(n), t: stamp(n), img: ydir + '/' + n, caption: caption(stem(n)), audio: '' });
+    const sounds = names.filter((n) => /\.(m4a|mp3|aac|wav|ogg)$/i.test(n) && stamp(n) != null);
+    for (const n of sounds) {
+      const t = stamp(n);
+      let best = null;
+      for (const p of posts) { const d = Math.abs(p.t - t); if (!p.audio && d <= 20 * 60000 && (!best || d < Math.abs(best.t - t))) best = p; }
+      if (best) { best.audio = ydir + '/' + n; if (!best.caption) best.caption = caption(stem(n)); }
+      else posts.push({ id: stem(n), t, img: '', caption: caption(stem(n)), audio: ydir + '/' + n });
+    }
+  }
+  posts.sort((a, b) => b.t - a.t);
+  fs.writeFileSync('content/yushall.json', JSON.stringify({ items: posts }, null, 2) + '\n');
+  console.log('prepared ' + posts.length + ' yushall posts');
+}

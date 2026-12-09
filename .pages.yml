@@ -455,6 +455,17 @@ content:
           - { name: showInTicker, label: Also show in the ticker, type: boolean }
           - { name: tickerText, label: "Short ticker text (optional, otherwise the title is used)", type: string }
 
+  - name: yushall-words
+    label: yushall (words on the page)
+    type: file
+    path: content/yushall-words.json
+    format: json
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: intro, label: Line under the title, type: text }
+      - { name: nots, label: "you shall not…", type: string, list: true }
+      - { name: shalls, label: "you shall…", type: string, list: true }
+
   - name: grants
     label: Grants (under opportunities)
     type: file

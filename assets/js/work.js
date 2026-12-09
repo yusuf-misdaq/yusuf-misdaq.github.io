@@ -257,13 +257,22 @@ class Crate extends Component {
   componentDidMount() {
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = this.mixes().findIndex((m) => mixSlug(m.title) === h);
-    if (i >= 0) { this.pick(i, false); setTimeout(() => { const el = this.base && this.base.querySelector('.crate-deck'); if (el) el.scrollIntoView({ block: 'center' }); }, 300); }
+    if (i >= 0) { this.fromLink = true; this.pick(i, false); setTimeout(() => { const el = this.base && this.base.querySelector('.crate-deck'); if (el) el.scrollIntoView({ block: 'center' }); }, 300); }
   }
   componentDidUpdate(_, prev) {
     // bring the pulled-out sleeve to the middle of the crate row (sideways only, so the page itself doesn't jump)
     if (prev.sel !== this.state.sel && this.base) {
       const row = this.base.querySelector('.crate-row'), el = row && row.querySelectorAll('.sleeve')[this.state.sel];
-      if (row && el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+      if (row && el) {
+        // the record slides out where it stands; the row only moves if the sleeve or its vinyl would be cut off at an edge
+        const left = el.offsetLeft - 12, right = el.offsetLeft + el.offsetWidth * 1.42 + 12;
+        const view0 = row.scrollLeft, view1 = view0 + row.clientWidth;
+        let to = null;
+        if (this.fromLink) { to = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2; this.fromLink = false; }
+        else if (right > view1) to = Math.min(left, right - row.clientWidth);
+        else if (left < view0) to = left;
+        if (to !== null) row.scrollTo({ left: to, behavior: 'smooth' });
+      }
     }
   }
   componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); }

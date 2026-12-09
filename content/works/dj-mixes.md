@@ -139,7 +139,7 @@ blocks:
     title: keep the crate spinning
     text: 'In the last year, these mixes were played nearly 800 times — up to 690 hours of listening. Keeping them online costs money every year.
 
-      If my mixes have kept you company, a small gift will help them online for others.'
+      If my mixes have kept you company, pay it forward for someone else.'
     venmo: Yosuf-Misdaq
     eth: '0x60360A89C63E249d219FFAeA351DaE78e8CA7453'
 ---

@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br>Hiroshi Matsura (Marketing Director, Corporation)<br>Yoshio (Chief Engineer, Corporation)<br>Hiromi (Wife)<br>Sorina (Painter, Teapot)<br>Alex (Husband)</p>
+  body: <p class="players"><u>The Players</u><br><br>Hiroshi Matsura (Marketing Director, Corporation)<br>Yoshio (Chief Engineer, Corporation)<br>Hiromi (Wife)<br>Sorina (Painter, Teapot)<br>Alex (Husband)<br><br>Written by Yusuf Misdaq</p>
 - type: text
   body: '<p><em>For Sorina and Alex</em></p>
 

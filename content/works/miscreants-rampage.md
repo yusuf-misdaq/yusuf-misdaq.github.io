@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br>The Drunken Miscreant<br>Vic (Friend)<br>The Bird</p>
+  body: <p class="players"><u>The Players</u><br><br>The Drunken Miscreant<br>Vic (Friend)<br>The Bird<br><br>Written by Yusuf Misdaq</p>
 - type: soundcloud
   url: https://soundcloud.com/nefisa-uk/miscreants-rampage
   title: 'listen: yusuf reads the story'

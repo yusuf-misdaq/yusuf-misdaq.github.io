@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br>The Musician<br>Takemine Guitar</p>
+  body: <p class="players"><u>The Players</u><br><br>The Musician<br>Takemine Guitar<br><br>Written by Yusuf Misdaq</p>
 - type: text
   body: '<p><em>For guitar players &amp; all makers of music</em></p>
 

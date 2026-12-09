@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br>Cindy (University student)<br>Gay Truck Driver</p>
+  body: <p class="players"><u>The Players</u><br><br>Cindy (University student)<br>Gay Truck Driver<br><br>Written by Yusuf Misdaq</p>
 - type: text
   body: '<p><em>For Cynthia</em></p>
 

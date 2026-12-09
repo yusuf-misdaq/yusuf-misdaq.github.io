@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br>David (Street Vendor)<br>Shirley (Wife)<br>Fang (Wholesaler)</p>
+  body: <p class="players"><u>The Players</u><br><br>David (Street Vendor)<br>Shirley (Wife)<br>Fang (Wholesaler)<br><br>Written by Yusuf Misdaq</p>
 - type: text
   body: '<h3>IN THE ABODE</h3>
 

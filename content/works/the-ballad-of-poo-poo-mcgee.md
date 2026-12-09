@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br>Paul (Owner, McGee’s bar)<br>Esouaria (Customer service, Whole Foods)<br>Kathy (Waitress, McGee’s)<br>Jaden (Chef, McGee’s)<br>Gina (Bakery, Whole Foods)<br>Michael Jackson (Living spirit)<br>Ahmad (Dreamer, Mosul, Iraq)<br>Aisha (Pharmacist, Mosul, Iraq)</p>
+  body: <p class="players"><u>The Players</u><br><br>Paul (Owner, McGee’s bar)<br>Esouaria (Customer service, Whole Foods)<br>Kathy (Waitress, McGee’s)<br>Jaden (Chef, McGee’s)<br>Gina (Bakery, Whole Foods)<br>Michael Jackson (Living spirit)<br>Ahmad (Dreamer, Mosul, Iraq)<br>Aisha (Pharmacist, Mosul, Iraq)<br><br>Written by Yusuf Misdaq</p>
 - type: soundcloud
   url: https://soundcloud.com/nefisa-uk/the-ballad-of-poo-poo-mcgee
   title: 'listen: yusuf reads the story'

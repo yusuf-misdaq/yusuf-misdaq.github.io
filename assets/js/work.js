@@ -302,6 +302,7 @@ class Crate extends Component {
     const m = mixes[sel];
     const src = m ? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(m.url)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false' : '';
     return html`<div class="w-wide crate">
+      <p class="crate-hint">pick a record (slide right/left for more)</p>
       <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.pick(i, true)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${'play ' + x.title}>
         <span class="disc" aria-hidden="true"><i></i></span>
         <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${x.title}</span>`}</span>
@@ -317,7 +318,7 @@ class Crate extends Component {
         </div>
         <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
-      </div>` : html`<p class="crate-hint">pick a record (slide right/left for more)</p>`}
+      </div>` : null}
     </div>`;
   }
 }

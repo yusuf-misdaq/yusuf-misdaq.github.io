@@ -277,6 +277,7 @@ a.half:hover .go{opacity:1}
 .pg-yellow .vletter{background:#FFF7DA}
 .crate{margin-top:8px}
 .crate-row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 8px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.crate-row::after{content:"";flex:0 0 calc(min(240px,62vw) * .42)}
 .sleeve{position:relative;flex:0 0 auto;transition:transform .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1);width:min(240px,62vw);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;scroll-snap-align:center;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .sleeve:hover{transform:rotate(0deg) translateY(-6px)}
 .sleeve.out{transform:rotate(0deg) translateY(-18px) scale(1.04);z-index:3;margin-right:calc(min(240px,62vw) * .4)}
@@ -291,7 +292,7 @@ a.half:hover .go{opacity:1}
 .sleeve.out .disc{transform:translateX(38%)}
 .sleeve.spin .disc{animation:crate-spin 1.8s linear infinite}
 @keyframes crate-spin{from{transform:translateX(38%) rotate(0)}to{transform:translateX(38%) rotate(360deg)}}
-.crate-hint{text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.06em;color:#7A5A1E}
+.crate-hint{margin:28px 0 6px;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.06em;color:#7A5A1E}
 .crate-deck{max-width:640px;margin:6px auto 0;padding:22px 24px;border:2px solid #1E2B55;border-radius:3px;background:#F4EBD6}
 .cd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
 .cd-t{margin:0;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.03em;color:#1E2B55;text-transform:lowercase}

@@ -2,11 +2,13 @@
 title: The Secret
 form: short story
 year: '2020'
-details: "9 min. read · 2020"
-line: ''
+details: 9 min. read · 2020
+line: A young undergraduate student in Colorado has an unexpected, intimate, spiritual experience.
 cover: ''
 hidden: false
 blocks:
+- type: text
+  body: <p class="players"><u>The Players</u><br>Cindy (University student)<br>Gay Truck Driver</p>
 - type: text
   body: '<p><em>For Cynthia</em></p>
 

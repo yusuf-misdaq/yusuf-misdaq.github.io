@@ -2,11 +2,13 @@
 title: Hiroshi Visits Teapot
 form: short story
 year: '2025'
-details: "6 min. read · 2025"
-line: ''
+details: 6 min. read · 2025
+line: Hiroshi visits Los Angeles for work and, after an interesting day, sends this long audio message to his colleague and close friend back in Japan.
 cover: ''
 hidden: false
 blocks:
+- type: text
+  body: <p class="players"><u>The Players</u><br>Hiroshi Matsura (Marketing Director, Corporation)<br>Yoshio (Chief Engineer, Corporation)<br>Hiromi (Wife)<br>Sorina (Painter, Teapot)<br>Alex (Husband)</p>
 - type: text
   body: '<p><em>For Sorina and Alex</em></p>
 

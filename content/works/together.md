@@ -2,11 +2,13 @@
 title: Together
 form: short story
 year: '2025'
-details: "44 min. read · 2025"
-line: ''
+details: 44 min. read · 2025
+line: A visionary Ghanaian street vendor on Manhattan’s Lower East Side fights against monotony as he sells cheap iPhone cases & yoga pants to disinterested passers-by. Things begin to change when sensuality & love are activated within him.
 cover: ''
 hidden: false
 blocks:
+- type: text
+  body: <p class="players"><u>The Players</u><br>David (Street Vendor)<br>Shirley (Wife)<br>Fang (Wholesaler)</p>
 - type: text
   body: '<h3>IN THE ABODE</h3>
 

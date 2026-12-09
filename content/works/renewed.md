@@ -2,11 +2,13 @@
 title: Renewed
 form: short story
 year: '2024'
-details: "6 min. read · 2024"
-line: ''
+details: 6 min. read · 2024
+line: A musician picks out his first guitar from a storage unit, triggering memories of an earlier, pure period in his life.
 cover: ''
 hidden: false
 blocks:
+- type: text
+  body: <p class="players"><u>The Players</u><br>The Musician<br>Takemine Guitar</p>
 - type: text
   body: '<p><em>For guitar players &amp; all makers of music</em></p>
 

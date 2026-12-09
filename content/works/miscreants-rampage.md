@@ -2,11 +2,13 @@
 title: Miscreants Rampage
 form: short story
 year: '2024'
-details: "11 min. read · 2024"
-line: ''
+details: 11 min. read · 2024
+line: A bitter, drunken man stumbles through a modern city and has hostile encounters with ‘normal’ members of society until he finds two friends.
 cover: ''
 hidden: false
 blocks:
+- type: text
+  body: <p class="players"><u>The Players</u><br>The Drunken Miscreant<br>Vic (Friend)<br>The Bird</p>
 - type: soundcloud
   url: https://soundcloud.com/nefisa-uk/miscreants-rampage
   title: 'listen: yusuf reads the story'

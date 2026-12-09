@@ -244,6 +244,7 @@ const loadSC = () => scApi || (scApi = new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'https://w.soundcloud.com/player/api.js';
   s.onload = () => ok(window.SC); s.onerror = () => { scApi = null; no(); }; document.head.appendChild(s);
 }));
+const mixName = (t) => String(t || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').trim(); // the date in [brackets] is shown on its own, so not in the name
 const SLEEVE = ['#1E2B55', '#DDA0B4', '#E3C47E', '#A8D5BA', '#2E4A8C'];
 class Crate extends Component {
   constructor(p) {
@@ -303,12 +304,12 @@ class Crate extends Component {
     const src = m ? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(m.url)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false' : '';
     return html`<div class="w-wide crate">
       <p class="crate-hint">pick a record (slide right/left for more)</p>
-      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.pick(i, true)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${'play ' + x.title}>
+      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.pick(i, true)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${'play ' + mixName(x.title)}>
         <span class="disc" aria-hidden="true"><i></i></span>
-        <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${x.title}</span>`}</span>
+        <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${mixName(x.title)}</span>`}</span>
       </button>`)}</div>
       ${m ? html`<div class="crate-deck">
-        <div class="cd-head"><p class="cd-t">${m.title}</p><p class="cd-d">${[m.date, m.length].filter(Boolean).join(' · ')}</p></div>
+        <div class="cd-head"><p class="cd-t">${mixName(m.title)}</p><p class="cd-d">${[m.date, m.length].filter(Boolean).join(' · ')}</p></div>
         ${m.line ? html`<p class="cd-l">${m.line}</p>` : null}
         ${m.credit ? html`<p class="cd-cr">${m.credit}</p>` : null}
         <div class=${'cd-play' + (fallback ? ' hide' : '')}>

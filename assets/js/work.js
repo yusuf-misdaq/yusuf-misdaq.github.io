@@ -329,6 +329,14 @@ class Crate extends Component {
         <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
       </div>` : null}
+      ${b.support ? html`<div class="crate-give">
+        ${b.support.title ? html`<p class="cg-t">${b.support.title}</p>` : null}
+        ${b.support.text ? html`<p class="cg-x">${b.support.text}</p>` : null}
+        <div class="cg-ways">
+          ${b.support.venmo ? html`<a class="cg-v" href=${'https://venmo.com/u/' + String(b.support.venmo).replace(/^@/, '')} target="_blank" rel="noopener">venmo <b>@${String(b.support.venmo).replace(/^@/, '')}</b></a>` : null}
+          ${b.support.eth ? html`<button class="cg-e" onClick=${() => { try { navigator.clipboard.writeText(b.support.eth); this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2200); } catch (e) {} }} aria-label="copy the ethereum address"><span>eth</span><code>${b.support.eth}</code><em>${this.state.copied ? 'copied ✓' : 'tap to copy'}</em></button>` : null}
+        </div>
+      </div>` : null}
     </div>`;
   }
 }

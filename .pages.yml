@@ -415,6 +415,14 @@ content:
                   - { name: length, label: "Length, e.g. 58 mins", type: string }
                   - { name: line, label: Liner notes, type: text }
                   - { name: credit, label: "Image credit, e.g. image: nila onda", type: string }
+              - name: support
+                label: Support box under the crate
+                type: object
+                fields:
+                  - { name: title, label: Heading, type: string }
+                  - { name: text, label: Words, type: text }
+                  - { name: venmo, label: "Venmo username (no @)", type: string }
+                  - { name: eth, label: Ethereum address, type: string }
           - name: soundcloud
             label: SoundCloud player (one track)
             fields:

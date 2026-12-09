@@ -135,4 +135,9 @@ blocks:
     line: I send love and warm vibes on your special day, your earth returnity; keep projecting your silvery shimmers onto the concrete bricks, everyone is listening. Yusuf 'Yoshi' Misdaq.
     art: media/images/mix-silver-shine.jpg
     date: november 7, 2020
+  support:
+    title: keep the crate spinning
+    text: In the last year, these mixes were played nearly 800 times — up to 690 hours of listening. Keeping them online costs money every year. If they’ve kept you company, a small gift keeps them here.
+    venmo: Yosuf-Misdaq
+    eth: '0x60360A89C63E249d219FFAeA351DaE78e8CA7453'
 ---

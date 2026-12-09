@@ -246,7 +246,13 @@ const loadSC = () => scApi || (scApi = new Promise((ok, no) => {
 }));
 const SLEEVE = ['#1E2B55', '#DDA0B4', '#E3C47E', '#A8D5BA', '#2E4A8C'];
 class Crate extends Component {
-  constructor(p) { super(p); this.state = { sel: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false }; }
+  constructor(p) {
+    super(p); this.state = { sel: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false };
+    // a fresh order every time the page loads, like flicking through a bin
+    const list = (p.b.items || []).filter((m) => m && scTrack(m.url));
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    this.order = list;
+  }
   componentDidMount() {
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = this.mixes().findIndex((m) => mixSlug(m.title) === h);
@@ -260,7 +266,7 @@ class Crate extends Component {
     }
   }
   componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); }
-  mixes() { return (this.props.b.items || []).filter((m) => m && scTrack(m.url)); }
+  mixes() { return this.order; }
   pick(i, play) {
     const m = this.mixes()[i]; if (!m) return;
     if (i === this.state.sel) { if (play) this.toggle(); return; }
@@ -311,7 +317,7 @@ class Crate extends Component {
         </div>
         <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
-      </div>` : html`<p class="crate-hint">pick a record</p>`}
+      </div>` : html`<p class="crate-hint">pick a record (slide right/left for more)</p>`}
     </div>`;
   }
 }

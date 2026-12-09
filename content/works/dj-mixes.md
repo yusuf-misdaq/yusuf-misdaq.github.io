@@ -1,5 +1,5 @@
 ---
-title: DJ Mixes
+title: a record bin / crate of dj sets and mixes by yusuf misdaq
 form: music
 year: '2020'
 details: dj mixes · soundcloud · 2020–21

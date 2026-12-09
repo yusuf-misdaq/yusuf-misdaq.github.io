@@ -303,7 +303,7 @@ class Crate extends Component {
           <span class="cd-time">${clock(Math.floor(pos))}${dur ? ' / ' + clock(Math.floor(dur)) : ''}</span>
         </div>
         <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
-        <p class="cd-src"><a href=${scTrack(m.url)} target="_blank" rel="noopener">on soundcloud ↗</a></p>
+        <p class="cd-src">DJ Set by Yusuf Misdaq</p>
       </div>` : html`<p class="crate-hint">pick a record</p>`}
     </div>`;
   }

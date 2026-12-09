@@ -2,7 +2,7 @@
 title: DJ Mixes
 form: music
 year: '2020'
-details: dj mixes · soundcloud · 2020–21
+details: dj mixes · soundcloud · 2020–23
 line: a record bin / crate of dj sets & mixes by yusuf misdaq
 cover: media/images/mix-autumn-rain.jpg
 hideCover: true
@@ -12,6 +12,31 @@ tags:
 blocks:
 - type: crate
   items:
+  - title: Your Name [6.1.23]
+    url: https://soundcloud.com/nefisa-uk/your-name
+    art: media/images/mix-your-name.jpg
+    date: june 1, 2023
+    line: 'This is a mix of songs that are Names. The songs are all (like me) sung out from the heart of Southern England - with the 3 outliers all coming from Scotland, for good measure, for Scotland is on the opposite side of our beautiful Isles, and every South needs a North.
+
+      I''m dedicating this mix to Navdeep and her beautiful child/family who I''m guessing are probably still somewhere in London, I hope this mix plays on an exciting trip/escape from the City back down to Brighton. It''s also dedicated to David Bowies living memory, and every Englishman in America or abroad who find themselves missing those southern shores.
+
+      Lots of love,
+
+      Yusuf Misdaq'
+  - title: Treasure Hiding [5.28.23]
+    url: https://soundcloud.com/nefisa-uk/treasure-hiding
+    art: media/images/mix-treasure-hiding.jpg
+    date: may 28, 2023
+    line: mix by yusuf misdaq. dedicated to one of my first teachers ryuichi sakamoto, may you rest in peace and may i see you again - you showed me that music could depict the mysterious angles of a shadow, you inspired me, thank you eternally. the deep stuff herein is also dedicated to tiger; my pride of you and love for you will never end. 5/28/23, 12:46pm
+    credit: 'Image: “Open”, a scent/hydrosol created by Yusuf Misdaq'
+  - title: All Ways One [12.27.21]
+    url: https://soundcloud.com/nefisa-uk/all-ways-one-271221
+    art: media/images/mix-all-ways-one.jpg
+    date: december 27, 2021
+    line: 'I have lived my life for God,
+
+      Yusuf.'
+    credit: 'Image: Yusuf Misdaq walking into the water of his hometown, Brighton beach, circa spring 2008, taken by Simeon Aston or Omar Misdaq'
   - title: You Made It [12.18.21]
     url: https://soundcloud.com/nefisa-uk/you-made-it-12-18-21
     art: media/images/mix-you-made-it.jpg

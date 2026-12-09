@@ -258,7 +258,7 @@ class Crate extends Component {
     this.order = list;
   }
   componentDidMount() {
-    this.ear = setInterval(() => this.listenTick(), 1000);
+    this.ear = setInterval(() => { this.listenTick(); if ((this.tick = (this.tick || 0) + 1) % 2 === 0) this.syncState(); }, 1000);
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = this.mixes().findIndex((m) => mixSlug(m.title) === h);
     if (i >= 0) { this.fromLink = true; this.pick(i, false); setTimeout(() => { const el = this.base && this.base.querySelector('.crate-deck'); if (el) el.scrollIntoView({ block: 'center' }); }, 300); }
@@ -279,7 +279,7 @@ class Crate extends Component {
       }
     }
   }
-  componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); clearInterval(this.ear); }
+  componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); clearTimeout(this.guard2); clearInterval(this.ear); }
   listenTick() {
     if (!this.state.playing || this.state.give) return;
     this.heard += 1;
@@ -307,17 +307,29 @@ class Crate extends Component {
       w.bind(E.PLAY, () => { clearTimeout(this.guard); quietStrip(); this.setState({ playing: true }); });
       w.bind(E.PAUSE, () => this.setState({ playing: false }));
       w.bind(E.FINISH, () => this.setState({ playing: false, pos: 0 }));
-      w.bind(E.PLAY_PROGRESS, (e) => { if (!this.dragging) this.setState({ pos: e.currentPosition / 1000 }); });
+      w.bind(E.PLAY_PROGRESS, (e) => { if (!this.dragging) this.setState({ pos: e.currentPosition / 1000, playing: true }); });
     }).catch(() => this.setState({ fallback: true }));
   }
   play() {
     if (!this.w) { this.wantPlay = true; return; }
-    this.w.play();
-    // some phones won't let a hidden player start: if it hasn't begun in a few seconds, show SoundCloud's own player instead
-    clearTimeout(this.guard);
-    this.guard = setTimeout(() => { if (!this.state.playing) this.setState({ fallback: true }); }, 3500);
+    const w = this.w;
+    w.play();
+    // phones can be slow to start, or ignore the first request: check, ask once more, and only then show SoundCloud's own player
+    clearTimeout(this.guard); clearTimeout(this.guard2);
+    this.guard = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p) w.play(); }); }, 1500);
+    this.guard2 = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p && !this.state.playing) this.setState({ fallback: true }); }); }, 6000);
   }
-  toggle() { if (this.state.playing) { try { this.w.pause(); } catch (e) {} } else this.play(); }
+  // ask the player itself whether it's playing, rather than trusting our last guess (phones sometimes drop the pause/play messages)
+  toggle() {
+    const w = this.w;
+    if (!w) { this.play(); return; }
+    w.isPaused((p) => { if (p) this.play(); else { clearTimeout(this.guard); clearTimeout(this.guard2); w.pause(); this.setState({ playing: false }); } });
+  }
+  syncState() {
+    const w = this.w;
+    if (!w || this.state.fallback) return;
+    w.isPaused((p) => { if (this.w === w && p === this.state.playing) this.setState({ playing: !p }); });
+  }
   seek(v) { const s = +v; this.setState({ pos: s }); try { this.w && this.w.seekTo(s * 1000); } catch (e) {} }
   render({ b }) {
     const mixes = this.mixes(); if (!mixes.length) return null;

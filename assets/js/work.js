@@ -237,7 +237,7 @@ class Listen extends Component {
 
 // ---- the record crate: sleeves you pull out and play; SoundCloud plays the sound underneath, behind the site's own controls ----
 const scTrack = (u) => { const m = String(u || '').match(/https:\/\/(?:www\.|m\.)?soundcloud\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+/); return m ? m[0].replace(/\/\/(www|m)\./, '//') : ''; };
-const mixSlug = (t) => String(t || '').toLowerCase().replace(/\[[^\]]*\]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const mixSlug = (t) => String(t || '').toLowerCase().replace(/\[[^\]]*\]/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let scApi = null;
 const loadSC = () => scApi || (scApi = new Promise((ok, no) => {
   if (window.SC && window.SC.Widget) return ok(window.SC);
@@ -251,6 +251,13 @@ class Crate extends Component {
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = this.mixes().findIndex((m) => mixSlug(m.title) === h);
     if (i >= 0) { this.pick(i, false); setTimeout(() => { const el = this.base && this.base.querySelector('.crate-deck'); if (el) el.scrollIntoView({ block: 'center' }); }, 300); }
+  }
+  componentDidUpdate(_, prev) {
+    // bring the pulled-out sleeve to the middle of the crate row (sideways only, so the page itself doesn't jump)
+    if (prev.sel !== this.state.sel && this.base) {
+      const row = this.base.querySelector('.crate-row'), el = row && row.querySelectorAll('.sleeve')[this.state.sel];
+      if (row && el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+    }
   }
   componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); }
   mixes() { return (this.props.b.items || []).filter((m) => m && scTrack(m.url)); }

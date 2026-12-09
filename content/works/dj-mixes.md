@@ -2,36 +2,68 @@
 title: DJ Mixes
 form: music
 year: '2020'
-details: dj mixes · soundcloud · 2020
+details: dj mixes · soundcloud · 2020–21
 line: a crate of mixes. pull one out and press play.
 cover: media/images/mix-autumn-rain.jpg
 hideCover: true
 hidden: false
-tags: [dj mix]
+tags:
+- dj mix
 blocks:
-  - type: crate
-    items:
-      - title: Autumn Rain Falling in my Mind [11.23.20]
-        url: https://soundcloud.com/nefisa-uk/autumn-rain-in-my-mind
-        line: "“In its every intensity and clearing, drowning and surfacing, he sensed a clear intelligence; this gentle force, working through the blue mists and rainfalls, conjuring within him the most subtle and tender feelings.” — Yusuf Misdaq"
-        credit: "image: still from the michael jackson music video “stranger in moscow”, directed by nicholas brandt, 1996"
-        art: media/images/mix-autumn-rain.jpg
-        date: november 23, 2020
-      - title: Bright Love in Neon Structures [11.18.20]
-        url: https://soundcloud.com/nefisa-uk/bright-love-in-neon-structures
-        line: "You move away from loss with discipline, firmness and strength, but all that happens is you find love again and again at every corner and every circle. Universe says open your heart and let it remain open forevermore."
-        credit: "image: nila onda"
-        art: media/images/mix-bright-love.jpg
-        date: november 18, 2020
-      - title: Sacred Wooden Starship For The Children [11.13.20]
-        url: https://soundcloud.com/nefisa-uk/sacred-wooden-starship-for-the-children-111320
-        line: "You can control your ascent. Pious rebellion utilizing self analysis, statistics, instincts, engineering, hard work and star charts. Take off when all things are still. Gather the children around after you have saved them. Let's do that. The wooden starship traveling unto a far distant land of safety for the Greatest generation."
-        credit: "image: malcolm x (coloured by yusuf misdaq)"
-        art: media/images/mix-sacred-wooden-starship.jpg
-        date: november 13, 2020
-      - title: Silver Shine [11.7.20]
-        url: https://soundcloud.com/nefisa-uk/silver-shine-birthday-mix
-        line: "I send love and warm vibes on your special day, your earth returnity; keep projecting your silvery shimmers onto the concrete bricks, everyone is listening. Yusuf 'Yoshi' Misdaq."
-        art: media/images/mix-silver-shine.jpg
-        date: november 7, 2020
+- type: crate
+  items:
+  - title: The Fountain of Amber & Aqua [2.15.21]
+    url: https://soundcloud.com/nefisa-uk/fountain-of-amber-aqua
+    art: media/images/mix-fountain-amber-aqua.jpg
+    date: february 15, 2021
+    line: Songs for 2021, a mixology in the key of open, by Yusuf Misdaq. For all must be reborn, including us. Death is your Kingship.
+  - title: More Abundance Please [1.27.21]
+    url: https://soundcloud.com/nefisa-uk/more-abundance-please
+    art: media/images/mix-more-abundance.jpg
+    date: january 27, 2021
+    line: 'A mix by Yusuf ''Yoshi'' Misdaq.
+
+      Come on let''s ave sum. If you''ve got any gold ones left, I''ll ave em.'
+    credit: 'Image: George Clinton'
+  - title: Iron [1.11.21]
+    url: https://soundcloud.com/nefisa-uk/iron
+    art: media/images/mix-iron.jpg
+    date: january 11, 2021
+    line: Mix by Yusuf 'Yoshi' Misdaq / The Arabian vibration from which I came; forging my way back home through footsteps & intentions of galactic iron, intergalactic (Quran 57:25)
+    credit: 'Image: Yusuf Misdaq sitting in a Sufi dergah in Lefke, Northern Cyprus'
+  - title: Dreaming at the End of 20 [12.20.20]
+    url: https://soundcloud.com/nefisa-uk/dreaming-at-the-end-of-20
+    art: media/images/mix-dreaming-end-of-20.jpg
+    date: december 20, 2020
+    line: Dreaming into the Heart of the Future (a mix by Yusuf Misdaq).
+    credit: 'Image: Sufi master Mawlana Shaykh Muhammad Hisham al-Kabbani (recoloured)'
+  - title: Superhero's Heart [12.7.20]
+    url: https://soundcloud.com/nefisa-uk/superheroes-heart
+    art: media/images/mix-superheros-heart.jpg
+    date: december 7, 2020
+    line: “Deeper. Look deeper. Do you believe you are the chosen one? You will find a way. You have become strong and powerful. Do you believe? I can tell you what I believe. I believe you will bring balance. That you will face your demons and save the universe.”
+    credit: 'Image: collage by Yusuf Misdaq depicting the evil and good Superman from Superman III, an otherwise pretty terrible film I love. When you hear Prodigy on this mix, you should look at the evil Superman’s face.'
+  - title: Autumn Rain Falling in my Mind [11.23.20]
+    url: https://soundcloud.com/nefisa-uk/autumn-rain-in-my-mind
+    line: “In its every intensity and clearing, drowning and surfacing, he sensed a clear intelligence; this gentle force, working through the blue mists and rainfalls, conjuring within him the most subtle and tender feelings.” — Yusuf Misdaq
+    credit: 'Image: still from the Michael Jackson music video “Stranger in Moscow”, directed by Nicholas Brandt, 1996'
+    art: media/images/mix-autumn-rain.jpg
+    date: november 23, 2020
+  - title: Bright Love in Neon Structures [11.18.20]
+    url: https://soundcloud.com/nefisa-uk/bright-love-in-neon-structures
+    line: You move away from loss with discipline, firmness and strength, but all that happens is you find love again and again at every corner and every circle. Universe says open your heart and let it remain open forevermore.
+    credit: 'Image: Nila Onda'
+    art: media/images/mix-bright-love.jpg
+    date: november 18, 2020
+  - title: Sacred Wooden Starship For The Children [11.13.20]
+    url: https://soundcloud.com/nefisa-uk/sacred-wooden-starship-for-the-children-111320
+    line: You can control your ascent. Pious rebellion utilizing self analysis, statistics, instincts, engineering, hard work and star charts. Take off when all things are still. Gather the children around after you have saved them. Let's do that. The wooden starship traveling unto a far distant land of safety for the Greatest generation.
+    credit: 'Image: Malcolm X (coloured by Yusuf Misdaq)'
+    art: media/images/mix-sacred-wooden-starship.jpg
+    date: november 13, 2020
+  - title: Silver Shine [11.7.20]
+    url: https://soundcloud.com/nefisa-uk/silver-shine-birthday-mix
+    line: I send love and warm vibes on your special day, your earth returnity; keep projecting your silvery shimmers onto the concrete bricks, everyone is listening. Yusuf 'Yoshi' Misdaq.
+    art: media/images/mix-silver-shine.jpg
+    date: november 7, 2020
 ---

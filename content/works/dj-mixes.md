@@ -3,7 +3,7 @@ title: DJ Mixes
 form: music
 year: '2020'
 details: dj mixes · soundcloud · 2020–21
-line: a record bin / crate of dj sets and mixes by yusuf misdaq
+line: a record bin / crate of dj sets & mixes by yusuf misdaq
 cover: media/images/mix-autumn-rain.jpg
 hideCover: true
 hidden: false

@@ -235,6 +235,78 @@ class Listen extends Component {
   }
 }
 
+// ---- the record crate: sleeves you pull out and play; SoundCloud plays the sound underneath, behind the site's own controls ----
+const scTrack = (u) => { const m = String(u || '').match(/https:\/\/(?:www\.|m\.)?soundcloud\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+/); return m ? m[0].replace(/\/\/(www|m)\./, '//') : ''; };
+const mixSlug = (t) => String(t || '').toLowerCase().replace(/\[[^\]]*\]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let scApi = null;
+const loadSC = () => scApi || (scApi = new Promise((ok, no) => {
+  if (window.SC && window.SC.Widget) return ok(window.SC);
+  const s = document.createElement('script'); s.src = 'https://w.soundcloud.com/player/api.js';
+  s.onload = () => ok(window.SC); s.onerror = () => { scApi = null; no(); }; document.head.appendChild(s);
+}));
+const SLEEVE = ['#1E2B55', '#DDA0B4', '#E3C47E', '#A8D5BA', '#2E4A8C'];
+class Crate extends Component {
+  constructor(p) { super(p); this.state = { sel: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false }; }
+  componentDidMount() {
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    const i = this.mixes().findIndex((m) => mixSlug(m.title) === h);
+    if (i >= 0) { this.pick(i, false); setTimeout(() => { const el = this.base && this.base.querySelector('.crate-deck'); if (el) el.scrollIntoView({ block: 'center' }); }, 300); }
+  }
+  componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); }
+  mixes() { return (this.props.b.items || []).filter((m) => m && scTrack(m.url)); }
+  pick(i, play) {
+    const m = this.mixes()[i]; if (!m) return;
+    if (i === this.state.sel) { if (play) this.toggle(); return; }
+    try { this.w && this.w.pause(); } catch (e) {}
+    this.w = null; this.wantPlay = !!play;
+    this.setState({ sel: i, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
+    try { history.replaceState(history.state, '', '#' + mixSlug(m.title)); } catch (e) {}
+  }
+  frame(el) {
+    if (!el || el === this.iframe) return;
+    this.iframe = el;
+    loadSC().then((SC) => {
+      const w = SC.Widget(el); this.w = w; const E = SC.Widget.Events;
+      w.bind(E.READY, () => { w.getDuration((d) => this.setState({ dur: d / 1000, ready: true })); if (this.wantPlay) { this.wantPlay = false; this.play(); } });
+      w.bind(E.PLAY, () => { clearTimeout(this.guard); quietStrip(); this.setState({ playing: true }); });
+      w.bind(E.PAUSE, () => this.setState({ playing: false }));
+      w.bind(E.FINISH, () => this.setState({ playing: false, pos: 0 }));
+      w.bind(E.PLAY_PROGRESS, (e) => { if (!this.dragging) this.setState({ pos: e.currentPosition / 1000 }); });
+    }).catch(() => this.setState({ fallback: true }));
+  }
+  play() {
+    if (!this.w) { this.wantPlay = true; return; }
+    this.w.play();
+    // some phones won't let a hidden player start: if it hasn't begun in a few seconds, show SoundCloud's own player instead
+    clearTimeout(this.guard);
+    this.guard = setTimeout(() => { if (!this.state.playing) this.setState({ fallback: true }); }, 3500);
+  }
+  toggle() { if (this.state.playing) { try { this.w.pause(); } catch (e) {} } else this.play(); }
+  seek(v) { const s = +v; this.setState({ pos: s }); try { this.w && this.w.seekTo(s * 1000); } catch (e) {} }
+  render({ b }) {
+    const mixes = this.mixes(); if (!mixes.length) return null;
+    const { sel, playing, pos, dur, ready, fallback } = this.state;
+    const m = mixes[sel];
+    const src = m ? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(m.url)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false' : '';
+    return html`<div class="w-wide crate">
+      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.pick(i, true)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${'play ' + x.title}>
+        <span class="disc" aria-hidden="true"><i></i></span>
+        <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${x.title}</span>`}</span>
+      </button>`)}</div>
+      ${m ? html`<div class="crate-deck">
+        <div class="cd-head"><p class="cd-t">${m.title}</p><p class="cd-d">${[m.date, m.length].filter(Boolean).join(' · ')}</p></div>
+        ${m.line ? html`<p class="cd-l">${m.line}</p>` : null}
+        <div class=${'cd-play' + (fallback ? ' hide' : '')}>
+          <button class="cd-btn" onClick=${() => this.toggle()} aria-label=${playing ? 'pause' : 'play'}>${playing ? html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>`}</button>
+          <input class="cd-bar" type="range" min="0" max=${dur || 1} step="1" value=${pos} disabled=${!ready} aria-label="position in the mix" style=${'--p:' + (dur ? (pos / dur) * 100 : 0) + '%'} onPointerDown=${() => { this.dragging = true; }} onPointerUp=${() => { this.dragging = false; }} onInput=${(e) => this.setState({ pos: +e.target.value })} onChange=${(e) => { this.dragging = false; this.seek(e.target.value); }} />
+          <span class="cd-time">${clock(Math.floor(pos))}${dur ? ' / ' + clock(Math.floor(dur)) : ''}</span>
+        </div>
+        <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
+        <p class="cd-src"><a href=${scTrack(m.url)} target="_blank" rel="noopener">on soundcloud ↗</a></p>
+      </div>` : html`<p class="crate-hint">pick a record</p>`}
+    </div>`;
+  }
+}
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -374,6 +446,8 @@ function Block({ b, i }) {
       const src = m[0].replace(/size=large/, 'size=small');
       return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
     }
+    case 'crate':
+      return html`<${Crate} b=${b} />`;
     case 'soundcloud': {
       // a SoundCloud player: paste the track's address (or its share link); only soundcloud.com tracks are shown
       const m = String(b.url || '').match(/https:\/\/(?:www\.|m\.)?soundcloud\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+/);

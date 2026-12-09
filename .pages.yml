@@ -400,6 +400,20 @@ content:
             fields:
               - { name: code, label: "Paste Bandcamp's embed code here (Share / Embed → small player)", type: text }
               - { name: title, label: Track name (for screen readers), type: string }
+          - name: crate
+            label: Record crate (mixes from SoundCloud)
+            fields:
+              - name: items
+                label: Mixes (first one sits at the front)
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: "Title, e.g. Silver Shine [11.7.20]", type: string }
+                  - { name: url, label: "SoundCloud address", type: string }
+                  - { name: art, label: Artwork (square), type: image }
+                  - { name: date, label: "Date, e.g. november 7, 2020", type: string }
+                  - { name: length, label: "Length, e.g. 58 mins", type: string }
+                  - { name: line, label: One line of liner notes, type: string }
           - name: soundcloud
             label: SoundCloud player (one track)
             fields:

@@ -25,7 +25,9 @@ class Wheel extends Component {
         const t = Math.min(1, (ts - this.spin.t0) / this.spin.dur);
         const e = 1 - Math.pow(1 - t, 3);
         this.angle = this.spin.from + (this.spin.to - this.spin.from) * e;
-        if (t >= 1) { this.spin = null; if (this.props.onLanded) this.props.onLanded(); }
+        // start the scroll down to the text just before the wheel settles, so there's no pause
+        if (t >= 0.7 && !this.spin.told) { this.spin.told = true; if (this.props.onLanded) this.props.onLanded(); }
+        if (t >= 1) this.spin = null;
       } else if (!this.props.settled && !this.hover && !this.reduce) {
         this.angle = (this.angle + IDLE_SPEED * dt) % 360;
       }
@@ -45,12 +47,13 @@ class Wheel extends Component {
   // turn so that segment i sits under the pointer at the top
   landOn(i, instant) {
     const n = this.props.items.length, seg = 360 / n;
-    let target = -(i * seg);
+    const target = -(i * seg);
     const from = this.angle;
-    let to = target;
-    while (to < from + (instant ? 0 : 300)) to += 360;
-    if (instant || this.reduce) { this.angle = to % 360; this.apply(); if (!instant && this.props.onLanded) this.props.onLanded(); return; }
-    this.spin = { from, to, t0: performance.now(), dur: 1500 };
+    // the short way round: clockwise or anticlockwise, whichever is nearer (never more than half a turn)
+    const delta = ((((target - from) % 360) + 540) % 360) - 180;
+    const to = from + delta;
+    if (instant || this.reduce || Math.abs(delta) < 0.5) { this.angle = ((to % 360) + 360) % 360; this.apply(); if (!instant && this.props.onLanded) this.props.onLanded(); return; }
+    this.spin = { from, to, t0: performance.now(), dur: 380 + Math.abs(delta) * 2.4, told: false };
   }
   render({ items, selected, onPick }) {
     const n = items.length, seg = 360 / n;
@@ -89,8 +92,12 @@ class Bio extends Component {
     if (!el) return;
     let reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    const top = el.getBoundingClientRect().top + window.scrollY - 40;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 40);
+    if (reduce) { window.scrollTo(0, top); return; }
+    // a quick, even glide (about half a second), quicker than the browser's own smooth scroll
+    const y0 = window.scrollY, dy = top - y0, t0 = performance.now(), dur = 450;
+    const go = (ts) => { const t = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - t, 3); window.scrollTo(0, y0 + dy * e); if (t < 1) requestAnimationFrame(go); };
+    requestAnimationFrame(go);
   }
   render({ items }) {
     const sel = this.state.sel;

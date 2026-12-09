@@ -12,6 +12,50 @@ tags:
 blocks:
 - type: crate
   items:
+  - title: You Made It [12.18.21]
+    url: https://soundcloud.com/nefisa-uk/you-made-it-12-18-21
+    art: media/images/mix-you-made-it.jpg
+    date: december 18, 2021
+    line: Thanks to the friends who helped me make it - in particular Omar, Lemar, Sab and Wazo who were (t)here when I made it. This mix began with my wanting to pay tribute to Robbie Shakespeare of Sly N Robbie - their music was a companion when I was still learning my craft, may he Rest In Peace with his Lord. I hope you enjoy the rest of the mix and where it went, warm love, Yusuf 'yoshi' Misdaq.
+    credit: 'Image: Kabul, Afghanistan'
+  - title: Continue Moving / No Time To Cry [11.5.21]
+    url: https://soundcloud.com/nefisa-uk/continue-moving-no-time-to-cry
+    art: media/images/mix-continue-moving.jpg
+    date: november 5, 2021
+    line: Let go and accept to be the loser, let go without trying to be the winner, let your judgements go, let your calculations go, keep on moving, there is no time to cry, only love.
+    credit: 'Image: a rose carefully tended to by/from the garden of Arian Misdaq, my mother'
+  - title: Flaming Rain [10.15.21]
+    url: https://soundcloud.com/nefisa-uk/flaming-rain
+    art: media/images/mix-flaming-rain.jpg
+    date: october 15, 2021
+    line: happy hallow-deen, enjoy, Yusuf Misdaq.
+    credit: 'Image: memorable still from the climax of the James Bond film Quantum of Solace, which I woke up to on a plane and saw without headphones, and which stayed with me. When I watched the film a year or three later, one scene of Bond and Olga crossing the desert with beautiful guitar music was what partly inspired this playlist, and is included herein.'
+  - title: Down Days [9.17.21]
+    url: https://soundcloud.com/nefisa-uk/i-wave-at-you
+    art: media/images/mix-down-days.jpg
+    date: september 17, 2021
+    line: Mix by Yusuf 'Yoshi' Misdaq
+    credit: 'Image: Arian & Nabi Misdaq walking by the pine trees at Seneca Creek Park, Gaithersburg, Maryland, USA, January 2021'
+  - title: Miraculous Breath [9.13.21]
+    url: https://soundcloud.com/nefisa-uk/miraculous-breath
+    art: media/images/mix-miraculous-breath.jpg
+    date: september 13, 2021
+    line: A chex mixx for your pleasure, enjoy, Yusuf.
+    credit: 'Image: Chex Mix (© the makers of Chex Mix)'
+  - title: I've Seen The Future [3.17.21]
+    url: https://soundcloud.com/nefisa-uk/ive-seen-the-future
+    art: media/images/mix-ive-seen-the-future.jpg
+    date: march 17, 2021
+    line: 'We live in an age where even the nostalgia is rooted in the future. The past points us forwards, we have no choice but to embrace the new world that is being built before our eyes. Those who do not embrace the ascension will not survive. This has been foretold.
+
+      If u wanna get up and dance, skip ahead to 13:50 where the future beginneth.'
+    credit: 'Image: Yusuf Misdaq, Polaroid by Marc Beatty'
+  - title: Blue, Blue Bedroom, by the Sea [3.4.21]
+    url: https://soundcloud.com/nefisa-uk/a-blue-bedroom-overlooking-the-sea
+    art: media/images/mix-blue-bedroom.jpg
+    date: march 4, 2021
+    line: Mix by Yusuf Misdaq. This mix was originally for Low Hop Records, a music label in Germany, and is featured on their Mixcloud.
+    credit: 'Image: “Window at Tangier”, Henri Matisse, 1913'
   - title: The Fountain of Amber & Aqua [2.15.21]
     url: https://soundcloud.com/nefisa-uk/fountain-of-amber-aqua
     art: media/images/mix-fountain-amber-aqua.jpg

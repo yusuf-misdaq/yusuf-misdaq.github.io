@@ -296,6 +296,7 @@ class Crate extends Component {
       ${m ? html`<div class="crate-deck">
         <div class="cd-head"><p class="cd-t">${m.title}</p><p class="cd-d">${[m.date, m.length].filter(Boolean).join(' · ')}</p></div>
         ${m.line ? html`<p class="cd-l">${m.line}</p>` : null}
+        ${m.credit ? html`<p class="cd-cr">${m.credit}</p>` : null}
         <div class=${'cd-play' + (fallback ? ' hide' : '')}>
           <button class="cd-btn" onClick=${() => this.toggle()} aria-label=${playing ? 'pause' : 'play'}>${playing ? html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>`}</button>
           <input class="cd-bar" type="range" min="0" max=${dur || 1} step="1" value=${pos} disabled=${!ready} aria-label="position in the mix" style=${'--p:' + (dur ? (pos / dur) * 100 : 0) + '%'} onPointerDown=${() => { this.dragging = true; }} onPointerUp=${() => { this.dragging = false; }} onInput=${(e) => this.setState({ pos: +e.target.value })} onChange=${(e) => { this.dragging = false; this.seek(e.target.value); }} />

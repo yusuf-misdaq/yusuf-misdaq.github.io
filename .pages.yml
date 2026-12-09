@@ -413,7 +413,8 @@ content:
                   - { name: art, label: Artwork (square), type: image }
                   - { name: date, label: "Date, e.g. november 7, 2020", type: string }
                   - { name: length, label: "Length, e.g. 58 mins", type: string }
-                  - { name: line, label: One line of liner notes, type: string }
+                  - { name: line, label: Liner notes, type: text }
+                  - { name: credit, label: "Image credit, e.g. image: nila onda", type: string }
           - name: soundcloud
             label: SoundCloud player (one track)
             fields:

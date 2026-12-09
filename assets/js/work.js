@@ -248,13 +248,17 @@ const mixName = (t) => String(t || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').trim();
 const SLEEVE = ['#1E2B55', '#DDA0B4', '#E3C47E', '#A8D5BA', '#2E4A8C'];
 class Crate extends Component {
   constructor(p) {
-    super(p); this.state = { sel: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false };
+    super(p); this.state = { sel: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false, give: false, giveIn: false };
+    // the support note only appears after five minutes of listening (and stays for that listener on later visits)
+    try { if (localStorage.getItem('ym-crate-give') === '1') this.state.give = this.state.giveIn = true; } catch (e) {}
+    this.heard = 0;
     // a fresh order every time the page loads, like flicking through a bin
     const list = (p.b.items || []).filter((m) => m && scTrack(m.url));
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     this.order = list;
   }
   componentDidMount() {
+    this.ear = setInterval(() => this.listenTick(), 1000);
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = this.mixes().findIndex((m) => mixSlug(m.title) === h);
     if (i >= 0) { this.fromLink = true; this.pick(i, false); setTimeout(() => { const el = this.base && this.base.querySelector('.crate-deck'); if (el) el.scrollIntoView({ block: 'center' }); }, 300); }
@@ -275,7 +279,16 @@ class Crate extends Component {
       }
     }
   }
-  componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); }
+  componentWillUnmount() { try { this.w && this.w.pause(); } catch (e) {} clearTimeout(this.guard); clearInterval(this.ear); }
+  listenTick() {
+    if (!this.state.playing || this.state.give) return;
+    this.heard += 1;
+    if (this.heard >= 300) {
+      this.setState({ give: true });
+      try { localStorage.setItem('ym-crate-give', '1'); } catch (e) {}
+      requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ giveIn: true }))); // start hidden, then fade in
+    }
+  }
   mixes() { return this.order; }
   pick(i, play) {
     const m = this.mixes()[i]; if (!m) return;
@@ -329,7 +342,7 @@ class Crate extends Component {
         <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
       </div>` : null}
-      ${b.support ? html`<div class="crate-give">
+      ${b.support && this.state.give ? html`<div class=${'crate-give' + (this.state.giveIn ? ' in' : '')}>
         ${b.support.title ? html`<p class="cg-t">${b.support.title}</p>` : null}
         ${b.support.text ? html`<p class="cg-x">${b.support.text}</p>` : null}
         <div class="cg-ways">

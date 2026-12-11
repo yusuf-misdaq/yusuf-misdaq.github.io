@@ -248,7 +248,7 @@ const mixName = (t) => String(t || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').trim();
 const SLEEVE = ['#1E2B55', '#DDA0B4', '#E3C47E', '#A8D5BA', '#2E4A8C'];
 class Crate extends Component {
   constructor(p) {
-    super(p); this.state = { sel: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false, give: false, giveIn: false };
+    super(p); this.state = { sel: -1, peek: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false, give: false, giveIn: false };
     // the support note only appears after five minutes of listening (and stays for that listener on later visits)
     try { if (localStorage.getItem('ym-crate-give') === '1') this.state.give = this.state.giveIn = true; } catch (e) {}
     this.heard = 0;
@@ -292,11 +292,21 @@ class Crate extends Component {
   mixes() { return this.order; }
   pick(i, play) {
     const m = this.mixes()[i]; if (!m) return;
-    if (i === this.state.sel) { if (play) this.toggle(); return; }
+    if (i === this.state.sel) { this.setState({ peek: -1 }); if (play) this.toggle(); return; }
     try { this.w && this.w.pause(); } catch (e) {}
     this.w = null; this.wantPlay = !!play;
-    this.setState({ sel: i, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
+    this.setState({ sel: i, peek: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
     try { history.replaceState(history.state, '', '#' + mixSlug(m.title)); } catch (e) {}
+  }
+  // the first record plays straight away; once something has played, tapping another only lets you look at it
+  // (a see-through vinyl appears in its sleeve and its notes show, paused) while the first keeps playing.
+  // tap it again, or press play, and it slides out and plays.
+  tap(i) {
+    const { sel, peek } = this.state;
+    if (sel < 0 || !this.started) return this.pick(i, true);
+    if (i === sel) { if (peek >= 0) this.setState({ peek: -1 }); else this.toggle(); return; }
+    if (i === peek) return this.pick(i, true);
+    this.setState({ peek: i });
   }
   frame(el) {
     if (!el || el === this.iframe) return;
@@ -304,10 +314,10 @@ class Crate extends Component {
     loadSC().then((SC) => {
       const w = SC.Widget(el); this.w = w; const E = SC.Widget.Events;
       w.bind(E.READY, () => { w.getDuration((d) => this.setState({ dur: d / 1000, ready: true })); if (this.wantPlay) { this.wantPlay = false; this.play(); } });
-      w.bind(E.PLAY, () => { clearTimeout(this.guard); quietStrip(); this.setState({ playing: true }); });
+      w.bind(E.PLAY, () => { clearTimeout(this.guard); quietStrip(); this.started = true; this.setState({ playing: true }); });
       w.bind(E.PAUSE, () => this.setState({ playing: false }));
       w.bind(E.FINISH, () => this.setState({ playing: false, pos: 0 }));
-      w.bind(E.PLAY_PROGRESS, (e) => { if (!this.dragging) this.setState({ pos: e.currentPosition / 1000, playing: true }); });
+      w.bind(E.PLAY_PROGRESS, (e) => { this.started = true; if (!this.dragging) this.setState({ pos: e.currentPosition / 1000, playing: true }); });
     }).catch(() => this.setState({ fallback: true }));
   }
   play() {
@@ -333,25 +343,31 @@ class Crate extends Component {
   seek(v) { const s = +v; this.setState({ pos: s }); try { this.w && this.w.seekTo(s * 1000); } catch (e) {} }
   render({ b }) {
     const mixes = this.mixes(); if (!mixes.length) return null;
-    const { sel, playing, pos, dur, ready, fallback } = this.state;
+    const { sel, peek, playing, pos, dur, ready, fallback } = this.state;
     const m = mixes[sel];
+    const looking = peek >= 0 && peek !== sel;
+    const shown = looking ? mixes[peek] : m; // the notes under the crate: the record you're looking at, or the one playing
     const src = m ? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(m.url)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false' : '';
     return html`<div class="w-wide crate">
       <p class="crate-hint">pick a record (slide right/left for more)</p>
-      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.pick(i, true)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${'play ' + mixName(x.title)}>
+      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '') + (looking && i === peek ? ' peek' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.tap(i)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${(sel >= 0 && this.started && i !== sel && i !== peek ? 'look at ' : 'play ') + mixName(x.title)}>
         <span class="disc" aria-hidden="true"><i></i></span>
-        <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${mixName(x.title)}</span>`}</span>
+        <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${mixName(x.title)}</span>`}<span class="ghost" aria-hidden="true"></span></span>
       </button>`)}</div>
       ${m ? html`<div class="crate-deck">
-        <div class="cd-head"><p class="cd-t">${mixName(m.title)}</p><p class="cd-d">${[m.date, m.length].filter(Boolean).join(' · ')}</p></div>
-        ${m.line ? html`<p class="cd-l">${m.line}</p>` : null}
-        ${m.credit ? html`<p class="cd-cr">${m.credit}</p>` : null}
-        <div class=${'cd-play' + (fallback ? ' hide' : '')}>
+        <div class="cd-head"><p class="cd-t">${mixName(shown.title)}</p><p class="cd-d">${[shown.date, shown.length].filter(Boolean).join(' · ')}</p></div>
+        ${shown.line ? html`<p class="cd-l">${shown.line}</p>` : null}
+        ${shown.credit ? html`<p class="cd-cr">${shown.credit}</p>` : null}
+        ${looking ? html`<div class="cd-play">
+          <button class="cd-btn" onClick=${() => this.pick(peek, true)} aria-label=${'play ' + mixName(shown.title)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <input class="cd-bar" type="range" min="0" max="1" value="0" disabled aria-hidden="true" style="--p:0%" />
+        </div>` : null}
+        <div class=${'cd-play' + (fallback || looking ? ' hide' : '')}>
           <button class="cd-btn" onClick=${() => this.toggle()} aria-label=${playing ? 'pause' : 'play'}>${playing ? html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>`}</button>
           <input class="cd-bar" type="range" min="0" max=${dur || 1} step="1" value=${pos} disabled=${!ready} aria-label="position in the mix" style=${'--p:' + (dur ? (pos / dur) * 100 : 0) + '%'} onPointerDown=${() => { this.dragging = true; }} onPointerUp=${() => { this.dragging = false; }} onInput=${(e) => this.setState({ pos: +e.target.value })} onChange=${(e) => { this.dragging = false; this.seek(e.target.value); }} />
           <span class="cd-time">${clock(Math.floor(pos))}${dur ? ' / ' + clock(Math.floor(dur)) : ''}</span>
         </div>
-        <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
+        <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback && !looking ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
       </div>` : null}
       ${b.support && this.state.give ? html`<div class=${'crate-give' + (this.state.giveIn ? ' in' : '')}>

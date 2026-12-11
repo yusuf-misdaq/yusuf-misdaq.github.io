@@ -293,6 +293,12 @@ a.half:hover .go{opacity:1}
 .disc i{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
 .disc i::after{content:"";position:absolute;left:50%;top:50%;width:4%;height:4%;margin:-2% 0 0 -2%;border-radius:50%;background:#F4EBD6}
 .sleeve.out .disc{transform:translateX(38%)}
+.sleeve .ghost{position:absolute;z-index:2;top:4%;left:4%;width:92%;height:92%;border-radius:50%;background:radial-gradient(circle,#E3C47E 0 15%,#111 15.5% 17%,#000 17.5% 100%);opacity:0;transform:scale(.94) rotate(-20deg);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sleeve .ghost::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,transparent 1px 4px)}
+.sleeve .ghost::after{content:"";position:absolute;left:50%;top:50%;width:4%;height:4%;margin:-2% 0 0 -2%;border-radius:50%;background:#F4EBD6}
+.sleeve.peek{transform:rotate(0deg) translateY(-10px)}
+.sleeve.peek .ghost{opacity:.6;transform:scale(1) rotate(0deg)}
+.sleeve.peek .cover{box-shadow:0 0 0 2px rgba(227,196,126,.7),0 14px 28px rgba(30,43,85,.3)}
 .sleeve.spin .disc{animation:crate-spin 1.8s linear infinite}
 @keyframes crate-spin{from{transform:translateX(38%) rotate(0)}to{transform:translateX(38%) rotate(360deg)}}
 .crate-hint{margin:28px 0 6px;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.06em;color:#7A5A1E}

@@ -296,7 +296,7 @@ class Crate extends Component {
     const m = this.mixes()[i]; if (!m) return;
     if (i === this.state.sel) { this.setState({ peek: -1 }); if (play) this.toggle(); return; }
     try { this.w && this.w.pause(); } catch (e) {}
-    this.w = null; this.wantPlay = !!play;
+    this.w = null; this.wantPlay = !!play && !this.touch; // phones: the record comes out paused, and the listener presses play
     this.setState({ sel: i, peek: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
     try { history.replaceState(history.state, '', '#' + mixSlug(m.title)); } catch (e) {}
   }
@@ -329,7 +329,7 @@ class Crate extends Component {
     // phones can be slow to start, or ignore the first request: check, ask once more, and only then show SoundCloud's own player
     clearTimeout(this.guard); clearTimeout(this.guard2);
     this.guard = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p) w.play(); }); }, 1500);
-    this.guard2 = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p && !this.state.playing) this.setState({ fallback: true }); }); }, 6000);
+    if (!this.touch) this.guard2 = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p && !this.state.playing) this.setState({ fallback: true }); }); }, 6000); // phones never show SoundCloud's own player
   }
   // ask the player itself whether it's playing, rather than trusting our last guess (phones sometimes drop the pause/play messages)
   toggle() {
@@ -352,7 +352,7 @@ class Crate extends Component {
     const src = m ? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(m.url)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false' : '';
     return html`<div class="w-wide crate">
       <p class="crate-hint">pick a record (slide right/left for more)</p>
-      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '') + (looking && i === peek ? ' peek' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.tap(i)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${(sel >= 0 && this.started && i !== sel && i !== peek ? 'look at ' : 'play ') + mixName(x.title)}>
+      <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing && !this.touch ? ' spin' : '') + (looking && i === peek ? ' peek' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.tap(i)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${(sel >= 0 && this.started && i !== sel && i !== peek ? 'look at ' : 'play ') + mixName(x.title)}>
         <span class="disc" aria-hidden="true"><i></i></span>
         <span class="cover">${x.art ? html`<img src=${x.art} alt="" loading="lazy" />` : html`<span class="ctitle">${mixName(x.title)}</span>`}<span class="ghost" aria-hidden="true"></span></span>
       </button>`)}</div>

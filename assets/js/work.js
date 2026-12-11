@@ -294,9 +294,9 @@ class Crate extends Component {
   mixes() { return this.order; }
   pick(i, play) {
     const m = this.mixes()[i]; if (!m) return;
-    if (i === this.state.sel) { this.setState({ peek: -1 }); if (play && !this.touch) this.toggle(); return; } // phones: play/pause on SoundCloud's own player
+    if (i === this.state.sel) { this.setState({ peek: -1 }); if (play) this.toggle(); return; }
     try { this.w && this.w.pause(); } catch (e) {}
-    this.w = null; this.wantPlay = !!play && !this.touch; // phones only allow sound that starts from a tap inside SoundCloud's own player
+    this.w = null; this.wantPlay = !!play;
     this.setState({ sel: i, peek: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
     try { history.replaceState(history.state, '', '#' + mixSlug(m.title)); } catch (e) {}
   }
@@ -364,12 +364,12 @@ class Crate extends Component {
           <button class="cd-btn" onClick=${() => this.pick(peek, true)} aria-label=${'play ' + mixName(shown.title)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
           <input class="cd-bar" type="range" min="0" max="1" value="0" disabled aria-hidden="true" style="--p:0%" />
         </div>` : null}
-        <div class=${'cd-play' + (fallback || looking || this.touch ? ' hide' : '')}>
+        <div class=${'cd-play' + (fallback || looking ? ' hide' : '')}>
           <button class="cd-btn" onClick=${() => this.toggle()} aria-label=${playing ? 'pause' : 'play'}>${playing ? html`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>`}</button>
           <input class="cd-bar" type="range" min="0" max=${dur || 1} step="1" value=${pos} disabled=${!ready} aria-label="position in the mix" style=${'--p:' + (dur ? (pos / dur) * 100 : 0) + '%'} onPointerDown=${() => { this.dragging = true; }} onPointerUp=${() => { this.dragging = false; }} onInput=${(e) => this.setState({ pos: +e.target.value })} onChange=${(e) => { this.dragging = false; this.seek(e.target.value); }} />
           <span class="cd-time">${clock(Math.floor(pos))}${dur ? ' / ' + clock(Math.floor(dur)) : ''}</span>
         </div>
-        <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + ((fallback || this.touch) && !looking ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback || this.touch ? 0 : -1} aria-hidden=${fallback || this.touch ? 'false' : 'true'}></iframe>
+        <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback && !looking ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
       </div>` : null}
       ${b.support && this.state.give ? html`<div class=${'crate-give' + (this.state.giveIn ? ' in' : '')}>

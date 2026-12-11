@@ -387,6 +387,12 @@ function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
     case 'text':
+      // with a background photo: the text sits on a darkened, grainy band across the page (bgCredit = the photo's credit line, bgLink = its source)
+      if (b.bg) return html`<div class=${'w-full bgtext' + tight}>
+        <img class="bg-img" src=${b.bg} alt="" loading="lazy" style=${'object-position: ' + (focus[b.focus] || 'center')} />
+        <div class="w-text"><${Rich} body=${b.body} cls=${b.dropcap ? 'dropcap' : ''} /></div>
+        ${b.bgCredit ? html`<p class="bg-credit">${b.bgLink ? html`<a href=${b.bgLink} target="_blank" rel="noopener">${b.bgCredit}</a>` : b.bgCredit}</p>` : null}
+      </div>`;
       return html`<div class=${'w-text' + tight}><${Rich} body=${b.body} cls=${b.dropcap ? 'dropcap' : ''} /></div>`;
     case 'wrap':
       return html`<div class=${'w-text wrapbox' + tight}>
@@ -538,6 +544,13 @@ function Block({ b, i }) {
   }
 }
 
+// "jump to" links under the header, one per block that has an anchor and a jump label
+function jumps(work) {
+  const list = (work.blocks || []).filter((b) => b && b.anchor && b.jump);
+  if (!list.length) return null;
+  const go = (e, id) => { const t = document.getElementById(id); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); try { history.replaceState(history.state, '', '#' + id); } catch (er) {} };
+  return html`<nav class="wk-jump" aria-label="on this page"><span>jump to</span>${list.map((b) => html`<a href=${'#' + b.anchor} onClick=${(e) => go(e, b.anchor)}>${b.jump}</a>`)}</nav>`;
+}
 class Work extends Component {
   render({ work, prev, next }) {
     if (!work) {
@@ -554,10 +567,10 @@ class Work extends Component {
             ${work.details ? html`<p class="wk-meta">${work.details.replace(/\s+[-\u2013|]\s+/g, ' \u00b7 ')}</p>` : null}
             ${work.line ? html`<p class="wk-line">${work.line}</p>` : null}
           </div>
-          ${hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
+          ${hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
         </section>
-        <p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
-        ${(work.blocks || []).length ? html`<div class="blocks">${work.blocks.map((b, i) => html`<${Block} b=${b} i=${i} />`)}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}
+        ${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
+        ${(work.blocks || []).length ? html`<div class="blocks">${work.blocks.map((b, i) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`)}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}
         <nav class="wk-nav" aria-label="more works">
           ${prev ? html`<a href=${'work.html?w=' + encodeURIComponent(prev.slug)}>← ${prev.title}</a>` : html`<span></span>`}
           ${next ? html`<a href=${'work.html?w=' + encodeURIComponent(next.slug)} style="text-align: right">${next.title} →</a>` : null}

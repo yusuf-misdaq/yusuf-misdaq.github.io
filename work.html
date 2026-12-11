@@ -391,6 +391,23 @@ a.half:hover .go{opacity:1}
 .credits pre{margin:0;white-space:pre-wrap;columns:2 260px;column-gap:40px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;line-height:1.7;letter-spacing:-0.05em;color:var(--ochre);text-transform:lowercase}
 
 /* previous / next */
+.wk-cover.small{width:min(250px,24vw)}
+.wk-jump{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:26px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.05em;text-transform:lowercase}
+.wk-jump span{color:var(--ochre)}
+.wk-jump a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.wk-jump a:hover{color:#2E4A8C}
+.anchor{scroll-margin-top:28px}
+.bgtext{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;padding:110px 24px 70px;background:#1c2130;color:#F4EBD6}
+.bgtext .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.55) contrast(1.08) brightness(.78) sepia(.12)}
+.bgtext::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,36,.62),rgba(20,24,36,.78))}
+.bgtext::after{content:"";position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.32;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bgtext .prose{color:#F4EBD6;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.bgtext .prose a{color:#F4EBD6}
+.bgtext .dropcap > p:first-of-type::first-letter{color:#E3C47E}
+.bg-credit{position:relative;width:100%;max-width:var(--wide);margin:44px auto -36px;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-0.04em;color:rgba(244,235,214,.6)}
+.bg-credit a{color:inherit;text-decoration:none}
+.bg-credit a:hover{text-decoration:underline}
+@media (max-width:760px){.wk-cover.small{width:62%;max-width:260px}.bgtext{padding:72px 20px 56px}}
 .wk-tags{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:22px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase}
 .wk-tl{color:var(--ochre);margin-right:6px}
 .wk-tags a{color:var(--ink);text-decoration:none;padding:3px 10px;border:1.5px solid var(--ink);border-radius:999px;transition:background .2s,color .2s}

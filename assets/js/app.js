@@ -2,6 +2,7 @@
 // moving between pages swaps only the page itself (#app) and its styles, so the music never stops.
 import { html, render } from './vendor/preact-htm.js';
 import { Footer } from './chrome.js';
+import { deckPage } from './deck.js';
 
 const ROUTES = ['index.html', 'works.html', 'work.html', 'opportunities.html', 'inspirations.html', 'bio.html', 'contact.html', 'yushall.html'];
 const app = document.getElementById('app');
@@ -39,6 +40,7 @@ async function show(pageJs, opts = {}) {
   if (opts.scroll != null) window.scrollTo(0, opts.scroll);
   else if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); else window.scrollTo(0, 0); }
   else window.scrollTo(0, 0);
+  try { deckPage(); } catch (e) {}
 }
 
 const pageCache = {};

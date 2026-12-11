@@ -490,6 +490,24 @@ content:
           - { name: link, label: Link to the funder's page, type: string, required: true }
           - { name: show, label: Show on the site, type: boolean, default: true }
 
+  - name: deck
+    label: Eternal Poetry deck (the prompt card)
+    type: file
+    path: content/deck.json
+    format: json
+    fields:
+      - { name: link, label: "Where the DECK button goes", type: string }
+      - name: prompts
+        label: Prompts
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.prompt}"
+        fields:
+          - { name: prompt, label: "Prompt (a new line in the box = a new line on the card)", type: text, required: true }
+          - { name: poem, label: Poem it comes from, type: string }
+
   - name: inspirations
     label: Inspirations wall
     type: file

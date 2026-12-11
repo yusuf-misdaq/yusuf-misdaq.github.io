@@ -245,8 +245,6 @@ const loadSC = () => scApi || (scApi = new Promise((ok, no) => {
   s.onload = () => ok(window.SC); s.onerror = () => { scApi = null; no(); }; document.head.appendChild(s);
 }));
 const mixName = (t) => String(t || '').replace(/\s*\[[^\]]*\]\s*/g, ' ').trim(); // the date in [brackets] is shown on its own, so not in the name
-const SC_OPTS = { auto_play: false, color: '#1e2b55', hide_related: true, show_comments: false, show_user: false, show_reposts: false, show_teaser: false, visual: false };
-const scSrc = (u) => 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(u)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false';
 const SLEEVE = ['#1E2B55', '#DDA0B4', '#E3C47E', '#A8D5BA', '#2E4A8C'];
 class Crate extends Component {
   constructor(p) {
@@ -258,12 +256,6 @@ class Crate extends Component {
     const list = (p.b.items || []).filter((m) => m && scTrack(m.url));
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     this.order = list;
-    // one SoundCloud player for the whole crate, loaded before the first tap. phones only let a player make sound once it has
-    // been touched, so it's kept for every record (a new player per record would need a new touch each time)
-    const h = decodeURIComponent((typeof location !== 'undefined' && location.hash || '').slice(1));
-    const first = list.find((m) => mixSlug(m.title) === h) || list[0];
-    this.first = first ? scSrc(first.url) : '';
-    this.inPlayer = first ? scTrack(first.url) : '';
   }
   componentDidMount() {
     this.ear = setInterval(() => { this.listenTick(); if ((this.tick = (this.tick || 0) + 1) % 2 === 0) this.syncState(); }, 1000);
@@ -301,25 +293,10 @@ class Crate extends Component {
   pick(i, play) {
     const m = this.mixes()[i]; if (!m) return;
     if (i === this.state.sel) { this.setState({ peek: -1 }); if (play) this.toggle(); return; }
-    this.wantPlay = !!play;
-    this.setState({ sel: i, peek: -1, playing: false, pos: 0, dur: 0, ready: false });
+    try { this.w && this.w.pause(); } catch (e) {}
+    this.w = null; this.wantPlay = !!play;
+    this.setState({ sel: i, peek: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
     try { history.replaceState(history.state, '', '#' + mixSlug(m.title)); } catch (e) {}
-    this.cue(scTrack(m.url));
-  }
-  // put a record on the one player (or, if it isn't ready yet, as soon as it is)
-  cue(url) {
-    const w = this.w;
-    if (!w || !this.wReady) { this.pending = url; return; }
-    this.pending = null;
-    clearTimeout(this.guard); clearTimeout(this.guard2);
-    const done = () => { w.getDuration((d) => this.setState({ dur: d / 1000, ready: true })); if (this.wantPlay) { this.wantPlay = false; this.play(); } };
-    if (url === this.inPlayer) { try { w.pause(); w.seekTo(0); } catch (e) {} done(); return; }
-    this.inPlayer = url; this.loading = true;
-    try { w.pause(); } catch (e) {}
-    let fin = false;
-    const after = () => { if (fin) return; fin = true; this.loading = false; done(); };
-    w.load(url, Object.assign({}, SC_OPTS, { callback: after }));
-    setTimeout(() => { if (this.inPlayer === url) after(); }, 8000); // in case the player never says it's ready
   }
   // the first record plays straight away; once something has played, tapping another only lets you look at it
   // (a see-through vinyl appears in its sleeve and its notes show, paused) while the first keeps playing.
@@ -336,26 +313,21 @@ class Crate extends Component {
     this.iframe = el;
     loadSC().then((SC) => {
       const w = SC.Widget(el); this.w = w; const E = SC.Widget.Events;
-      w.bind(E.READY, () => {
-        if (this.wReady) return; // READY comes again after each load; the load's own callback handles those
-        this.wReady = true;
-        if (this.pending) this.cue(this.pending);
-      });
-      w.bind(E.PLAY, () => { if (this.loading) return; quietStrip(); this.setState({ playing: true }); });
-      w.bind(E.PAUSE, () => { if (!this.loading) this.setState({ playing: false }); });
+      w.bind(E.READY, () => { w.getDuration((d) => this.setState({ dur: d / 1000, ready: true })); if (this.wantPlay) { this.wantPlay = false; this.play(); } });
+      w.bind(E.PLAY, () => { clearTimeout(this.guard); quietStrip(); this.started = true; this.setState({ playing: true }); });
+      w.bind(E.PAUSE, () => this.setState({ playing: false }));
       w.bind(E.FINISH, () => this.setState({ playing: false, pos: 0 }));
-      w.bind(E.PLAY_PROGRESS, (e) => { if (this.loading) return; this.started = true; if (!this.dragging) this.setState({ pos: e.currentPosition / 1000, playing: true, fallback: false }); });
+      w.bind(E.PLAY_PROGRESS, (e) => { this.started = true; if (!this.dragging) this.setState({ pos: e.currentPosition / 1000, playing: true }); });
     }).catch(() => this.setState({ fallback: true }));
   }
   play() {
-    if (!this.w || !this.wReady || this.loading) { this.wantPlay = true; return; }
+    if (!this.w) { this.wantPlay = true; return; }
     const w = this.w;
     w.play();
-    // phones can be slow to start, or refuse until SoundCloud's own play button has been touched once:
-    // check, ask once more, and then show that button (only ever needed once per visit)
+    // phones can be slow to start, or ignore the first request: check, ask once more, and only then show SoundCloud's own player
     clearTimeout(this.guard); clearTimeout(this.guard2);
     this.guard = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p) w.play(); }); }, 1500);
-    this.guard2 = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p) this.setState({ fallback: true, playing: false }); }); }, 3500);
+    this.guard2 = setTimeout(() => { if (this.w === w) w.isPaused((p) => { if (p && !this.state.playing) this.setState({ fallback: true }); }); }, 6000);
   }
   // ask the player itself whether it's playing, rather than trusting our last guess (phones sometimes drop the pause/play messages)
   toggle() {
@@ -365,7 +337,7 @@ class Crate extends Component {
   }
   syncState() {
     const w = this.w;
-    if (!w || this.state.fallback || this.loading || !this.wReady) return;
+    if (!w || this.state.fallback) return;
     w.isPaused((p) => { if (this.w === w && p === this.state.playing) this.setState({ playing: !p }); });
   }
   seek(v) { const s = +v; this.setState({ pos: s }); try { this.w && this.w.seekTo(s * 1000); } catch (e) {} }
@@ -375,6 +347,7 @@ class Crate extends Component {
     const m = mixes[sel];
     const looking = peek >= 0 && peek !== sel;
     const shown = looking ? mixes[peek] : m; // the notes under the crate: the record you're looking at, or the one playing
+    const src = m ? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(scTrack(m.url)) + '&auto_play=false&color=%231e2b55&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false' : '';
     return html`<div class="w-wide crate">
       <p class="crate-hint">pick a record (slide right/left for more)</p>
       <div class="crate-row" role="list">${mixes.map((x, i) => html`<button role="listitem" class=${'sleeve' + (i === sel ? ' out' : '') + (i === sel && playing ? ' spin' : '') + (looking && i === peek ? ' peek' : '')} style=${'--r:' + ((i % 3) - 1) * 2.2 + 'deg;--c:' + SLEEVE[i % SLEEVE.length]} onClick=${() => this.tap(i)} aria-pressed=${i === sel ? 'true' : 'false'} aria-label=${(sel >= 0 && this.started && i !== sel && i !== peek ? 'look at ' : 'play ') + mixName(x.title)}>
@@ -394,10 +367,9 @@ class Crate extends Component {
           <input class="cd-bar" type="range" min="0" max=${dur || 1} step="1" value=${pos} disabled=${!ready} aria-label="position in the mix" style=${'--p:' + (dur ? (pos / dur) * 100 : 0) + '%'} onPointerDown=${() => { this.dragging = true; }} onPointerUp=${() => { this.dragging = false; }} onInput=${(e) => this.setState({ pos: +e.target.value })} onChange=${(e) => { this.dragging = false; this.seek(e.target.value); }} />
           <span class="cd-time">${clock(Math.floor(pos))}${dur ? ' / ' + clock(Math.floor(dur)) : ''}</span>
         </div>
-        ${fallback && !looking ? html`<p class="cd-tap">phones ask for one tap on SoundCloud's own play button below. after that, the crate plays on its own.</p>` : null}
+        <iframe key=${m.url} ref=${(el) => this.frame(el)} class=${'cd-sc' + (fallback && !looking ? ' show' : '')} src=${src} title=${m.title} allow="autoplay" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>
         <p class="cd-src">DJ Set by Yusuf Misdaq</p>
       </div>` : null}
-      ${this.first ? html`<iframe ref=${(el) => this.frame(el)} class=${'cd-sc' + (m && fallback && !looking ? ' show' : '')} src=${this.first} title="SoundCloud player" allow="autoplay; encrypted-media" tabindex=${fallback ? 0 : -1} aria-hidden=${fallback ? 'false' : 'true'}></iframe>` : null}
       ${b.support && this.state.give ? html`<div class=${'crate-give' + (this.state.giveIn ? ' in' : '')}>
         ${b.support.title ? html`<p class="cg-t">${b.support.title}</p>` : null}
         ${b.support.text ? html`<p class="cg-x">${b.support.text}</p>` : null}

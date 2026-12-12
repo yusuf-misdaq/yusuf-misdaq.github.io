@@ -451,6 +451,7 @@ content:
           - { name: where, label: "Where / how, e.g. in person · los angeles", type: string }
           - { name: description, label: Description, type: text }
           - { name: payment, label: Payment, type: string }
+          - { name: applied, label: "How many people have applied (shows as a green number on the card; 0 hides it)", type: number }
           - { name: open, label: Open (untick to close it and take it off the site), type: boolean, default: true }
           - { name: showInTicker, label: Also show in the ticker, type: boolean }
           - { name: tickerText, label: "Short ticker text (optional, otherwise the title is used)", type: string }

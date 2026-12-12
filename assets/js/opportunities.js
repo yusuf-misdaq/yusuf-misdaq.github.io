@@ -24,7 +24,7 @@ ${(v.menu || []).map((m) => html`
 <div class="ops">
 ${(v.ops || []).map((o) => html`
 <div class="opw">
-<article class=${'op lapis' + (v.pick === o.t ? ' on' : '')} style="--r: ${o.rot}deg" role="button" tabindex="0" aria-pressed=${v.pick === o.t ? 'true' : 'false'} onClick=${() => v.choose(o.t)} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v.choose(o.t); } }}>
+<article class=${'op lapis' + (v.pick === o.t ? ' on' : '') + (o.n ? ' has-n' : '')} style="--r: ${o.rot}deg" role="button" tabindex="0" aria-pressed=${v.pick === o.t ? 'true' : 'false'} onClick=${() => v.choose(o.t)} onKeyDown=${(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v.choose(o.t); } }}>
 <span class="fx" aria-hidden="true">${(o.fk || []).map((f) => html`<i class="fk" style="left: ${f.x}%; top: ${f.y}%; width: ${f.w}px; height: ${f.h}px; transform: translate(-50%, -50%) rotate(${f.r}deg); opacity: ${f.o}; background: ${f.c}; border-radius: ${f.br}; filter: blur(${f.b}px)"></i>`)}</span>
 <div class="above">
 <h3 class="opt">${o.t}</h3>
@@ -32,6 +32,7 @@ ${(v.ops || []).map((o) => html`
 <p class="opd">${o.d}</p>
 <p class="opm">payment: ${o.pay}</p>
 </div>
+${o.n ? html`<span class="op-n" title=${o.n + (o.n === 1 ? ' person has' : ' people have') + ' applied'} aria-label=${o.n + (o.n === 1 ? ' person has' : ' people have') + ' applied'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5" /></svg><b>${o.n}</b></span>` : null}
 </article>
 ${v.pick === o.t ? html`<a class="op-take" href=${'contact.html?opp=' + encodeURIComponent(o.t)}>take opportunity?</a>` : null}
 </div>
@@ -168,7 +169,7 @@ class Component extends DCLogic {
       fk: this._mfk[k]
     }));
     if (!this._ops) {
-      const raw = (CONTENT.opportunities || []).filter((o) => o.open && o.title).map((o) => ({ t: o.title, where: o.where || '', d: o.description || '', pay: o.payment || '' }));
+      const raw = (CONTENT.opportunities || []).filter((o) => o.open && o.title).map((o) => ({ t: o.title, where: o.where || '', d: o.description || '', pay: o.payment || '', n: Math.max(0, parseInt(o.applied, 10) || 0) }));
       this._ops = raw.map((o, k) => Object.assign({}, o, { rot: ((Math.random() - 0.5) * 2.4).toFixed(2), fk: this.flecks(this._seed + 900 + k * 13, 0.55) }));
     }
     if (this._grants === undefined) this._grants = this.grantVals();

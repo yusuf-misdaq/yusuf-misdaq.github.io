@@ -6,5 +6,17 @@ details: "documentary · 26 mins · 2007"
 line: one day in brighton, from morning to night.
 cover: ''
 hidden: false
-blocks: []
+blocks:
+  - type: quote
+    style: quiet
+    text: “Paint the heroism of modern life, and the spectacle of urbane existence.”
+    by: Baudelaire
+  - type: credits
+    text: |-
+      Mini DV / PAL / 26 mins. approx.
+      Recommended: full screen, dark room.
+  - type: links
+    items:
+      - label: watch on culture unplugged
+        url: https://www.cultureunplugged.com/documentary/watch-online/play/3378/-No%20Title]
 ---

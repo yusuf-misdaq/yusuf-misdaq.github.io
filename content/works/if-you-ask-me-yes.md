@@ -3,7 +3,7 @@ title: If You Ask Me, Yes
 form: music
 year: '2013'
 details: "hip-hop · ambient · folk · washington dc · 2013"
-line: future hip-hop, world-folk, dub, spoken word and found sound.
+line: "future hip-hop, world-folk, dub, spoken word and found sound in an explosion of citrus energy."
 cover: media/images/if-you-ask-me-yes.webp
 hidden: false
 blocks:

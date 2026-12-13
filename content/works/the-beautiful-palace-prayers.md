@@ -3,7 +3,7 @@ title: The Beautiful / Palace Prayers
 form: poetry
 year: ''
 details: ""
-line: poems, songs and the anonymous ramadan blog.
+line: "poems and songs from the anonymous ramadan blog featured on npr."
 cover: ''
 hidden: false
 blocks: []

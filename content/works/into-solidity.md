@@ -3,7 +3,7 @@ title: Into Solidity
 form: poetry
 year: ''
 details: ""
-line: from detachment toward solid ground.
+line: "poetry for people going through it. a light in the dark."
 cover: ''
 hidden: false
 blocks: []

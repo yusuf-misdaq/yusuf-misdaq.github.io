@@ -3,7 +3,7 @@ title: "Struggle, Love & the Sufi Path"
 form: talk
 year: '2025'
 details: "wisdom reclaimed podcast, episode 02 · june 17, 2025"
-line: a conversation with laila sahar on finding yourself through life’s tests.
+line: "a conversation with laila sahar on the wisdom reclaimed podcast: finding yourself through life’s tests."
 cover: ''
 hideCover: true
 hidden: false

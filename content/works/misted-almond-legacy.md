@@ -3,7 +3,7 @@ title: Misted Almond Legacy
 form: music
 year: "2017"
 details: "acoustic · synth-pop · hawai’i · 2017"
-line: love songs on a bare lo-fi backdrop.
+line: "love songs on a bare lo-fi backdrop, from a faraway place."
 cover: media/images/a016460265110.jpg
 hidden: false
 blocks:

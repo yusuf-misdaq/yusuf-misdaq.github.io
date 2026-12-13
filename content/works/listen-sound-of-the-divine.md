@@ -3,7 +3,7 @@ title: Listen (Sound of the Divine)
 form: film
 year: '2014'
 details: music video · new mexico · 2014
-line: listening for what a name cannot hold.
+line: "if the name doesn’t say it all, then perhaps you are not saying all of the Name."
 cover: media/images/listen-sound-of-the-divine.gif
 coverWhole: true
 hidden: false

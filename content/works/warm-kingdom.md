@@ -3,7 +3,7 @@ title: Warm Kingdom
 form: music
 year: '2019'
 details: "ambient · maryland, usa · 2019"
-line: released december 27, 2019, the same day as dust of time.
+line: "the result of a failed promise to make no music."
 cover: media/images/warm-kingdom-cover.jpg
 hidden: false
 blocks:

@@ -3,9 +3,7 @@ title: SHEDARK / MIROSA
 form: music
 year: "2020"
 details: "synth pop · ambient · experimental · maryland, usa · 2020"
-line: "two-part album charting transition from grief distortions into soft &
-  warm embrace of nostalgia-fueled confidence in the loving nature of the
-  universe. "
+line: "two-part lp charting the transition from regret & grief distortions into warm, nostalgia-fueled embraces of the loving nature of this universe."
 cover: media/images/a411725018310.jpg
 hidden: false
 blocks:

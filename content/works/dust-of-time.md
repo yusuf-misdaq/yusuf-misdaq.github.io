@@ -3,8 +3,7 @@ title: Dust of Time EP
 form: music
 year: "2019"
 details: "ambient · maryland, usa · 2019"
-line: "an ambient suite in three movements that presents political reality,
-  prayer and the ocean of singularity. "
+line: "an ambient suite in three movements, inspired by a visit to afghanistan."
 cover: media/images/a032318475710.jpg
 hidden: false
 blocks:

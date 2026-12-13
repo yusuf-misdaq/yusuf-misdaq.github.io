@@ -3,7 +3,7 @@ title: Limon, Falcon Court
 form: painting
 year: '2013'
 details: oil on plastic · area 9, lilongwe, malawi · january 2013
-line: 'painted in lilongwe, malawi.'
+line: "the work of a Malawian woman, documented."
 cover: media/images/limon-falcon-court.jpg
 coverWhole: true
 hidden: false

@@ -3,7 +3,7 @@ title: Beydar
 form: space
 year: '2020'
 details: activation pulse · online · 2020
-line: a collaborative spiritual activation for the Afghan diaspora.
+line: "a digital space / activation for Afghan diaspora during lockdown"
 cover: media/images/beydar-logo.jpg
 coverWhole: true
 hidden: false

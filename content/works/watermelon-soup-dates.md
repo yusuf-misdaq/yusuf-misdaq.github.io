@@ -3,7 +3,7 @@ title: Watermelon Soup & Dates
 form: painting
 year: '2013'
 details: oil on plastic · area 9, lilongwe, malawi · january 2013
-line: 'painted in lilongwe, malawi.'
+line: "from a series of oil paintings made on cheap plastic table coasters."
 cover: media/images/watermelon-soup-dates.jpg
 coverWhole: true
 hidden: false

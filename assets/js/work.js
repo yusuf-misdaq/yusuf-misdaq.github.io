@@ -257,7 +257,8 @@ class Crate extends Component {
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     this.order = list;
     // on phones and tablets every tap plays straight away (browsing while listening is a laptop thing)
-    try { this.touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches; } catch (e) { this.touch = false; }
+    // (a laptop with a touch screen still has a trackpad or mouse, so it counts as a laptop)
+    try { this.touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches; } catch (e) { this.touch = false; }
   }
   componentDidMount() {
     this.ear = setInterval(() => { this.listenTick(); if ((this.tick = (this.tick || 0) + 1) % 2 === 0) this.syncState(); }, 1000);

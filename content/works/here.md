@@ -14,10 +14,8 @@ blocks:
     body: <p>“Here” is a song that defies categorization. From Afghan singer-songwriter Yusuf Misdaq comes a sonic-galactic-aria, psychedelic, spiritual, real, here.</p><p>From the album <a href="work.html?w=if-you-ask-me-yes">If You Ask Me, Yes</a> (2013).</p>
   - type: links
     items:
-      - label: itunes
-        url: https://itunes.apple.com/us/album/here/id621446821?i=621447380
-      - label: amazon
+      - label: buy on amazon
         url: https://www.amazon.com/Here/dp/B00BUYK5SM
-      - label: bandcamp (digital + cd)
+      - label: listen on bandcamp
         url: https://ymisdaq.bandcamp.com/album/if-you-ask-me-yes-2013
 ---

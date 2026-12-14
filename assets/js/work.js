@@ -3,7 +3,7 @@ import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
 import { Header, Flecks, cachedFlecks } from './chrome.js';
 
-const W = { text: 'w-text', wide: 'w-wide', full: 'w-full', band: 'w-full' };
+const W = { text: 'w-text', wide: 'w-wide', small: 'w-wide w-small', full: 'w-full', band: 'w-full' };
 const width = (s, fallback) => W[s] || W[fallback] || 'w-text';
 const focus = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
 const Rich = ({ body, cls }) => html`<div class=${'prose ' + (cls || '')} dangerouslySetInnerHTML=${{ __html: body || '' }}></div>`;
@@ -15,6 +15,8 @@ function videoSource(url) {
   if (m) return { embed: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0', thumb: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' };
   m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (m) return { embed: 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1&dnt=1', thumb: '' };
+  m = u.match(/archive\.org\/(?:details|embed)\/([\w.-]+)/);
+  if (m) return { embed: 'https://archive.org/embed/' + m[1] + '?autoplay=1', thumb: 'https://archive.org/services/img/' + m[1] };
   return null;
 }
 

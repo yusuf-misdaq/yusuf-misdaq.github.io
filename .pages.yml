@@ -283,7 +283,7 @@ content:
               - name: size
                 label: Size
                 type: select
-                options: { values: [wide, text, full] }
+                options: { values: [wide, small, text, full] }
               - { name: caption, label: Caption, type: string }
               - { name: poster, label: Still image before it plays (optional), type: image, options: { path: media/images } }
               - name: look

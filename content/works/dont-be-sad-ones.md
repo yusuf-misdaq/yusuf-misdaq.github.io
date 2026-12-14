@@ -11,6 +11,7 @@ blocks:
   url: https://www.youtube.com/watch?v=ysBwOVfcBvo
   size: wide
 - type: verses
+  image: media/images/dont-be-sad-ones-piano.gif
   text: 'People! Put on your magical dresses!
 
     Let your eyes go crossed and true

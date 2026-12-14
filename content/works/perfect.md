@@ -18,5 +18,5 @@ blocks:
 
     Filmed by Shareefa Choudhury & Yusuf Misdaq
 
-    Edited by Yusuf Misdaq, Washington D.C., September 2009'
+    Edited by Yusuf Misdaq, Washington D.C., September 2013'
 ---

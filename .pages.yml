@@ -131,6 +131,7 @@ content:
       - { name: line, label: One line about it (on the tile and at the top of its page), type: text }
       - { name: cover, label: Cover image (top of its page; music covers also show on the tile's hover), type: image, options: { path: media/images } }
       - { name: coverWhole, label: "Show the whole cover on the project page (no square crop)", type: boolean }
+      - { name: coverSmall, label: "Smaller cover on the project page", type: boolean }
       - { name: hideCover, label: "Keep the top of the project page text only (the cover still shows on the tile)", type: boolean }
       - name: page
         label: Page colour
@@ -149,6 +150,11 @@ content:
             fields:
               - { name: body, label: Writing, type: rich-text, options: { format: html, path: media/images } }
               - { name: dropcap, label: Large first letter, type: boolean }
+              - { name: bg, label: "Photo behind the text (optional)", type: image, options: { path: media/images } }
+              - { name: bgCredit, label: "Photo credit (optional)", type: string }
+              - { name: bgLink, label: "Photo credit link (optional)", type: string }
+              - { name: anchor, label: "Jump-to name (optional, one word, e.g. reviews)", type: string }
+              - { name: jump, label: "Jump-to link text under the header (optional)", type: string }
           - name: poster
             label: Poster (your words in the big poster type)
             fields:
@@ -246,6 +252,8 @@ content:
                 label: Style
                 type: select
                 options: { values: [quiet, poster] }
+              - { name: anchor, label: "Jump-to name (optional, one word)", type: string }
+              - { name: jump, label: "Jump-to link text under the header (optional)", type: string }
           - name: poem
             label: Poem (keeps your line breaks)
             fields:
@@ -333,6 +341,13 @@ content:
                 label: Style
                 type: select
                 options: { values: [glyph, band] }
+          - name: verses
+            label: Lyrics, one verse at a time (over a photo)
+            fields:
+              - { name: text, label: "Lyrics (leave an empty line between verses)", type: text }
+              - { name: image, label: "Photo behind (optional)", type: image, options: { path: media/images } }
+              - { name: by, label: "Small line underneath (optional)", type: string }
+              - { name: seconds, label: "Seconds per verse (default 9)", type: number }
           - name: verse
             label: Verse (a long poem or lyric kept compact, in two centred columns)
             fields:

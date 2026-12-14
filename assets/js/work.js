@@ -110,6 +110,31 @@ class HalfVideo extends Component {
 }
 
 // lines that start misted and come into focus when they scroll into view
+// lyrics shown one verse at a time over a photo: verses are separated by a blank line; it moves on by itself
+// (slowly) until the reader taps, then follows the taps / dots / arrow keys
+class Verses extends Component {
+  constructor(p) { super(p); this.state = { k: 0, held: false }; }
+  componentDidMount() {
+    this.io = new IntersectionObserver((es) => { this.seen = es.some((e) => e.isIntersecting); }, { threshold: 0.4 });
+    if (this.el) this.io.observe(this.el);
+    this.t = setInterval(() => { if (this.seen && !this.state.held && !document.hidden) this.go(1, false); }, (this.props.b.seconds || 9) * 1000);
+  }
+  componentWillUnmount() { clearInterval(this.t); if (this.io) this.io.disconnect(); }
+  verses() { return String(this.props.b.text || '').split(/\r?\n\s*\r?\n/).map((v) => v.trim()).filter(Boolean); }
+  go(d, user) { const n = this.verses().length; if (!n) return; this.setState({ k: (this.state.k + d + n) % n, held: this.state.held || user }); }
+  render({ b }) {
+    const vs = this.verses(); if (!vs.length) return null;
+    const { k } = this.state;
+    return html`<figure class=${'w-full verses' + (b.image ? '' : ' noimg') + (b.tight ? ' tight' : '')} ref=${(el) => { this.el = el; }}>
+      ${b.image ? html`<img class="vs-img" src=${b.image} alt="" loading="lazy" style=${'object-position: ' + (focus[b.focus] || 'center')} />` : html`<${Flecks} list=${cachedFlecks('verses', 1)} />`}
+      <button class="vs-stage" type="button" onClick=${() => this.go(1, true)} onKeyDown=${(e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(-1, true); } if (e.key === 'ArrowRight') { e.preventDefault(); this.go(1, true); } }} aria-label="next verse">
+        ${vs.map((v, j) => html`<p class=${'vs-v' + (j === k ? ' on' : '')} aria-hidden=${j === k ? 'false' : 'true'}>${v}</p>`)}
+      </button>
+      <div class="vs-dots">${vs.map((v, j) => html`<button type="button" class=${j === k ? 'on' : ''} aria-label=${'verse ' + (j + 1)} onClick=${() => this.setState({ k: j, held: true })}></button>`)}</div>
+      ${b.by ? html`<figcaption class="vs-by">${b.by}</figcaption>` : null}
+    </figure>`;
+  }
+}
 class Mist extends Component {
   // checked on every scroll (not an observer), so it behaves the same on every phone and browser:
   // the mist lifts gradually as the lyric approaches the centre of the screen, and returns as it leaves
@@ -529,6 +554,8 @@ function Block({ b, i }) {
       const src = m[0].replace(/size=large/, 'size=small');
       return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
     }
+    case 'verses':
+      return html`<${Verses} b=${b} />`;
     case 'crate':
       return html`<${Crate} b=${b} />`;
     case 'soundcloud': {

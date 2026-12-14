@@ -408,6 +408,19 @@ a.half:hover .go{opacity:1}
 .bg-credit a{color:inherit;text-decoration:none}
 .bg-credit a:hover{text-decoration:underline}
 @media (max-width:760px){.wk-cover.small{width:62%;max-width:260px}.bgtext{padding:72px 20px 56px}}
+.verses{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:clamp(420px,62vh,640px);display:flex;flex-direction:column;justify-content:center;padding:70px 24px 54px;background:#141a2c;color:#F4EBD6}
+.verses.noimg{background:var(--ink)}
+.verses .vs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.35) brightness(.62) contrast(1.05)}
+.verses::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(18,22,36,.35),rgba(18,22,36,.75))}
+.vs-stage{position:relative;display:grid;width:100%;max-width:760px;margin:0 auto;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.vs-stage:focus-visible{outline:2px solid #E3C47E;outline-offset:12px}
+.vs-v{grid-area:1/1;margin:0;white-space:pre-line;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-size:clamp(22px,3.2vw,36px);line-height:1.42;text-shadow:0 2px 14px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+.vs-v.on{opacity:1;transform:none}
+.vs-dots{display:flex;justify-content:center;gap:12px;margin:36px 0 0}
+.vs-dots button{width:10px;height:10px;padding:0;border:1.5px solid #E3C47E;border-radius:50%;background:transparent;cursor:pointer}
+.vs-dots button.on{background:#E3C47E}
+.vs-by{margin:18px 0 0;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.04em;text-transform:lowercase;color:rgba(244,235,214,.7)}
+@media (prefers-reduced-motion:reduce){.vs-v{transition:none}}
 .wk-tags{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:22px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase}
 .wk-tl{color:var(--ochre);margin-right:6px}
 .wk-tags a{color:var(--ink);text-decoration:none;padding:3px 10px;border:1.5px solid var(--ink);border-radius:999px;transition:background .2s,color .2s}

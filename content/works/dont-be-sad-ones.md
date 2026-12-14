@@ -2,11 +2,14 @@
 title: Don’t Be Sad Ones
 form: film
 year: '2013'
-details: "music video · iran · 2013"
-line: "an optimistic re-edit of forough farrokhzad’s the house is black."
+details: music video · iran · 2013
+line: an optimistic re-edit of forough farrokhzad’s the house is black.
 cover: ''
 hidden: false
 blocks:
+- type: text
+  dropcap: true
+  body: <p>“Don’t Be Sad Ones” is track 6 from Yusuf “Yoshi” Misdaq’s LP <a href="work.html?w=if-you-ask-me-yes">If You Ask Me, Yes</a> (Nefisa UK, 2013). The re-appropriated footage is taken from Forough Farrokhzad’s 1962 documentary <em>Khaneh Syah Ast</em> (<em>The House Is Black</em>), which portrayed the inhabitants of a leper colony in the village of Behkadeh Raji.</p><p>In re-editing the film for this video, Yusuf Misdaq intended “nothing but homage and tribute to the great Iranian poet,” who was also a gifted artist in many respects.</p>
 - type: video
   url: https://www.youtube.com/watch?v=ysBwOVfcBvo
   size: wide
@@ -56,9 +59,6 @@ blocks:
 
     And if a blind person is listening to this, be happy that you got ears to hear.'
   by: Don’t Be Sad Ones · If You Ask Me, Yes, track 6
-- type: text
-  dropcap: true
-  body: <p>“Don’t Be Sad Ones” is track 6 from Yusuf “Yoshi” Misdaq’s LP <a href="work.html?w=if-you-ask-me-yes">If You Ask Me, Yes</a> (Nefisa UK, 2013). The re-appropriated footage is taken from Forough Farrokhzad’s 1962 documentary <em>Khaneh Siah Ast</em> (<em>The House Is Black</em>), which portrayed the inhabitants of a leper colony in the village of Behkadeh Raji.</p><p>In re-editing the film for this video, Yusuf Misdaq intended “nothing but homage and tribute to the great Iranian poet,” who was also a gifted artist in many respects.</p>
 - type: links
   items:
   - label: buy on amazon

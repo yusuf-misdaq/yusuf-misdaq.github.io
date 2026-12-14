@@ -2,17 +2,24 @@
 title: 'Song of Delicious Affirmation #2'
 form: film
 year: '2009'
-details: "music video · mclean, virginia · 2009"
-line: "ecstasy in the snow of my parents’ garden. second ever music video."
+details: music video · mclean, virginia · 2009
+line: ecstasy in the snow of my parents’ garden. second ever music video.
 cover: ''
 hidden: false
 blocks:
-- type: video
-  url: https://www.youtube.com/watch?v=nnRgTeQCaig
-  size: wide
 - type: text
   dropcap: true
   body: <p>“My second ever music video was formed out of me in my favourite Brasil shirt, dancing in the snow in my parents’ garden in McLean, Virginia. I was doing what (at the time) was my thing, visual sampling of old videos, with the same carefree approach that I would sometimes sample music with on the two albums that preceded this one.”</p>
+- type: poster
+  text: “this is LIFE!!!”
+  by: N. Bazaz
+  colour: pinkgold
+  size: huge
+  width: wide
+- type: video
+  url: https://www.youtube.com/watch?v=nnRgTeQCaig
+  size: wide
+  format: Mini-DV (Canon XL2)
 - type: poster
   text: 'we say:
 
@@ -32,14 +39,6 @@ blocks:
   colour: pinkgold
   size: medium
   width: wide
-- type: poster
-  text: this is LIFE!!!
-  by: N. Bazaz
-  colour: pinkgold
-  size: huge
-  width: wide
 - type: credits
-  text: 'Mini-DV (Canon XL2)
-
-    Filmed & edited by Yusuf Misdaq'
+  text: Filmed & edited by Yusuf Misdaq
 ---

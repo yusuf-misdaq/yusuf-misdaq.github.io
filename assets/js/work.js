@@ -24,6 +24,7 @@ class Video extends Component {
     if (!src && !b.placeholder) return null;
     const thumb = b.poster || (src && src.thumb);
     return html`<figure class=${width(b.size, 'wide')}>
+      ${b.format ? html`<p class="vformat">${b.format}</p>` : null}
       <div class="vid">
         ${!src ? html`<div class="lapis" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><${Flecks} list=${cachedFlecks('vidph', 1.6)} /><span class="play above" style="opacity: .6"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg></span></div>`
         : this.state.on
@@ -566,7 +567,9 @@ function Block({ b, i }) {
       return html`<div class=${'w-text scloud' + tight}>${b.title ? html`<p class="sc-t">${b.title}</p>` : null}<iframe src=${src} title=${b.title || 'SoundCloud player'} loading="lazy" allow="autoplay"></iframe></div>`;
     }
     case 'credits':
-      return html`<div class=${'w-text credits' + tight}><pre>${b.text}</pre></div>`;
+      // one line never splits across the two columns
+      // short credits (up to 3 lines) stay in one column
+      return html`<div class=${'w-text credits' + tight}><pre class=${String(b.text || '').split(/\r?\n/).filter((l) => l.trim()).length <= 3 ? 'one' : ''}>${String(b.text || '').split(/\r?\n/).map((l) => html`<span class="cl">${l || '\u00a0'}</span>`)}</pre></div>`;
     default:
       return null;
   }

@@ -278,6 +278,7 @@ content:
           - name: video
             label: Video (YouTube or Vimeo)
             fields:
+              - { name: format, label: "Format line above the video (optional), e.g. Mini-DV (Canon XL2)", type: string }
               - { name: url, label: YouTube or Vimeo link, type: string }
               - name: size
                 label: Size

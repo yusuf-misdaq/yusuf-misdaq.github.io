@@ -2,17 +2,17 @@
 title: Cho-Sun Dynasty Jewel
 form: film
 year: '2013'
-details: "music video · dc metro area · 2013"
-line: "two miserable city commuters reach enlightenment on the orange line."
+details: music video · dc metro area · 2013
+line: two miserable city commuters reach enlightenment on the orange line.
 cover: ''
 hidden: false
 blocks:
-- type: video
-  url: https://www.youtube.com/watch?v=8QBx4qvM1kY
-  size: wide
 - type: text
   dropcap: true
   body: <p>This video was made when the iPhone first started to dominate our lives and culture. It was intended as a satire on the DC commuters who seemed to take themselves and their beloved devices so seriously, and as a criticism of the impatience and inhumanity these devices were starting to cause in people.</p>
+- type: video
+  url: https://www.youtube.com/watch?v=8QBx4qvM1kY
+  size: wide
 - type: poster
   text: harmonize with everyone u meet!
   by: Bodleiano

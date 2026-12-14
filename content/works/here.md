@@ -14,8 +14,6 @@ blocks:
   size: wide
 - type: links
   items:
-  - label: buy on amazon
-    url: https://www.amazon.com/Here/dp/B00BUYK5SM
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/if-you-ask-me-yes-2013
 ---

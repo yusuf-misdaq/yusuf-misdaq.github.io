@@ -61,8 +61,6 @@ blocks:
   by: Don’t Be Sad Ones · If You Ask Me, Yes, track 6
 - type: links
   items:
-  - label: buy on amazon
-    url: https://www.amazon.com/Dont-Be-Sad-Ones/dp/B00BUYK2P8
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/if-you-ask-me-yes-2013
 ---

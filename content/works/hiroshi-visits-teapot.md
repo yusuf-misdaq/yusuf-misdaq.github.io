@@ -8,7 +8,7 @@ cover: ''
 hidden: false
 blocks:
 - type: text
-  body: <p class="players"><u>The Players</u><br><br>Hiroshi Matsura (Marketing Director, Corporation)<br>Yoshio (Chief Engineer, Corporation)<br>Hiromi (Wife)<br>Sorina (Painter, Teapot)<br>Alex (Husband)<br><br>Written by Yusuf Misdaq</p>
+  body: <p class="players"><u>The Players</u><br><br>Hiroshi Matsura (Deputy Technical Officer, Corporation)<br>Yoshio (Chief Engineer, Corporation)<br>Hiromi (Wife)<br>Sorina (Painter, Teapot)<br>Alex (Husband)<br><br>Written by Yusuf Misdaq</p>
 - type: text
   body: <p><em>For Sorina and Alex</em></p><p><em>Transcribed voice message from Hiroshi Matsura, Deputy Technical Officer of the corporation, to his close colleague Yoshio, June 1st, 2034 [translated from Japanese]</em></p>
 - type: text

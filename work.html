@@ -418,8 +418,6 @@ body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-but
 
 /* previous / next */
 .wk-cover.small{width:min(250px,24vw)}
-/* paintings: the painting itself is shown below, so the title cover is just a thumbnail */
-.wk-cover.thumb{width:min(150px,20vw)}
 .wk-jump{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:26px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.05em;text-transform:lowercase}
 .wk-jump span{color:var(--ochre)}
 .wk-jump a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
@@ -435,7 +433,7 @@ body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-but
 .bg-credit{position:relative;width:100%;max-width:var(--wide);margin:44px auto -36px;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-0.04em;color:rgba(244,235,214,.6)}
 .bg-credit a{color:inherit;text-decoration:none}
 .bg-credit a:hover{text-decoration:underline}
-@media (max-width:760px){.wk-cover.small{width:62%;max-width:260px}.wk-cover.thumb{width:34%;max-width:140px}.bgtext{padding:72px 20px 56px}}
+@media (max-width:760px){.wk-cover.small{width:62%;max-width:260px}.bgtext{padding:72px 20px 56px}}
 .verses{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:clamp(420px,62vh,640px);display:flex;flex-direction:column;justify-content:center;padding:70px 24px 54px;background:#141a2c;color:#F4EBD6}
 .verses.noimg{background:var(--ink)}
 .verses .vs-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.66) saturate(.95)}

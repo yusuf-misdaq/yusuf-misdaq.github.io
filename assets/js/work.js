@@ -590,7 +590,7 @@ class Work extends Component {
     if (!work) {
       return html`<div class="page"><${Header} here="selected works" /><main class="wk"><p class="wk-missing">this work isn't here. <a href="works.html">back to selected works</a></p></main></div>`;
     }
-    const hasCover = !!work.cover && !work.hideCover && work.form !== 'talk'; // talks keep a text-only header
+    const hasCover = !!work.cover && !work.hideCover && work.form !== 'talk' && work.form !== 'painting'; // talks and paintings keep a text-only header (a painting is shown in full below)
     return html`<div class=${'page' + (work.page && work.page !== 'cream' ? ' pg-' + work.page : '')}>
       ${work.motif && work.motif !== 'none' && motifWanted() ? html`<${Motif} key=${work.motif} kind=${work.motif} />` : null}
       <${Header} here="selected works" />
@@ -602,7 +602,7 @@ class Work extends Component {
             ${work.details ? html`<p class="wk-meta">${work.details.replace(/\s+[-\u2013|]\s+/g, ' \u00b7 ')}</p>` : null}
             ${work.line ? html`<p class="wk-line">${work.line}</p>` : null}
           </div>
-          ${hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '') + (work.form === 'painting' ? ' thumb' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
+          ${hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
         </section>
         ${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
         ${(work.blocks || []).length ? html`<div class="blocks">${work.blocks.map((b, i) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`)}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}

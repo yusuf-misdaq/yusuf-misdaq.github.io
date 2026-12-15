@@ -33,4 +33,5 @@ blocks:
 coverWhole: true
 coverSmall: true
 page: grey
+motif: road
 ---

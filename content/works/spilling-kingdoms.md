@@ -43,4 +43,5 @@ blocks:
 coverWhole: true
 coverSmall: true
 page: blossom
+motif: planes
 ---

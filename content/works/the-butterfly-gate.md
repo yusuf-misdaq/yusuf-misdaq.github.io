@@ -42,4 +42,5 @@ blocks:
 coverWhole: true
 coverSmall: true
 page: butter
+motif: butterflies
 ---

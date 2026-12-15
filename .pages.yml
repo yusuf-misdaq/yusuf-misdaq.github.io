@@ -137,6 +137,10 @@ content:
         label: Page colour
         type: select
         options: { values: [cream, yellow, pink, mint, noir, butter, grey, blossom, sky, sage] }
+      - name: motif
+        label: Moving background (laptops only)
+        type: select
+        options: { values: [none, road, rain, butterflies, planes, birds, taj] }
       - { name: hidden, label: Hide this work from the site, type: boolean }
       # --- its project page: a stack of blocks, in any order ---
       - name: blocks

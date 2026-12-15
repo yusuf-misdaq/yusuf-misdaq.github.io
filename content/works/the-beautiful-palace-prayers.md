@@ -52,4 +52,5 @@ blocks:
 coverWhole: true
 coverSmall: true
 page: sky
+motif: birds
 ---

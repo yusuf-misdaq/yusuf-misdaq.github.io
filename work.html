@@ -280,6 +280,8 @@ a.half:hover .go{opacity:1}
 .vwho{margin-top:16px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;letter-spacing:-0.05em;color:var(--ochre)}
 .vwho b{font-weight:500;color:var(--ink)}
 @media (max-width:760px){.vcols{grid-template-columns:1fr}.vpress{grid-template-columns:1fr;gap:10px}}
+.motif{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.page > :not(.motif){position:relative;z-index:1}
 .pg-yellow{background:#F7D648;--ochre:#5C4310;--gold:#B3362B;--panel:#F2C93A}
 .pg-pink{background:#EFC3D0;--ochre:#5E3A2A}
 .pg-mint{background:#D3ECD8;--ochre:#3F4E2C}

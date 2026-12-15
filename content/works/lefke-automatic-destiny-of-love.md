@@ -48,4 +48,5 @@ blocks:
 coverWhole: true
 coverSmall: true
 page: sage
+motif: taj
 ---

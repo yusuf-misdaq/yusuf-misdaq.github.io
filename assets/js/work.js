@@ -2,6 +2,7 @@
 import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
 import { Header, Flecks, cachedFlecks } from './chrome.js';
+import { Motif, motifWanted } from './motif.js';
 
 const W = { text: 'w-text', wide: 'w-wide', small: 'w-wide w-small', book: 'w-book', full: 'w-full', band: 'w-full' };
 const width = (s, fallback) => W[s] || W[fallback] || 'w-text';
@@ -591,6 +592,7 @@ class Work extends Component {
     }
     const hasCover = !!work.cover && !work.hideCover && work.form !== 'talk'; // talks keep a text-only header
     return html`<div class=${'page' + (work.page && work.page !== 'cream' ? ' pg-' + work.page : '')}>
+      ${work.motif && work.motif !== 'none' && motifWanted() ? html`<${Motif} key=${work.motif} kind=${work.motif} />` : null}
       <${Header} here="selected works" />
       <main class="wk">
         <section class=${'wk-hero lapis' + (hasCover ? '' : ' nocover')}>

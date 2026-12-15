@@ -31,4 +31,5 @@ blocks:
 coverWhole: true
 coverSmall: true
 page: noir
+motif: rain
 ---

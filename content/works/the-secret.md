@@ -4,7 +4,7 @@ form: short story
 year: '2020'
 details: 9 min. read · 2020
 line: A young undergraduate student in Colorado has an unexpected, intimate, spiritual experience.
-cover: ''
+cover: media/images/the-secret-2.webp
 hidden: false
 blocks:
 - type: text

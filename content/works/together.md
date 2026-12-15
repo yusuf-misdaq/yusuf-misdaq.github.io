@@ -4,7 +4,7 @@ form: short story
 year: '2025'
 details: 44 min. read · 2025
 line: A visionary Ghanaian street vendor on Manhattan’s Lower East Side fights against monotony as he sells cheap iPhone cases & yoga pants to disinterested passers-by. Things begin to change when sensuality & love are activated within him.
-cover: ''
+cover: media/images/together-11.webp
 hidden: false
 blocks:
 - type: text

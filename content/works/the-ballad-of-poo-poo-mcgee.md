@@ -4,7 +4,7 @@ form: short story
 year: '2022'
 details: 45 min. read · 2022
 line: An unhappy, middle-aged man suddenly uproots to a new state, where he meets a bright young Moroccan woman whose warm, open spirit helps him to untangle his painful past.
-cover: ''
+cover: media/images/poo-poo-mcgee-9.webp
 hidden: false
 blocks:
 - type: text

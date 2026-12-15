@@ -125,7 +125,10 @@ class Component extends DCLogic {
   // songs: drop real mp3 paths in here (src). the strip loops through them.
   songs() {
     const s = (CONTENT.songs || []).filter((x) => x.file).map((x) => ({ title: x.title || '', src: x.file }));
-    return s.length ? s : [{ title: 'songs coming soon', src: '' }];
+    if (!s.length) return [{ title: 'songs coming soon', src: '' }];
+    // shuffle: a random first song on every visit
+    if (this._si === undefined || this._si >= s.length) this._si = Math.floor(Math.random() * s.length);
+    return s;
   }
   // news: optional from/to (yyyy-mm-dd) to schedule an item; href may be a page or an outside link
   news() {
@@ -313,7 +316,7 @@ class Component extends DCLogic {
   }
   audio() {
     if (!this._a && typeof Audio !== 'undefined') {
-      this._si = 0;
+      this.songs();
       this._a = new Audio();
       this._a.preload = 'none';
       this._a.volume = 0.7;
@@ -323,7 +326,8 @@ class Component extends DCLogic {
   }
   nextSong() {
     const list = this.songs();
-    this._si = (this._si + 1) % list.length;
+    // shuffle: a random next song, never the same one twice in a row
+    if (list.length > 1) { let n; do { n = Math.floor(Math.random() * list.length); } while (n === this._si); this._si = n; }
     const a = this.audio();
     if (a && list[this._si].src) { a.src = list[this._si].src; a.play().catch(() => {}); }
     this.forceUpdate();
@@ -377,25 +381,13 @@ class Component extends DCLogic {
     if (this.props.part !== 'page') this.startMotion();
     if (this.props.part !== 'strip') this.scheduleTurn();
     if (this.props.part === 'page') return;
-    // browsers only allow sound after the visitor's first gesture: start on the first tap, click or key
-    this._first = (ev) => {
-      ['pointerdown', 'keydown'].forEach(t => document.removeEventListener(t, this._first, true));
-      try { sessionStorage.setItem('ym-music-started', '1'); } catch (e) {}
-      if (ev && ev.target && ev.target.closest && ev.target.closest('.player')) return;
-      if (!(this.state && this.state.playing)) this.play();
-    };
-    let touch = false;
-    try { touch = window.matchMedia('(hover: none), (max-width: 760px)').matches; } catch (e) {}
-    let started = false;
-    try { started = !!sessionStorage.getItem('ym-music-started'); } catch (e) {}
-    if (!touch && !started) ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, this._first, true));
+    // music never starts by itself: it plays only when the visitor presses play
   }
   componentWillUnmount() {
     if (this._dayT) clearTimeout(this._dayT);
     if (this._mt) clearInterval(this._mt);
     if (this._ta) this._ta.cancel();
     if (this._sa) this._sa.cancel();
-    if (this._first) ['pointerdown', 'keydown'].forEach(t => document.removeEventListener(t, this._first, true));
     if (this._a) this._a.pause();
   }
   stripVals() {

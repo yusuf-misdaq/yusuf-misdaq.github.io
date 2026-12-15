@@ -12,7 +12,9 @@ blocks:
   text: “Poems and short stories set in and about Brighton, UK, from a Brighton-born writer; taking on gentrification, class differences in the UK, fashion, creativity, pretentious art, vanity, increasing loneliness, ego, peace, spirituality, small English parks, birds, the imagination, young mothers, children, hopeful young newcomers to Brighton, the Royal Pavilion and the endless, endless ocean.”
   by: Waterstones (Brighton Clocktower)
 - type: credits
-  text: 'Print length: 84 pages
+  text: 'Format: Paperback
+
+    Print length: 84 pages
 
     Publication date: March 30, 2010'
 - type: poster

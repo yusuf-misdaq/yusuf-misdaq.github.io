@@ -11,7 +11,9 @@ blocks:
   dropcap: true
   body: <p>The second book of poems by the Afghan author and artist Yusuf ‘Yoshi’ Misdaq, featuring a foreword from prominent Rumi translator Raficq Abdulla, MBE. Filled with simple, profound metaphor poems and some astounding (and shocking) prose pieces, <em>Into Solidity</em> deals with “an icy estrangement and detachment from this world, leading to the dissolution of the morale, and its subsequent attempts at reformation,” and is described right at the outset as being suitable for those considering suicide.</p><p>True to its promise, it is heavy-going at times; however, the emotional journey of vivid and rhythmic movements eventually unfolds towards a light, resulting in a deeper-rooted optimism in existence that is both inspiring and spiritual.</p>
 - type: credits
-  text: 'Print length: 84 pages
+  text: 'Format: Paperback
+
+    Print length: 84 pages
 
     Publication date: May 18, 2011
 

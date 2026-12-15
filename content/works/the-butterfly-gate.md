@@ -11,7 +11,9 @@ blocks:
   dropcap: true
   body: '<p>An ecstatic sequel to the Afghan author’s more sombre book <a href="work.html?w=into-solidity">Into Solidity</a>, <em>The Butterfly Gate</em> is a bright, explosive and gorgeous collection of poems and hilarious illustrations by a slightly crazy writer who, despite operating on a totally mysterious and euphoric level, kindly makes us feel completely welcome as we navigate his sensual-spiritual stream of purple, laughing consciousness.</p><p>As with the other works in this series, readers will find themselves inundated with very human, unpretentious poetry that is ultimately, as the foreword informs us, a documentation of the soul as it attempts to break free from the body, without any proper ‘guidelines’. To this end, the British-born author finds himself almost haunted by an impossible-to-place ‘East’, which comes along every once in a while and teases, releasing scents of possible solution.</p><p>The short stories included are in equal parts liberating, funny and mystical; much like the rest of the book, they leave us with a feeling of awe at our own unique human existence: happy strangers to our own skin, curious tourists to the possibilities of our own fresh hearts. Inspirational, alive and, like a baby, softly kicking, <em>The Butterfly Gate</em> is a wonderful depiction of sensual, problematic, delicious human LIFE!</p>'
 - type: credits
-  text: 'Print length: 88 pages
+  text: 'Format: Paperback
+
+    Print length: 88 pages
 
     Publication date: May 18, 2011'
 - type: poster

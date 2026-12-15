@@ -4,7 +4,7 @@ form: short story
 year: '2025'
 details: 6 min. read · 2025
 line: Hiroshi visits Los Angeles for work and, after an interesting day, sends this long audio message to his colleague and close friend back in Japan.
-cover: ''
+cover: media/images/hiroshi-visits-teapot-1.webp
 hidden: false
 blocks:
 - type: text

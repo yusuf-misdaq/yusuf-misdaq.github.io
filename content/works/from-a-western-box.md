@@ -76,7 +76,7 @@ blocks:
       Written, produced & performed by Y. Misdaq
       Released on CD, March 5, 2004
       Recorded at Nefisa Studio, Brighton, U.K.
-      Mastered at Mockin' Bird Studio, Brighton, U.K.
+      Mastered by Marc Beatty at Mockin' Bird Studio, Kemptown, Brighton, U.K.
   - type: links
     items:
       - label: listen on bandcamp

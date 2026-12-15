@@ -4,7 +4,7 @@ form: short story
 year: '2024'
 details: 11 min. read · 2024
 line: A bitter, drunken man stumbles through a modern city and has hostile encounters with ‘normal’ members of society until he finds two friends.
-cover: ''
+cover: media/images/miscreants-rampage-1.webp
 hidden: false
 blocks:
 - type: text

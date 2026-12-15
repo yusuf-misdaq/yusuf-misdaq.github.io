@@ -37,7 +37,9 @@ blocks:
 
     Publication date: June 1, 2011
 
-    Foreword by Christopher Reiger'
+    Foreword by Christopher Reiger
+
+    Cover art by the author'
 - type: image
   image: media/images/the-beautiful-palace-prayers-cover.jpg
   size: book

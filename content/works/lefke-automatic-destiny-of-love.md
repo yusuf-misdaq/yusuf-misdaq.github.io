@@ -26,7 +26,9 @@ blocks:
 
     Print length: 102 pages
 
-    Publication date: January 17, 2012'
+    Publication date: January 17, 2012
+
+    Cover art by the author'
 - type: voices
   style: people
   items:

@@ -16,7 +16,9 @@ blocks:
 
     Print length: 84 pages
 
-    Publication date: March 30, 2010'
+    Publication date: March 30, 2010
+
+    Cover art by the author'
 - type: poster
   text: and the endless, endless ocean
   colour: lapis

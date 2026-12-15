@@ -19,7 +19,9 @@ blocks:
 
     Publisher: Nefisa
 
-    Foreword by Ernest G. McClain'
+    Foreword by Ernest G. McClain
+
+    Cover art by the author'
 - type: poster
   text: as closely linked to you as any home ever could be
   colour: lapis

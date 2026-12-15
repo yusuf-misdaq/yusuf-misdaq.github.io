@@ -17,7 +17,9 @@ blocks:
 
     Publication date: May 18, 2011
 
-    Foreword by Raficq Abdulla, MBE'
+    Foreword by Raficq Abdulla, MBE
+
+    Cover art by the author'
 - type: poster
   text: unfolds towards a light
   colour: pinkgold

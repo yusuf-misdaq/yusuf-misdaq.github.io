@@ -15,7 +15,9 @@ blocks:
 
     Print length: 88 pages
 
-    Publication date: May 18, 2011'
+    Publication date: May 18, 2011
+
+    Cover art by the author'
 - type: poster
   text: happy strangers to our own skin
   colour: pinkgold

@@ -15,4 +15,5 @@ blocks:
   image: media/images/renewed-1.webp
   size: text
   alt: photograph
+  caption: Photograph by Janine Storm van Leeuwen
 ---

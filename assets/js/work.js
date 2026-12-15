@@ -3,7 +3,7 @@ import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
 import { Header, Flecks, cachedFlecks } from './chrome.js';
 
-const W = { text: 'w-text', wide: 'w-wide', small: 'w-wide w-small', full: 'w-full', band: 'w-full' };
+const W = { text: 'w-text', wide: 'w-wide', small: 'w-wide w-small', book: 'w-book', full: 'w-full', band: 'w-full' };
 const width = (s, fallback) => W[s] || W[fallback] || 'w-text';
 const focus = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' };
 const Rich = ({ body, cls }) => html`<div class=${'prose ' + (cls || '')} dangerouslySetInnerHTML=${{ __html: body || '' }}></div>`;

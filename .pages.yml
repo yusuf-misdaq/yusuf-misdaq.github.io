@@ -181,7 +181,7 @@ content:
               - name: size
                 label: Size
                 type: select
-                options: { values: [wide, text, full, band] }
+                options: { values: [wide, text, full, band, book] }
               - name: focus
                 label: "Keep this part when cropped (for band)"
                 type: select

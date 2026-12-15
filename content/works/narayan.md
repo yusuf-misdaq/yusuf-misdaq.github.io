@@ -3,7 +3,7 @@ title: Narayan
 form: novel
 year: '2013'
 details: 150 pages · 2013
-line: "a dreary winter in a hounslow ticket office, for a human."
+line: a dreary winter in a hounslow ticket office, for a human.
 cover: media/images/narayan-cover.jpg
 coverWhole: true
 coverSmall: true
@@ -29,6 +29,15 @@ blocks:
   style: quiet
   text: '“He walks the High Street, shares a table at Starbucks, stands behind us at the deli or supermarket. It matters little what he, or she, does in life: a doctor, banker, the lady who takes in the dry cleaning, Narayan is one of us, our reflection, plodding along, subdued, comfortably numb… Under all the accumulated drab of meaningless days, he has nurtured a gem: his humanity is intact, and when he awakes, when the mist lifts, he will repaint the world in pinks and reds.”'
   by: Francesco Cincotta, Artist & Writer
+- type: image
+  image: media/images/narayan-cover.jpg
+  size: book
+  alt: Narayan by Yusuf Misdaq, book cover
+- type: links
+  tight: true
+  items:
+  - label: buy the e-book on amazon
+    url: https://www.amazon.com/Narayan-Yusuf-Misdaq-ebook/dp/B00BGTIYQ6
 - type: text
   anchor: interview
   jump: author interview

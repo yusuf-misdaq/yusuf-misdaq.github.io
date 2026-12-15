@@ -23,9 +23,7 @@ blocks:
 - type: text
   body: <p>This earnest, honest collection also includes (like its predecessor <a href="work.html?w=spilling-kingdoms">Spilling Kingdoms</a>) a document of poems written daily during the month of Ramadan, as well as three remarkably unique and experimental short stories, and finally, illustrations of ‘The Beautiful’ in all of their forms, peppered throughout the handsome, royal text.</p>
 - type: poster
-  text: 'every step is a psalm,
-
-    every directed gaze is a prayer'
+  text: Reading Yusuf’s poetry, I’m reminded that every step is a psalm, every directed gaze is a prayer.
   by: Christopher Reiger, from the foreword
   colour: pinkgold
   size: large

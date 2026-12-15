@@ -294,7 +294,8 @@ a.half:hover .go{opacity:1}
 .pg-sky{--ground:#DCE9F2;--ink:#A23C55;--ochre:#A23C55;--gold:#E59AAA;--gold2:#DCE9F2;--panel:#CCDDEA}
 .pg-sage{--ground:#567F3F;--ink:#FBF7EA;--ochre:#E9EBD3;--gold:#F4D9A0;--gold2:#567F3F;--panel:#4C7237}
 :is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .hdr{--ink:#1E2B55;--gold:#D6B25E;--gold2:#E3C47E}
-body:has(.pg-noir){background:#0E0E0E}body:has(.pg-butter){background:#FFF7B5}body:has(.pg-grey){background:#E3E3E0}body:has(.pg-blossom){background:#F8D5E4}body:has(.pg-sky){background:#DCE9F2}body:has(.pg-sage){background:#567F3F}
+body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-butter),body:has(.pg-butter) #shell{background:#FFF7B5}body:has(.pg-grey),body:has(.pg-grey) #shell{background:#E3E3E0}body:has(.pg-blossom),body:has(.pg-blossom) #shell{background:#F8D5E4}body:has(.pg-sky),body:has(.pg-sky) #shell{background:#DCE9F2}body:has(.pg-sage),body:has(.pg-sage) #shell{background:#567F3F}
+.pg-noir .pin img,.pg-noir .img.w-book img{box-sizing:border-box;border:1px solid rgba(255,255,255,.85)}
 :is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .wk-hero{background:var(--ink);color:var(--ground)}
 :is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .wk-hero .wk-meta{color:var(--ground);opacity:.8}
 :is(.pg-noir,.pg-sage) .vletter{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:var(--ink)}

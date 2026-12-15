@@ -20,11 +20,6 @@ blocks:
     Foreword by Raficq Abdulla, MBE
 
     Cover art by the author'
-- type: poster
-  text: unfolds towards a light
-  colour: pinkgold
-  size: huge
-  width: wide
 - type: pinned
   image: media/images/into-solidity-cover.jpg
   side: left
@@ -35,4 +30,5 @@ blocks:
     url: https://www.amazon.com/Into-Solidity-Yusuf-Misdaq/dp/0955502411
 coverWhole: true
 coverSmall: true
+page: noir
 ---

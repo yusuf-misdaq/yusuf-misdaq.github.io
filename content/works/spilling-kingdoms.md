@@ -42,4 +42,5 @@ blocks:
     url: https://www.amazon.com/Spilling-Kingdoms-Yusuf-Misdaq/dp/0955502446
 coverWhole: true
 coverSmall: true
+page: blossom
 ---

@@ -16,14 +16,11 @@ blocks:
 
     Print length: 84 pages
 
+    Written: 2007
+
     Publication date: March 30, 2010
 
     Cover art by the author'
-- type: poster
-  text: and the endless, endless ocean
-  colour: lapis
-  size: large
-  width: wide
 - type: image
   image: media/images/brighton-streets-cover.jpg
   size: book
@@ -35,4 +32,5 @@ blocks:
     url: https://www.amazon.com/Brighton-Streets-Yusuf-Misdaq/dp/095550242X
 coverWhole: true
 coverSmall: true
+page: grey
 ---

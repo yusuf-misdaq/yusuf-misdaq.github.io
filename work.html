@@ -270,7 +270,7 @@ a.half:hover .go{opacity:1}
 .vout{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:clamp(20px,2.2vw,26px);line-height:1.05;letter-spacing:-0.03em;text-transform:uppercase;color:var(--gold)}
 .vpress .vtext{font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-style:italic;font-size:clamp(18px,1.7vw,21px);line-height:1.6}
 .people .vhead{text-align:center}
-.vcols{column-count:2;column-gap:28px}
+.vcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
 .vletter{break-inside:avoid;margin:0 0 28px;padding:28px 30px 24px;background:#FBF5E6;border:1px solid rgba(30,43,85,.14);box-shadow:0 16px 28px -24px rgba(30,43,85,.6)}
 .vletter:nth-child(3n+2){transform:rotate(.6deg)}.vletter:nth-child(3n){transform:rotate(-.5deg)}
 .vletter .vtext{white-space:pre-line;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-size:17px;line-height:1.65}
@@ -279,11 +279,26 @@ a.half:hover .go{opacity:1}
 .vmore:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .vwho{margin-top:16px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;letter-spacing:-0.05em;color:var(--ochre)}
 .vwho b{font-weight:500;color:var(--ink)}
-@media (max-width:760px){.vcols{column-count:1}.vpress{grid-template-columns:1fr;gap:10px}}
+@media (max-width:760px){.vcols{grid-template-columns:1fr}.vpress{grid-template-columns:1fr;gap:10px}}
 .pg-yellow{background:#F7D648;--ochre:#5C4310;--gold:#B3362B;--panel:#F2C93A}
 .pg-pink{background:#EFC3D0;--ochre:#5E3A2A}
 .pg-mint{background:#D3ECD8;--ochre:#3F4E2C}
 .pg-yellow .vletter{background:#FFF7DA}
+/* book-coloured pages: ground + ink from the cover; the header box takes the ink colour */
+.pg-noir{--ground:#0E0E0E;--ink:#F3F3F1;--ochre:#BDBDBA;--gold:#F3F3F1;--gold2:#0E0E0E;--panel:#1B1B1B}
+.pg-butter{--ground:#FFF7B5;--ink:#6A3FA0;--ochre:#6A3FA0;--gold:#B48AE0;--gold2:#FFF7B5;--panel:#FFF09A}
+.pg-grey{--ground:#E3E3E0;--ink:#151515;--ochre:#4A4A47;--gold:#8A8A86;--gold2:#E3E3E0;--panel:#D6D6D2}
+.pg-blossom{--ground:#F8D5E4;--ink:#2B3E9E;--ochre:#2B3E9E;--gold:#7C8BD6;--gold2:#F8D5E4;--panel:#F2C4D8}
+.pg-sky{--ground:#DCE9F2;--ink:#A23C55;--ochre:#A23C55;--gold:#E59AAA;--gold2:#DCE9F2;--panel:#CCDDEA}
+.pg-sage{--ground:#567F3F;--ink:#FBF7EA;--ochre:#E9EBD3;--gold:#F4D9A0;--gold2:#567F3F;--panel:#4C7237}
+:is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .hdr{--ink:#1E2B55;--gold:#D6B25E;--gold2:#E3C47E}
+body:has(.pg-noir){background:#0E0E0E}body:has(.pg-butter){background:#FFF7B5}body:has(.pg-grey){background:#E3E3E0}body:has(.pg-blossom){background:#F8D5E4}body:has(.pg-sky){background:#DCE9F2}body:has(.pg-sage){background:#567F3F}
+:is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .wk-hero{background:var(--ink);color:var(--ground)}
+:is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .wk-hero .wk-meta{color:var(--ground);opacity:.8}
+:is(.pg-noir,.pg-sage) .vletter{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:var(--ink)}
+:is(.pg-butter,.pg-grey,.pg-blossom,.pg-sky) .vletter{color:var(--ink)}
+:is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .links a:hover{color:var(--gold)}
+:is(.pg-noir,.pg-butter,.pg-grey,.pg-blossom,.pg-sky,.pg-sage) .prose a:hover{color:var(--gold)}
 .crate{margin-top:8px}
 .crate-row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 8px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .crate-row::after{content:"";flex:0 0 calc(min(240px,62vw) * .42)}
@@ -386,7 +401,7 @@ a.half:hover .go{opacity:1}
 .pinned{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .pinned.right .pin{order:2}
 .pin{position:sticky;top:24px}
-.pin img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover}
+.pin img{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain;object-position:center top}
 @media (max-width:760px){.pinned{grid-template-columns:1fr}.pin{position:static}.pinned.right .pin{order:0}}
 
 /* dividers and credits */

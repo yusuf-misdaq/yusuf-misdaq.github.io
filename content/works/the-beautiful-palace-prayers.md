@@ -51,4 +51,5 @@ blocks:
     url: https://www.amazon.com/Beautiful-Palace-Prayers-Yusuf-Misdaq/dp/0955502454
 coverWhole: true
 coverSmall: true
+page: sky
 ---

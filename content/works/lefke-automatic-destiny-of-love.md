@@ -47,4 +47,5 @@ blocks:
     url: https://www.amazon.com/Lefke-Automatic-Destiny-Yusuf-Misdaq/dp/0955502462
 coverWhole: true
 coverSmall: true
+page: sage
 ---

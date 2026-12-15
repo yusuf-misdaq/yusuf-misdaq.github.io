@@ -169,14 +169,14 @@ class Mist extends Component {
 // a falling of small almonds behind a closing line
 const ALMONDS = Array.from({ length: 22 }, (_, k) => ({ x: (k * 37 + 11) % 100, d: 7 + ((k * 13) % 9), delay: -((k * 5.3) % 14), s: 0.6 + ((k * 7) % 6) / 10, r: (k * 47) % 360 }));
 
-// a letter from a listener: long ones fold, with "keep reading"
+// a letter from a listener: long ones fold, with "keep reading" (and "up ↑" to fold again)
 class Letter extends Component {
   render({ v }) {
     const long = (v.text || '').length > 420;
     const open = this.state.open || !long;
     return html`<figure class=${'vletter' + (open ? '' : ' folded')}>
       <blockquote class="vtext">“${v.text}”</blockquote>
-      ${long ? html`<button type="button" class="vmore" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !this.state.open })}>${open ? 'fold' : 'keep reading'}</button>` : null}
+      ${long ? html`<button type="button" class="vmore" aria-expanded=${open ? 'true' : 'false'} onClick=${() => this.setState({ open: !this.state.open })}>${open ? 'up \u2191' : 'keep reading'}</button>` : null}
       <figcaption class="vwho"><b>${v.by}</b>${v.where ? html`, ${v.where}` : null}</figcaption>
     </figure>`;
   }

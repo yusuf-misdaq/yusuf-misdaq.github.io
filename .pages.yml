@@ -136,7 +136,7 @@ content:
       - name: page
         label: Page colour
         type: select
-        options: { values: [cream, yellow, pink, mint] }
+        options: { values: [cream, yellow, pink, mint, noir, butter, grey, blossom, sky, sage] }
       - { name: hidden, label: Hide this work from the site, type: boolean }
       # --- its project page: a stack of blocks, in any order ---
       - name: blocks

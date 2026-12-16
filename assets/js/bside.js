@@ -48,9 +48,9 @@ export function runTitle(root, run) {
   if (!run) { try { an.endElement(); } catch (e) {} tp.setAttribute('startOffset', '2'); return; }
   an.setAttribute('from', String(P));
   an.setAttribute('to', String(-L));
-  an.setAttribute('dur', ((P + L) / 9).toFixed(1) + 's');
+  an.setAttribute('dur', ((P + L) / 10.35).toFixed(1) + 's'); // 10.35 units a second
   // start, then move this disc's own clock forward so the title sits at its beginning (a negative start is ignored by browsers)
-  try { const svg = an.ownerSVGElement; an.beginElement(); svg.setCurrentTime(svg.getCurrentTime() + (P - 2) / 9); } catch (e) {}
+  try { const svg = an.ownerSVGElement; an.beginElement(); svg.setCurrentTime(svg.getCurrentTime() + (P - 2) / 10.35); } catch (e) {}
 }
 
 class BSide extends Component {

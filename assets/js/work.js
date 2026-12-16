@@ -100,17 +100,23 @@ class Deck extends Component {
   }
 }
 
-// title-card photos that crossfade back and forth: the cover first, then the extra photos
-const rotList = (work) => [work.cover, ...(Array.isArray(work.covers) ? work.covers : [])].map((x) => (x && typeof x === 'object') ? x.image : x).filter(Boolean);
-class CoverRotate extends Component {
+// photos that crossfade one into the next on the page; they hold still while the mouse is over them
+class Slides extends Component {
   componentDidMount() {
     let still = false;
     try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!still) this.t = setInterval(() => { if (!document.hidden) this.setState({ i: ((this.state.i || 0) + 1) % this.props.list.length }); }, 4500);
+    const ms = Math.max(2, +this.props.b.seconds || 5) * 1000;
+    if (!still) this.t = setInterval(() => { if (!document.hidden && !this.hold) this.setState({ i: ((this.state.i || 0) + 1) % this.list().length }); }, ms);
   }
   componentWillUnmount() { clearInterval(this.t); }
-  render({ list, title }, { i = 0 }) {
-    return html`<div class="wk-cover above rot" style=${'--tilt: ' + TILT + 'deg'}>${list.map((src, k) => html`<img class=${k === i ? 'on' : ''} src=${src} alt=${k === i ? title + ' photo' : ''} loading=${k ? 'lazy' : 'eager'} />`)}</div>`;
+  list() { return (this.props.b.images || []).map((x) => (x && typeof x === 'object') ? x.image : x).filter(Boolean); }
+  render({ b }, { i = 0 }) {
+    const list = this.list();
+    if (!list.length) return null;
+    return html`<figure class="w-text slides" onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }}>
+      <div class="sl-stack">${list.map((src, k) => html`<img class=${k === i ? 'on' : ''} src=${src} alt=${k === i ? (b.alt || '') : ''} />`)}</div>
+      <${Cap} text=${b.caption} />
+    </figure>`;
   }
 }
 
@@ -572,6 +578,8 @@ function Block({ b, i }) {
       const src = m[0].replace(/size=large/, 'size=small');
       return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
     }
+    case 'slides':
+      return html`<${Slides} b=${b} />`;
     case 'verses':
       return html`<${Verses} b=${b} />`;
     case 'crate':
@@ -616,7 +624,7 @@ class Work extends Component {
             ${work.details ? html`<p class="wk-meta">${work.details.replace(/\s+[-\u2013|]\s+/g, ' \u00b7 ')}</p>` : null}
             ${work.line ? html`<p class="wk-line">${work.line}</p>` : null}
           </div>
-          ${hasCover && rotList(work).length > 1 ? html`<${CoverRotate} list=${rotList(work)} title=${work.title} />` : hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
+          ${hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
         </section>
         ${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
         ${(work.blocks || []).length ? html`<div class="blocks">${work.blocks.map((b, i) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`)}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}

@@ -132,7 +132,6 @@ content:
       - { name: cover, label: Cover image (top of its page; music covers also show on the tile's hover), type: image, options: { path: media/images } }
       - { name: coverWhole, label: "Show the whole cover on the project page (no square crop)", type: boolean }
       - { name: coverSmall, label: "Smaller cover on the project page", type: boolean }
-      - { name: covers, label: "More title-card photos (they crossfade with the cover, back and forth)", type: image, list: true, options: { path: media/images } }
       - { name: hideCover, label: "Keep the top of the project page text only (the cover still shows on the tile)", type: boolean }
       - name: page
         label: Page colour
@@ -347,6 +346,12 @@ content:
                 label: Style
                 type: select
                 options: { values: [glyph, band] }
+          - name: slides
+            label: Photos that crossfade (holds still under the mouse)
+            fields:
+              - { name: images, label: Photos, type: image, list: true, options: { path: media/images } }
+              - { name: seconds, label: "Seconds per photo (default 5)", type: number }
+              - { name: caption, label: "Caption (optional)", type: string }
           - name: verses
             label: Lyrics, one verse at a time (over a photo)
             fields:

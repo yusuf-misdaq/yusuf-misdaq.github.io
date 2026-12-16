@@ -86,15 +86,16 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .sx:hover{background:rgba(227,196,126,.35)}
 .sx:focus-visible{outline:2px solid #2E4A8C;outline-offset:2px}
 .sx.tx-on{background:#E3C47E;color:#1E2B55;font-weight:600;text-decoration:none}
-/* the sub-filters under the chosen group */
-.fwrap{display:flex;flex-direction:column;gap:2px;min-width:0}
-.flt.subs{gap:2px 16px;font-size:12px;padding-left:2px;animation:subIn .25s ease both}
-.sb{border:none;background:none;padding:6px 0;min-height:36px;cursor:pointer;font:inherit;font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-0.04em;text-transform:lowercase;color:#7A5A1E}
+/* the sub-filters under the chosen group: the same lettering and colour as the groups, at 75%, centred under the chosen one */
+.fwrap{display:flex;flex-direction:column;gap:0;min-width:0;position:relative}
+.flt.subs{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:13.5px;letter-spacing:-0.03em;gap:0 14px;flex-wrap:nowrap;width:max-content;max-width:100%;margin-top:-4px;animation:subIn .25s ease both}
+.sb{border:none;background:none;padding:6px 0;min-height:34px;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:lowercase;color:#2E4A8C;white-space:nowrap}
 .sb:hover{color:var(--ink)}
 .sb:focus-visible{outline:2px solid #2E4A8C;outline-offset:2px}
-.sb.sx-on{color:var(--ink);text-decoration:underline;text-decoration-color:#E3C47E;text-decoration-thickness:3px;text-underline-offset:5px}
+.sb.sx-on{color:var(--ink);text-decoration:underline;text-decoration-color:#E3C47E;text-decoration-thickness:2.5px;text-underline-offset:5px}
 @keyframes subIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.flt.subs{animation:none}}
+@media (max-width:640px){.flt.subs{font-size:12.75px;gap:0 12px}}
 @media (max-width:640px){.fbar{flex-direction:column;align-items:stretch;gap:4px}.srt{align-self:flex-end}.cats{font-size:17px;gap:0 16px}.srt{margin-top:6px}.sx{padding:6px 10px}}
 
 /* the totem */

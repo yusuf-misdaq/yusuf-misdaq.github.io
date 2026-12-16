@@ -134,7 +134,7 @@ class BSide extends Component {
     // the "i" is an ordinary link to the player page, so the site's page changer opens it in this same window
     const go = () => this.setState({ open: false });
     return html`<div class=${'bside' + (open ? ' open' : '') + (playing ? ' on' : '')}>
-      <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (playing ? ', pause' : open ? ', hide buttons' : ', show buttons')} onClick=${() => { if (playing) this.toggle(); else this.setState({ open: !open }); }}>
+      <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (playing ? ', pause' : ', play')} onClick=${() => { if (playing) this.toggle(); else { this.play(); this.setState({ open: true }); } }}>
         ${discArt('bs', s.title, playing)}
       </button>
       ${open ? html`<div class="bs-float">

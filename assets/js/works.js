@@ -70,7 +70,7 @@ ${(v.cats || []).map((c) => html`
 <button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>
 `)}
 </nav>
-${v.hasSubs ? html`<nav class="flt subs" aria-label="narrow it down">${v.subs.map((c) => html`<button class="sb ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</nav>` : null}
+${v.hasSubs ? html`<nav class="flt subs" aria-label="narrow it down" ref=${v.subsRef}>${v.subs.map((c) => html`<button class="sb ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</nav>` : null}
 </div>
 <nav class="srt mono" aria-label="order">
 <span class="srt-pill">${(v.sorts || []).map((c) => html`<button class="sx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</span>
@@ -203,6 +203,10 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   componentDidMount() {
+    this.placeSubs();
+    this._ps = () => this.placeSubs();
+    window.addEventListener('resize', this._ps);
+    try { document.fonts.ready.then(this._ps); } catch (e) {}
     try {
       if (typeof IntersectionObserver !== 'undefined') {
         this._io = new IntersectionObserver((entries) => {
@@ -227,6 +231,7 @@ class Component extends DCLogic {
     }, 4200);
   }
   componentWillUnmount() {
+    window.removeEventListener('resize', this._ps);
     if (this._t) clearInterval(this._t);
     if (this._io) this._io.disconnect();
   }
@@ -346,7 +351,17 @@ class Component extends DCLogic {
     this._col = col;
     return col;
   }
+  // centre the sub-filters under their group, kept inside the filter row (so music's start at its left edge)
+  placeSubs() {
+    const el = this._subs;
+    if (!el || !el.isConnected) return;
+    const on = el.parentNode.querySelector('.cats .tx-on'), row = el.parentNode;
+    if (!on) return;
+    const mid = on.offsetLeft + on.offsetWidth / 2, w = el.offsetWidth, max = Math.max(0, row.clientWidth - w);
+    el.style.marginLeft = Math.round(Math.min(max, Math.max(0, mid - w / 2))) + 'px';
+  }
   componentDidUpdate() {
+    this.placeSubs();
     this.watchGlyphs();
     KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort, layout: (this.state || {}).layout };
     // keep the address in step with the chosen category, so coming back always shows the latest one
@@ -449,6 +464,7 @@ class Component extends DCLogic {
       fk2: this._fk2,
       cats: cats,
       subs: subs,
+      subsRef: this._sref || (this._sref = (el) => { this._subs = el; }),
       hasSubs: subs.length > 0,
       sorts: sorts,
       cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + layout + '|' + cardSpeckle + '|' + grid, cardSpeckle, tidy, grid),

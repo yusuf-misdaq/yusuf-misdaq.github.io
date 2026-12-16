@@ -76,6 +76,7 @@ class Press extends Component {
           ${list.map((q, i) => {
             const k = q.by + '|' + q.short, more = q.text && q.text.trim() && q.text.trim() !== q.short.trim(), isOpen = !!open[k];
             return html`<article class=${'pr-q' + (q.stamp ? ' has-stamp' : '')} key=${k}>
+              ${q.logo ? html`<img class="pr-logo" src=${q.logo} alt=${q.role} loading="lazy" style=${'--rot:' + (tilt(q.by) * 0.35).toFixed(1) + 'deg'} />` : null}
               ${q.stamp ? html`<${Stamp} name=${q.stamp} style=${q.stampStyle || 'ring'} place=${q.stampPlace || ''} k=${quotes.indexOf(q)} />` : null}
               ${isOpen ? html`<p class="pr-full">“${q.text}”</p>` : html`<p class="pr-short"><mark>“${q.short}”</mark></p>`}
               <p class="pr-by">— ${q.by}<span>, ${q.role}</span></p>

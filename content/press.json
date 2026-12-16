@@ -9,7 +9,8 @@
       "text": "",
       "stamp": "",
       "stampStyle": "",
-      "stampPlace": ""
+      "stampPlace": "",
+      "logo": ""
     },
     {
       "group": "poetry",
@@ -20,7 +21,8 @@
       "text": "Both Wittgenstein and Thoreau can be described as transcendentalists; Yusuf qualifies, too. Like the two philosophers, he finds in his observations of the world cause for fundamental optimism. Unlike them, his writing is generally informal and devoid of pretension… No doubt the author, laughing, singing, eyes wide and sparkling, would appear mad to many of his fellows. This is to their discredit. They have forgotten (or failed to learn) how to look. Mystics, like many philosophers and artists, are too easily dismissed as lunatic or eccentric. Yusuf’s ability to see through the veil of our cultural forgetfulness informs his aesthetic imagination and invigorates his art… Reading Yusuf’s poetry, I’m reminded that every step is a psalm, every directed gaze is a prayer.",
       "stamp": "",
       "stampStyle": "",
-      "stampPlace": ""
+      "stampPlace": "",
+      "logo": "media/images/press-hungry-hyaena.webp"
     },
     {
       "group": "poetry",
@@ -31,7 +33,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "poetry",
@@ -42,7 +45,8 @@
       "stamp": "Brooklyn College Conservatory of Music",
       "stampStyle": "ring",
       "stampPlace": "Brooklyn, NY",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "poetry",
@@ -53,7 +57,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "poetry",
@@ -64,7 +69,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "music",
@@ -75,7 +81,8 @@
       "text": "",
       "stamp": "",
       "stampStyle": "",
-      "stampPlace": ""
+      "stampPlace": "",
+      "logo": ""
     },
     {
       "group": "music",
@@ -86,7 +93,8 @@
       "stamp": "The WIRE",
       "stampStyle": "box",
       "stampPlace": "London",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "music",
@@ -97,7 +105,8 @@
       "stamp": "Hip-Hop Connection",
       "stampStyle": "ring",
       "stampPlace": "UK",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "music",
@@ -108,7 +117,8 @@
       "stamp": "Stylus Magazine",
       "stampStyle": "box",
       "stampPlace": "Online",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "music",
@@ -119,7 +129,8 @@
       "stamp": "Goldsmiths, University of London",
       "stampStyle": "seal",
       "stampPlace": "London",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "music",
@@ -130,7 +141,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "music",
@@ -141,7 +153,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "fiction",
@@ -152,7 +165,8 @@
       "stamp": "SOAS, University of London",
       "stampStyle": "ring",
       "stampPlace": "London",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "fiction",
@@ -163,7 +177,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "fiction",
@@ -174,7 +189,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     },
     {
       "group": "fiction",
@@ -185,7 +201,8 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "hero": false
+      "hero": false,
+      "logo": ""
     }
   ]
 }

@@ -635,6 +635,7 @@ content:
             type: select
             options: { values: [ring, box, seal] }
           - { name: stampPlace, label: "Stamp: small line, e.g. London", type: string }
+          - { name: logo, label: "Or their own logo (only with their permission)", type: image, options: { path: media/images } }
           - { name: hidden, label: Hide, type: boolean }
 
   - name: bio

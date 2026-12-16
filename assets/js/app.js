@@ -1,4 +1,4 @@
-// the shell: the music/news strip and the footer are mounted once and stay put.
+// the shell: the news strip, the b-side player and the footer are mounted once and stay put.
 // moving between pages swaps only the page itself (#app) and its styles, so the music never stops.
 import { html, render } from './vendor/preact-htm.js';
 import { Footer } from './chrome.js';
@@ -100,3 +100,4 @@ if (!history.state) history.replaceState({ k: 'start' }, '');
 await show(first, {});
 import('./index.js').then((m) => m.mountStrip(document.getElementById('strip'))).catch((e) => console.error(e));
 render(html`<${Footer} />`, document.getElementById('foot'));
+import('./bside.js').then((m) => m.mountBSide()).catch((e) => console.error(e));

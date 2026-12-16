@@ -590,7 +590,7 @@ content:
               - { name: poemId, label: Poem id (from the poetry archive; can stay empty), type: string }
 
       - name: songs
-        label: Songs in the player
+        label: B-side player (b-sides, demos, sketches, unreleased)
         type: file
         path: content/songs.json
         format: json
@@ -605,6 +605,7 @@ content:
             fields:
               - { name: title, label: "Title as shown in the player, e.g. song · album", type: string }
               - { name: file, label: "Audio file (mp3, about 3–6 MB)", type: file, options: { path: media/audio, extensions: [mp3, m4a, ogg] } }
+              - { name: image, label: "Picture in the middle of the disc (optional; small and square works best)", type: image, options: { path: media/images } }
 
   - name: bio
     label: Bio

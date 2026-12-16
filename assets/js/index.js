@@ -50,15 +50,8 @@ ${(v.fk2 || []).map((f) => html`
 `;
 }
 function tplStrip(v) {
-  return html`<div class="strip lapis s-${v.stripColor}" role="region" aria-label="music and news">
+  return html`<div class="strip lapis s-${v.stripColor}" role="region" aria-label="news">
 <span class="fx" aria-hidden="true">${(v.fk5 || []).map((f) => html`<i class="fk" style="left: ${f.x}%; top: ${f.y}%; width: ${f.w}px; height: ${f.h}px; transform: translate(-50%, -50%) rotate(${f.r}deg); opacity: ${f.o}; background: ${f.c}; border-radius: ${f.br}; filter: blur(${f.b}px)"></i>`)}</span>
-<div class="player above">
-<button class="pp" type="button" onClick=${v.toggle} aria-label=${v.ppLabel}>
-${(v.playing) ? html`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.2" height="11" rx=".6" fill="currentColor"></rect><rect x="8.3" y="1.5" width="3.2" height="11" rx=".6" fill="currentColor"></rect></svg>` : null}
-${(v.paused) ? html`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.6 1.6 L12.2 7 L3.6 12.4 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"></path></svg>` : null}
-</button>
-<span class="pmeta"><span class="song" aria-label="now playing: ${v.song}"><span class="songin" aria-hidden="true">${v.song}<b class="dup"><i>·</i>${v.song}<i>·</i></b></span></span><input class="vol" type="range" min="0" max="100" step="1" value=${v.vol} onInput=${v.setVol} aria-label="volume" /></span>
-</div>
 <div class="tick above" aria-label="news and anniversaries">
 <div class="track">
 ${(v.tix || []).map((t) => html`<span class="ti ${t.cls}"><b class="tl">${t.label}</b>${(t.link) ? html`<a class="tt" href=${t.href} target=${t.target} rel="noopener">${t.text}</a>` : null}${(t.plain) ? html`<span class="tt">${t.text}</span>` : null}</span>`)}
@@ -123,13 +116,6 @@ class Component extends DCLogic {
   }
   // ---- bottom strip: player + ticker ----
   // songs: drop real mp3 paths in here (src). the strip loops through them.
-  songs() {
-    const s = (CONTENT.songs || []).filter((x) => x.file).map((x) => ({ title: x.title || '', src: x.file }));
-    if (!s.length) return [{ title: 'songs coming soon', src: '' }];
-    // shuffle: a random first song on every visit
-    if (this._si === undefined || this._si >= s.length) this._si = Math.floor(Math.random() * s.length);
-    return s;
-  }
   // news: optional from/to (yyyy-mm-dd) to schedule an item; href may be a page or an outside link
   news() {
     const n = (CONTENT.news || []).filter((x) => !x.hidden && x.text).map((x) => ({ label: x.label || 'news', text: x.text, href: x.link || '', ext: /^https?:/.test(x.link || ''), from: x.start || '', to: x.end || '' }));
@@ -314,35 +300,7 @@ class Component extends DCLogic {
     }
     return out.map(x => ({ label: x.label, text: x.text, cls: x.cls || (/^(today|tomorrow|this week|next week|this month|opportunity)$/.test(x.label) ? 'tday' : ''), link: !!x.href, plain: !x.href, href: x.href || '#', target: x.target || '_self' }));
   }
-  audio() {
-    if (!this._a && typeof Audio !== 'undefined') {
-      this.songs();
-      this._a = new Audio();
-      this._a.preload = 'none';
-      this._a.volume = 0.7;
-      this._a.addEventListener('ended', () => { this.nextSong(); });
-    }
-    return this._a;
-  }
-  nextSong() {
-    const list = this.songs();
-    // shuffle: a random next song, never the same one twice in a row
-    if (list.length > 1) { let n; do { n = Math.floor(Math.random() * list.length); } while (n === this._si); this._si = n; }
-    const a = this.audio();
-    if (a && list[this._si].src) { a.src = list[this._si].src; a.play().catch(() => {}); }
-    this.forceUpdate();
-  }
-  play() {
-    const a = this.audio(), s = this.songs()[this._si || 0];
-    if (a && s.src) { if (!a.src) a.src = s.src; a.play().catch(() => {}); }
-    this.setState({ playing: true });
-  }
-  pause() {
-    const a = this.audio();
-    if (a) a.pause();
-    this.setState({ playing: false });
-  }
-  // ticker + song title movement, driven by script (works even where css animation is off)
+  // ticker movement, driven by script (works even where css animation is off)
   startMotion() {
     // compositor-driven (web animations api): stays smooth when the page's main thread is busy
     let hover = false, held = false;
@@ -364,14 +322,6 @@ class Component extends DCLogic {
           t.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('a'))) { held = !held; sync(); } });
         }
         if (tr && tr.animate) { const half = tr.scrollWidth / 2; if (half > 0) { run(tr, 'ta', half, 46); sync(); } }
-        const sg = document.querySelector('.strip .songin'), box = document.querySelector('.strip .song');
-        if (sg && box && sg.animate) {
-          sg.removeAttribute('data-short');
-          const d = sg.querySelector('.dup');
-          const one = sg.scrollWidth - (d ? d.offsetWidth : 0);
-          if (one > box.clientWidth + 2) run(sg, 'sa', sg.scrollWidth / 2, 18);
-          else { sg.setAttribute('data-short', '1'); if (this._sa) { this._sa.cancel(); this._sa = null; this._sael = null; } }
-        }
       } catch (e) {}
     };
     setup();
@@ -387,22 +337,12 @@ class Component extends DCLogic {
     if (this._dayT) clearTimeout(this._dayT);
     if (this._mt) clearInterval(this._mt);
     if (this._ta) this._ta.cancel();
-    if (this._sa) this._sa.cancel();
-    if (this._a) this._a.pause();
   }
   stripVals() {
     const st = this.state || {};
-    const playing = !!st.playing;
     const tix = this.ticker();
     const chars = tix.reduce((n, t) => n + t.label.length + t.text.length + 6, 0);
-    const list = this.songs();
     return {
-      playing, paused: !playing,
-      ppLabel: playing ? 'pause music' : 'play music',
-      toggle: () => { playing ? this.pause() : this.play(); },
-      song: list[this._si || 0].title,
-      vol: st.vol ?? 70,
-      setVol: (ev) => { const v = +ev.target.value; const a = this.audio(); if (a) a.volume = v / 100; this.setState({ vol: v }); },
       tix: tix.concat(tix),
       stripColor: this.props.stripColor ?? 'pink',
       dur: Math.max(40, Math.round(chars * 0.16))
@@ -458,7 +398,7 @@ export async function mount(el) {
   render(html`<${Component} ...${pageProps(defaults)} part="page" />`, el);
   return () => render(null, el);
 }
-export const stripFiles = ["people", "releases", "news", "moments", "opportunities", "songs", "settings"];
+export const stripFiles = ["people", "releases", "news", "moments", "opportunities", "settings"];
 export async function mountStrip(el) {
   await loadContent(stripFiles);
   render(html`<${Component} ...${pageProps(defaults)} part="strip" />`, el);

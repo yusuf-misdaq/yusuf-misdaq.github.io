@@ -5,6 +5,19 @@ import { loadContent } from './site.js';
 import { Header, Flecks, cachedFlecks } from './chrome.js';
 import { discArt, runTitle } from './bside.js';
 
+// the playlist as cassette j-cards: 8 tracks a side, 16 a tape. a new tape starts when one is full,
+// each in its own colour: pink, then pastel green, gold, creme, then more pastels
+const TAPE = ['#DDA0B4', '#B9D9B5', '#E3C47E', '#F4EBD6', '#BFD3EA', '#D2C1E6', '#F3C9A6'];
+const tapes = (list) => {
+  const out = [];
+  list.forEach((s, i) => {
+    const v = Math.floor(i / 16), side = Math.floor((i % 16) / 8);
+    if (!out[v]) out[v] = { name: 'yoshi b-sides mixtape' + (v ? ' vol. ' + (v + 1) : ''), sides: [[], []] };
+    out[v].sides[side].push({ s, i });
+  });
+  return out;
+};
+
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 class BSides extends Component {
@@ -44,16 +57,25 @@ class BSides extends Component {
           </div>
           <p class="bsp-about">a media player for Yusuf’s b-sides, unreleased tracks, demos, sketches and live versions, enjoy ;)</p>
         </section>
-        <ol class="bsp-list">
-          ${list.map((s, i) => {
-            const on = i === now.i && (now.playing || now.t > 0);
-            return html`<li class=${on ? 'on' : ''}>
-              <button type="button" onClick=${() => { if (!P) return; on ? P.toggle() : P.playAt(i); }} aria-label=${(on && now.playing ? 'pause ' : 'play ') + s.title}>
-                <span class="bsp-n">${i + 1}.</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
-              </button>
-            </li>`;
-          })}
-        </ol>
+        <div class="tapes">
+          ${tapes(list).map((tape, v) => html`<section class="tape" style=${'--tape:' + TAPE[v % TAPE.length]} aria-label=${tape.name}>
+            ${[0, 1].map((side) => html`${side === 1 ? html`<div class="spine" aria-hidden="true"><span>${tape.name}</span></div>` : null}
+              <div class="side">
+                <p class="side-h">side ${side ? 'b' : 'a'}</p>
+                <ol class="side-l">
+                  ${tape.sides[side].map(({ s, i }, n) => {
+                    const on = i === now.i && (now.playing || now.t > 0);
+                    return html`<li class=${on ? 'on' : ''}>
+                      <button type="button" onClick=${() => { if (!P) return; on ? P.toggle() : P.playAt(i); }} aria-label=${(on && now.playing ? 'pause ' : 'play ') + s.title}>
+                        <span class="bsp-n">${side ? 'b' : 'a'}${n + 1}</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
+                      </button>
+                    </li>`;
+                  })}
+                  ${Array.from({ length: 8 - tape.sides[side].length }, () => html`<li class="blank" aria-hidden="true"></li>`)}
+                </ol>
+              </div>`)}
+          </section>`)}
+        </div>
         <p class="bsp-big">b-side playa</p>
       </main>
     </div>`;

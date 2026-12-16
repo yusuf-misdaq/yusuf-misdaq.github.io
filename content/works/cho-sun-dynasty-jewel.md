@@ -27,7 +27,7 @@ blocks:
   - text: I thought of Cat Stevens’ album Footsteps in the Dark, and also of Sufjan Stevens, his Age of Adz.
     by: Iesha
 - type: credits
-  text: 'Featuring West Straub, Osman Minhas & Yusuf Misdaq
+  text: 'Featuring Wes Straub, Osman Minhaas & Yusuf Misdaq
 
     Filmed by Matt Dove
 

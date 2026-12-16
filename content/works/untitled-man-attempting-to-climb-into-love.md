@@ -8,7 +8,7 @@ cover: media/images/untitled-man-1.webp
 hidden: false
 blocks:
 - type: text
-  body: <h3>Process</h3><p>Hand-dug clay, water-refined (triple-process) red clay, originating from Northern Virginia.<br>Hand-shaped and painted with oils. Glazed; fired by the sun.</p>
+  body: <h3>Process:</h3><p>Hand-dug clay, water-refined (triple-process) red clay, originating from Northern Virginia.<br>Hand-shaped and painted with oils. Glazed; fired by the sun.</p>
 - type: slides
   images:
   - media/images/untitled-man-1.webp
@@ -16,6 +16,6 @@ blocks:
   seconds: 4
   tight: true
 - type: text
-  body: <p>This piece was inspired by the colours I saw in my trips to the Sufi dergah (lodge) in Northern Cyprus between 2009–2011. Working with clay — aside from being something I enjoyed in younger years — came to me as a playful suggestion from dear friend Hiba Shahzada, an architect in Jordan, who, witnessing my early woodworking, suggested it as an even more malleable medium. An interesting and evolving part of my practice at that point was being able to discern when an outside voice making a suggestion had power and felt aligned, and being able to hear, follow and create from an ‘external’ source rather than my own inner compass of what I would like to do next. I found this very empowering.</p><p>Sadly, this specific work was destroyed in September 2014.</p>
+  body: <h3>More:</h3><p>This piece was inspired by the colours I saw in my trips to the Sufi dergah (lodge) in Northern Cyprus between 2009–2011. Working with clay — aside from being something I enjoyed in younger years — came to me as a playful suggestion from dear friend Hiba Shahzada, an architect in Jordan, who, witnessing my early woodworking, suggested it as an even more malleable medium. An interesting and evolving part of my practice at that point was being able to discern when an outside voice making a suggestion had power and felt aligned, and being able to hear, follow and create from an ‘external’ source rather than my own inner compass of what I would like to do next. I found this very empowering.</p><p>Sadly, this specific work was destroyed in September 2014.</p>
   tight: true
 ---

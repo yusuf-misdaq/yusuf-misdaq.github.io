@@ -41,4 +41,6 @@ blocks:
   width: wide
 - type: credits
   text: Filmed & edited by Yusuf Misdaq
+tags:
+- music video
 ---

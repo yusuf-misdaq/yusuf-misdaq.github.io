@@ -17,4 +17,6 @@ blocks:
   items:
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/maghreb-isha-space-2010
+tags:
+- music video
 ---

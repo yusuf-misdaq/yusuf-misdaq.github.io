@@ -18,4 +18,6 @@ blocks:
   text: 'Filmed by Shareefa Choudhury & Yusuf Misdaq
 
     Edited by Yusuf Misdaq, Washington D.C., September 2013'
+tags:
+- music video
 ---

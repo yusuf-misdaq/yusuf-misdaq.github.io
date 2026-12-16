@@ -4,6 +4,28 @@ import { loadContent, pageProps } from './site.js';
 
 const KEEP = (window.__worksKeep = window.__worksKeep || {});
 
+// the filter groups on the selected works page, and the sub-filters that appear under the chosen group
+const GROUPS = [
+  { key: 'all', label: 'all' },
+  { key: 'music', label: 'music', forms: ['music'], subs: [{ key: 'album', label: 'album' }, { key: 'ep', label: 'ep' }, { key: 'dj mix', label: 'dj mix' }, { key: 'b-sides', label: 'b-sides' }] },
+  { key: 'film', label: 'film', forms: ['film'], subs: [{ key: 'films', label: 'film' }, { key: 'music video', label: 'music video' }] },
+  { key: 'writing', label: 'writing', forms: ['novel', 'short story', 'poetry'], subs: [{ key: 'novel', label: 'novel' }, { key: 'short story', label: 'short-story' }, { key: 'poetry', label: 'poetry' }] },
+  { key: 'visual art', label: 'visual art', forms: ['painting', 'sculpture'], subs: [{ key: 'painting', label: 'painting' }, { key: 'sculpture', label: 'sculpture' }] },
+  { key: 'space', label: 'space', forms: ['space'] },
+  { key: 'talk', label: 'talk', forms: ['talk'] }
+];
+function inGroup(w, key) {
+  if (key === 'all') return !w.musicOnly;
+  if (w.musicOnly) return key === 'music';
+  const g = GROUPS.find((x) => x.key === key);
+  return g.forms.includes(w.cat) || (w.tags || []).some((t) => g.forms.includes(t));
+}
+function inSub(w, key) {
+  const tags = w.tags || [];
+  if (key === 'films') return !tags.includes('music video');
+  return w.cat === key || tags.includes(key);
+}
+
 class DCLogic extends PreactComponent {
   constructor(p) {
     super(p);
@@ -42,11 +64,14 @@ ${(v.fk1 || []).map((f) => html`
 </section>
 
 <div class="fbar">
+<div class="fwrap">
 <nav class="flt cats" aria-label="filter by form">
 ${(v.cats || []).map((c) => html`
 <button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>
 `)}
 </nav>
+${v.hasSubs ? html`<nav class="flt subs" aria-label="narrow it down">${v.subs.map((c) => html`<button class="sb ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</nav>` : null}
+</div>
 <nav class="srt mono" aria-label="order">
 <span class="srt-pill">${(v.sorts || []).map((c) => html`<button class="sx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</span>
 </nav>
@@ -207,7 +232,9 @@ class Component extends DCLogic {
   }
   works() {
     return (CONTENT.works || []).filter((w) => !w.hidden && w.title).map((w) => ({ t: w.title, cat: w.form || 'music', y: w.year ? +w.year : null, meta: (w.details || '').replace(/\s+[-–|]\s+/g, ' · '), line: w.line || '', cover: (w.form === 'talk' ? '' : w.cover) || '', // talks show as plain lapis tiles
- href: w.slug ? 'work.html?w=' + encodeURIComponent(w.slug) : '#', tags: Array.isArray(w.tags) ? w.tags : [] }));
+ href: w.slug ? 'work.html?w=' + encodeURIComponent(w.slug) : '#', tags: Array.isArray(w.tags) ? w.tags : [] }))
+      // the b-side playa shows as one card, only inside music
+      .concat([{ t: 'b-side playa', cat: 'music', y: null, meta: 'b-sides · demos · sketches · live', line: 'unreleased tracks, in the b-side playa.', cover: '', href: 'bsides.html', tags: ['b-sides'], musicOnly: true }]);
   }
   makeBase() {
     const V = {
@@ -335,7 +362,12 @@ class Component extends DCLogic {
       else { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; }
     }
     const s = this.state || {};
-    const cat = s.cat === 'spaces' ? 'space' : (s.cat || 'all');
+    // filters come in groups (music, film, writing, visual art, space, talk), each with an optional smaller sub-row.
+    // s.cat holds a group's key or one of its sub-filters (older links such as ?cat=poetry still land in the right place)
+    const pickedCat = s.cat === 'spaces' ? 'space' : (s.cat || 'all');
+    const group = GROUPS.find((g) => g.key === pickedCat) || GROUPS.find((g) => (g.subs || []).some((x) => x.key === pickedCat)) || GROUPS[0];
+    const sub = group.key === pickedCat ? null : pickedCat;
+    const cat = sub || group.key;
     // 'all' starts random; a single category starts newest first
     // two separate choices: the layout (scattered, the 'order' totem, or tiles in rows) and the order (random, newest, oldest).
     // newest/oldest reorder whatever layout is showing; random goes back to the scattered layout; 'order' tidies into the totem,
@@ -354,7 +386,7 @@ class Component extends DCLogic {
       this._fk1 = this.flecks(this._seed + 11, dens);
       this._fk2 = this.flecks(this._seed + 977, dens);
     }
-    let items = cat === 'all' ? this._base.slice() : this._base.filter((w) => w.cat === cat || (w.tags || []).includes(cat));
+    let items = this._base.filter((w) => inGroup(w, group.key) && (!sub || inSub(w, sub)));
     if (sort !== 'random') {
       const dir = sort === 'oldest' ? 1 : -1;
       items.sort((a, b) => {
@@ -364,13 +396,19 @@ class Component extends DCLogic {
         return dir * (a.y - b.y);
       });
     }
-    const forms = ['all', 'music', 'film', 'novel', 'short story', 'poetry', 'painting', 'sculpture', 'space', 'talk'];
-    const shown = (c) => (c === 'short story' ? 'short-story' : c); // how a category's name is written on screen
-    const cats = forms.map((c) => ({
-      label: shown(c),
-      on: c === cat ? 'tx-on' : '',
-      pressed: c === cat ? 'true' : 'false',
-      pick: () => this.setState({ cat: c, sort: undefined, layout: 'scatter' })
+    const shown = (c) => { const x = [].concat(...GROUPS.map((g) => g.subs || [])).find((x) => x.key === c); return x ? x.label : c; }; // how a filter's name is written on screen
+    const cats = GROUPS.map((g) => ({
+      label: g.label,
+      on: g.key === group.key ? 'tx-on' : '',
+      pressed: g.key === group.key ? 'true' : 'false',
+      pick: () => this.setState({ cat: g.key, sort: undefined, layout: 'scatter' })
+    }));
+    const subs = (group.subs || []).map((x) => ({
+      label: x.label,
+      on: x.key === sub ? 'sx-on' : '',
+      pressed: x.key === sub ? 'true' : 'false',
+      // pressing the chosen sub-filter again shows the whole group
+      pick: () => this.setState({ cat: x.key === sub ? group.key : x.key, sort: undefined, layout: 'scatter' })
     }));
     let fine = false;
     try { fine = matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
@@ -410,6 +448,8 @@ class Component extends DCLogic {
       fk1: this._fk1,
       fk2: this._fk2,
       cats: cats,
+      subs: subs,
+      hasSubs: subs.length > 0,
       sorts: sorts,
       cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + layout + '|' + cardSpeckle + '|' + grid, cardSpeckle, tidy, grid),
       tidyCls: tidy ? (grid ? 'tidy grid' : 'tidy') : '',

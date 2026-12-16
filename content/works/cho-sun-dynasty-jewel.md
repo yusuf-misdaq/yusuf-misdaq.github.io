@@ -32,4 +32,6 @@ blocks:
     Filmed by Matt Dove
 
     Edited by Yusuf Misdaq'
+tags:
+- music video
 ---

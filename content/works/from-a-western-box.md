@@ -110,4 +110,6 @@ blocks:
   items:
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/from-a-western-box-2004
+tags:
+- album
 ---

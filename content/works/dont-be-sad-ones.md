@@ -63,4 +63,6 @@ blocks:
   items:
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/if-you-ask-me-yes-2013
+tags:
+- music video
 ---

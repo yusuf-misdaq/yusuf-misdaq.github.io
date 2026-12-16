@@ -352,6 +352,7 @@ content:
               - { name: images, label: Photos, type: image, list: true, options: { path: media/images } }
               - { name: seconds, label: "Seconds per photo (default 5)", type: number }
               - { name: caption, label: "Caption (optional)", type: string }
+              - { name: tight, label: Sit closer to the block above, type: boolean }
           - name: verses
             label: Lyrics, one verse at a time (over a photo)
             fields:

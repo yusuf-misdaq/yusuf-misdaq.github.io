@@ -15,6 +15,8 @@ blocks:
   - media/images/oil-lights-the-way-2.webp
   - media/images/oil-lights-the-way-3.webp
   seconds: 4
+  tight: true
 - type: text
   body: <p>A bedside capsule for rings or small objects. I was inspired by the shape of oil lamps, but was also inspired by the idea of creating something with everyday utility (and then, with my beloved oil paints, making it as beautiful as possible with simple and bold colour combinations). These images were not colour corrected; I let the blue fade out on my brush so one side appears lighter than the other.</p>
+  tight: true
 ---

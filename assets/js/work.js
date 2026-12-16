@@ -110,11 +110,13 @@ class Slides extends Component {
   }
   componentWillUnmount() { clearInterval(this.t); }
   list() { return (this.props.b.images || []).map((x) => (x && typeof x === 'object') ? x.image : x).filter(Boolean); }
-  render({ b }, { i = 0 }) {
+  // the frame takes the shape of the widest photo, so a taller photo never leaves a gap above and below the others
+  seen(ev) { const im = ev.target, r = im.naturalWidth / im.naturalHeight; if (r && r > (this.state.ar || 0)) this.setState({ ar: r }); }
+  render({ b }, { i = 0, ar }) {
     const list = this.list();
     if (!list.length) return null;
-    return html`<figure class="w-text slides" onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }}>
-      <div class="sl-stack">${list.map((src, k) => html`<img class=${k === i ? 'on' : ''} src=${src} alt=${k === i ? (b.alt || '') : ''} />`)}</div>
+    return html`<figure class=${'w-text slides' + (b.tight ? ' tight' : '')} onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }}>
+      <div class="sl-stack" style=${ar ? 'aspect-ratio: ' + ar.toFixed(4) : ''}>${list.map((src, k) => html`<img class=${k === i ? 'on' : ''} src=${src} alt=${k === i ? (b.alt || '') : ''} onLoad=${(e) => this.seen(e)} />`)}</div>
       <${Cap} text=${b.caption} />
     </figure>`;
   }

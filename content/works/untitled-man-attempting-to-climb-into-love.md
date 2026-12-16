@@ -14,6 +14,8 @@ blocks:
   - media/images/untitled-man-1.webp
   - media/images/untitled-man-2.webp
   seconds: 4
+  tight: true
 - type: text
   body: <p>This piece was inspired by the colours I saw in my trips to the Sufi dergah (lodge) in Northern Cyprus between 2009–2011. Working with clay — aside from being something I enjoyed in younger years — came to me as a playful suggestion from dear friend Hiba Shahzada, an architect in Jordan, who, witnessing my early woodworking, suggested it as an even more malleable medium. An interesting and evolving part of my practice at that point was being able to discern when an outside voice making a suggestion had power and felt aligned, and being able to hear, follow and create from an ‘external’ source rather than my own inner compass of what I would like to do next. I found this very empowering.</p><p>Sadly, this specific work was destroyed in September 2014.</p>
+  tight: true
 ---

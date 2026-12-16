@@ -252,7 +252,7 @@ class Component extends DCLogic {
     this._seed = Math.floor(Math.random() * 1e9);
     return list;
   }
-  column(items, key, speck, tidy) {
+  column(items, key, speck, tidy, grid) {
     if (this._colKey === key) return this._col;
     let h = 0;
     for (let i = 0; i < key.length; i++) h = (Math.imul(h, 31) + key.charCodeAt(i)) | 0;
@@ -265,7 +265,8 @@ class Component extends DCLogic {
     let f = rnd();
     const col = items.map((it, n) => {
       if (tidy) return Object.assign({}, it, {
-        f: '0.500', gap: n === 0 ? 0 : 28, rot: '0', hasG: false, gmode: '', gf: '0', gBot: 0,
+        // in the rows view each tile leans a little, never the same way twice in a row
+        f: '0.500', gap: n === 0 ? 0 : 28, rot: grid ? (((it.i * 37 + n * 11) % 7) - 3) * 0.45 + (n % 2 ? 0.3 : -0.3) : '0', hasG: false, gmode: '', gf: '0', gBot: 0,
         delay: Math.min(n * 30, 900), side: 'peek-r', speck: speck,
         fk: speck ? this.flecks(this._seed + it.i * 101, 0.55) : []
       });
@@ -320,7 +321,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() {
     this.watchGlyphs();
-    KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort };
+    KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort, grid: (this.state || {}).grid };
     // keep the address in step with the chosen category, so coming back always shows the latest one
     try {
       const c = (this.state || {}).cat, u = new URL(location.href);
@@ -364,15 +365,20 @@ class Component extends DCLogic {
       label: shown(c),
       on: c === cat ? 'tx-on' : '',
       pressed: c === cat ? 'true' : 'false',
-      pick: () => this.setState({ cat: c, sort: undefined })
+      pick: () => this.setState({ cat: c, sort: undefined, grid: false })
     }));
+    let fine = false;
+    try { fine = matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+    const grid = !!s.grid && sort === 'order' && cat === 'all' && fine;
     const sorts = ['random', 'newest', 'oldest', 'order'].map((c) => ({
       label: c,
       on: c === sort ? 'tx-on' : '',
       pressed: c === sort ? 'true' : 'false',
       pick: () => {
         if (c === 'random' && sort === 'random') { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; this._colKey = null; this.setState({ k: (s.k || 0) + 1 }); }
-        else this.setState({ sort: c });
+        // on laptops, on the full list: pressing 'order' again swaps between the totem and tiles in rows
+        else if (c === 'order' && sort === 'order' && cat === 'all' && fine) this.setState({ grid: !s.grid });
+        else this.setState({ sort: c, grid: false });
       }
     }));
     const n = items.length;
@@ -398,8 +404,8 @@ class Component extends DCLogic {
       fk2: this._fk2,
       cats: cats,
       sorts: sorts,
-      cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + cardSpeckle, cardSpeckle, sort === 'order'),
-      tidyCls: sort === 'order' ? 'tidy' : '',
+      cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + cardSpeckle + '|' + grid, cardSpeckle, sort === 'order', grid),
+      tidyCls: sort === 'order' ? (grid ? 'tidy grid' : 'tidy') : '',
       line1: cat === 'all' ? 'selected works' : shown(cat),
       line2: String(n),
       posterCollage: (this.props.posterPhoto ?? 'collage') === 'collage',

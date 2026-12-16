@@ -50,6 +50,11 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .tidy .peek,.tidy .gwrap{display:none}
 .tidy .card{height:168px;overflow:hidden}
 .tidy .ct,.tidy .cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* order, pressed again on a laptop: tiles in rows; the number per row follows the window's width */
+.totem.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:30px 26px;align-items:start;width:min(calc(100vw - 96px),2000px);left:50%;transform:translateX(-50%)}
+.totem.grid .slot{margin-top:0 !important}
+.totem.grid .slot > div{margin-left:0 !important;width:100% !important}
+.totem.grid .card{width:100%}
 .v-crop{width:var(--sz,140px);height:var(--sz,140px);border-radius:50%;background:var(--bg);-webkit-mask:conic-gradient(from var(--cf,0deg),#000 0 var(--keep,100%),transparent 0);mask:conic-gradient(from var(--cf,0deg),#000 0 var(--keep,100%),transparent 0)}
 .v-crop .lbl{display:none}
 .v-crop.cov{background-color:#E9DDBE;background-repeat:no-repeat;background-position:var(--bpos);background-size:var(--bsize)}

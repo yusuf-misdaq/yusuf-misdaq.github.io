@@ -321,7 +321,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() {
     this.watchGlyphs();
-    KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort, grid: (this.state || {}).grid };
+    KEEP.state = { cat: (this.state || {}).cat, sort: (this.state || {}).sort, layout: (this.state || {}).layout };
     // keep the address in step with the chosen category, so coming back always shows the latest one
     try {
       const c = (this.state || {}).cat, u = new URL(location.href);
@@ -337,7 +337,12 @@ class Component extends DCLogic {
     const s = this.state || {};
     const cat = s.cat === 'spaces' ? 'space' : (s.cat || 'all');
     // 'all' starts random; a single category starts newest first
-    const sort = s.sort || (cat === 'all' ? 'random' : 'newest');
+    // two separate choices: the layout (scattered, the 'order' totem, or tiles in rows) and the order (random, newest, oldest).
+    // newest/oldest reorder whatever layout is showing; random goes back to the scattered layout; 'order' tidies into the totem,
+    // and pressing it again on a laptop (full list only) swaps between the totem and the rows.
+    const layout = s.layout || 'scatter';
+    const picked = s.sort || (cat === 'all' ? 'random' : 'newest');
+    const sort = layout !== 'scatter' && picked === 'random' ? 'newest' : picked; // a tidy layout reads newest first unless oldest is chosen
     const ink = this.props.ink ?? '#1E2B55';
     const ground = this.props.ground ?? '#F4EBD6';
     const speckle = this.props.speckle ?? 'medium';
@@ -365,20 +370,22 @@ class Component extends DCLogic {
       label: shown(c),
       on: c === cat ? 'tx-on' : '',
       pressed: c === cat ? 'true' : 'false',
-      pick: () => this.setState({ cat: c, sort: undefined, grid: false })
+      pick: () => this.setState({ cat: c, sort: undefined, layout: 'scatter' })
     }));
     let fine = false;
     try { fine = matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
-    const grid = !!s.grid && sort === 'order' && cat === 'all' && fine;
+    const grid = layout === 'grid' && cat === 'all' && fine;
+    const tidy = layout !== 'scatter';
     const sorts = ['random', 'newest', 'oldest', 'order'].map((c) => ({
       label: c,
-      on: c === sort ? 'tx-on' : '',
-      pressed: c === sort ? 'true' : 'false',
+      on: (c === 'order' ? tidy : c === 'random' ? !tidy && sort === 'random' : sort === c) ? 'tx-on' : '',
+      pressed: (c === 'order' ? tidy : c === 'random' ? !tidy && sort === 'random' : sort === c) ? 'true' : 'false',
       pick: () => {
-        if (c === 'random' && sort === 'random') { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; this._colKey = null; this.setState({ k: (s.k || 0) + 1 }); }
+        if (c === 'random' && !tidy && sort === 'random') { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; this._colKey = null; this.setState({ k: (s.k || 0) + 1 }); }
         // on laptops, on the full list: pressing 'order' again swaps between the totem and tiles in rows
-        else if (c === 'order' && sort === 'order' && cat === 'all' && fine) this.setState({ grid: !s.grid });
-        else this.setState({ sort: c, grid: false });
+        else if (c === 'random') this.setState({ sort: 'random', layout: 'scatter' });
+        else if (c === 'order') this.setState({ layout: !tidy ? 'totem' : (layout === 'totem' && cat === 'all' && fine) ? 'grid' : 'totem' });
+        else this.setState({ sort: c });
       }
     }));
     const n = items.length;
@@ -404,8 +411,8 @@ class Component extends DCLogic {
       fk2: this._fk2,
       cats: cats,
       sorts: sorts,
-      cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + cardSpeckle + '|' + grid, cardSpeckle, sort === 'order', grid),
-      tidyCls: sort === 'order' ? (grid ? 'tidy grid' : 'tidy') : '',
+      cards: this.column(items, this._seed + '|' + cat + '|' + sort + '|' + layout + '|' + cardSpeckle + '|' + grid, cardSpeckle, tidy, grid),
+      tidyCls: tidy ? (grid ? 'tidy grid' : 'tidy') : '',
       line1: cat === 'all' ? 'selected works' : shown(cat),
       line2: String(n),
       posterCollage: (this.props.posterPhoto ?? 'collage') === 'collage',

@@ -19,10 +19,10 @@ blocks:
   code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=333333/linkcol=ffffff/track=2579914728/transparent=true/
 - type: text
   tight: true
-  body: <p>2004’s highly political debut came amidst a steady musical diet of artists like Wu-Tang Clan, Aphex Twin, Boards of Canada, Muslimgauze, Kraftwerk, DJ Shadow, Ryuichi Sakamoto, Harold Budd and Brian Eno (many of whom were sampled in unorthodox ways here). The content of the instrumental sampling was unique at the time, often taking the form of sound collage that bordered on art, building on the vocal sample pioneering that had been done by RZA and DJ Shadow until that point.</p><p>Politically, this was a critique of the very position Yusuf Misdaq embodied, namely leftist liberalism at the time of George Bush’s War on Terror and Ariel Sharon / Benjamin Netanyahu’s regimes of brutality. Sampling mumbling politicians from 56k streams of <em>Democracy Now!</em> news broadcasts was not the norm in 2004, neither was the seemingly reckless abandon with which Misdaq sampled. Everything about the album was subtly transgressive. High fidelity mixed with found sound, piano improvisations (from Pipettes founder Julia Clark-Lowes) mixed with synth pads, rough tabla break beats with tightly orchestrated electronic rhythms and warm synth pads on Yoshi’s KORG MS2000.</p>
+  body: <p>2004’s highly political debut came amidst a steady musical diet of artists like Wu-Tang Clan, Aphex Twin, Boards of Canada, Muslimgauze, Kraftwerk, DJ Shadow, Ryuichi Sakamoto, Harold Budd and Brian Eno (many of whom were sampled in unorthodox ways here). The content of the instrumental sampling was unique at the time, often taking the form of sound collage that bordered on art, building on the vocal sample pioneering that had been done by RZA and DJ Shadow until that point.</p><p>Politically, both lyrics-wise and on the instrumentals, Western Box was a critique of the very position Yusuf Misdaq embodied, namely the state of leftist liberalism at the time of George Bush’s War on Terror and Ariel Sharon / Benjamin Netanyahu’s regimes of brutality. Sampling mumbling politicians from 56k streams of <em>Democracy Now!</em> news broadcasts was not the norm in 2004, neither was the seemingly reckless abandon with which Misdaq sampled. Everything about the album was subtly transgressive. High fidelity mixed with found sound, piano improvisations (from Pipettes founder Julia Clark-Lowes) mixed with synth pads, rough tabla break beats with tightly orchestrated electronic rhythms and warm synth pads on Yoshi’s KORG MS2000.</p>
 - type: wave
 - type: bandcamp
-  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=ffffff/linkcol=333333/track=906746977/transparent=true/
+  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=333333/linkcol=ffffff/track=906746977/transparent=true/
 - type: voices
   title: The Press
   style: press
@@ -34,7 +34,7 @@ blocks:
   - by: Nick Southall, Stylus Magazine
     text: Yoshi comes from a world where Sergio Leone, the RZA, anti-establishment politics, Middle Eastern strife, ambient Hip Hop, Akira Kurosawa and potent skunk exist in harmony...Managing to sound both ominous and chilled at the same time, this is obviously a deeply personal record about skewed perspectives, about looking at the UK from its marginal areas and wondering whether you're a part of it.
 - type: bandcamp
-  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=ffffff/linkcol=333333/track=3677190208/transparent=true/
+  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=333333/linkcol=ffffff/track=3677190208/transparent=true/
 - type: voices
   style: press
   items:
@@ -43,12 +43,13 @@ blocks:
   - by: Splendid Magazine
     text: Yoshi's music is exciting, buoyed by a frankness bordering on naiveté as he unabashedly proclaims, "I got a mindful of music, I love it a lot." Indeed, his love of hip-hop, and of music in general, comes through in both his willingness to experiment and in his lyrics [and his] genuine enthusiasm can't help but seep into your consciousness, its example encouraging you to pursue the things that you love.
 - type: poster
-  text: spit my rhymes for palestine, and I never stop...
+  text: “spit my rhymes for palestine, and I never stop...”
   colour: flash
   size: large
   width: wide
+  by: My View, track 6
 - type: bandcamp
-  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=ffffff/linkcol=333333/track=4002137957/transparent=true/
+  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=333333/linkcol=ffffff/track=4002137957/transparent=true/
 - type: wave
 - type: voices
   title: The People
@@ -64,7 +65,7 @@ blocks:
     where: Leeds, UK
     text: I loved most of the instrumental work on the album... a dope beat-maker... Truly, one of the most interesting I’ve heard from these shores... The slower more spoken word approach on 'Nightmare On Terror' work(s) to a tee (plus the track is dope...)
 - type: bandcamp
-  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=ffffff/linkcol=333333/track=4002137957/transparent=true/
+  code: https://bandcamp.com/EmbeddedPlayer/album=4051045530/size=small/bgcol=333333/linkcol=ffffff/track=4002137957/transparent=true/
 - type: voices
   style: people
   items:
@@ -74,6 +75,28 @@ blocks:
   - by: Owen
     where: Glamorgan, UK
     text: I love the mesh of analog samples with the digital production, it works really well. The end of 'Sunline', when the sample kicks in (T.S Eliot?) is just a beautiful moment.
+- type: poster
+  text: '“We flipping the script,
+
+    You anchorman, still playin’ this
+
+    Islamic Fundamentalist bullshit
+
+    You ain’t got a clue so I
+
+    Let you know this
+
+    We cry, we love, we kiss
+
+    We hurt, we breathe, and miss
+
+    Don’t think we don’t feel the injustice
+
+    We black in 1950...”'
+  by: Misty, track 10
+  colour: flash
+  size: medium
+  width: wide
 - type: wave
 - type: credits
   text: 'Written, produced & performed by Y. Misdaq

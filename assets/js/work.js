@@ -132,13 +132,16 @@ class Wave extends Component {
     const y = (x, t, k) => {
       const u = x / w;
       const env = 0.55 + 0.45 * Math.sin(u * 5.3 + t * 0.9 + seed) * Math.sin(u * 2.1 - t * 0.37 + k);
-      return h / 2 + (h * 0.36) * env * (0.55 * Math.sin(u * 38 - t * 6.1 + k) + 0.3 * Math.sin(u * 91 + t * 9.7 + seed) + 0.15 * Math.sin(u * 211 - t * 15.3 + k * 2));
+      // pointed (triangle) waves, cubed, so the peaks and troughs come to sharp spikes
+      const sp = (v) => { const tr = (2 / Math.PI) * Math.asin(Math.sin(v)); return tr * tr * tr; };
+      const raw = 0.5 * sp(u * 38 - t * 6.1 + k) + 0.3 * sp(u * 91 + t * 9.7 + seed) + 0.2 * sp(u * 211 - t * 15.3 + k * 2);
+      return h / 2 + (h * 0.48) * env * Math.tanh(raw * 2.8);
     };
     const draw = (t) => {
       ctx.clearRect(0, 0, w, h);
       [[0.18, 3.2, 1.7], [0.95, 1.4, 0]].forEach(([a, lw, k]) => {
         ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,' + a + ')'; ctx.lineWidth = lw;
-        for (let x = 0; x <= w; x += 2) { const v = y(x, t, k); x ? ctx.lineTo(x, v) : ctx.moveTo(x, v); }
+        for (let x = 0; x <= w; x += 1.5) { const v = y(x, t, k); x ? ctx.lineTo(x, v) : ctx.moveTo(x, v); }
         ctx.stroke();
       });
     };

@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4EBD6">
+<meta name="theme-color" content="#1E2B55">
 <title>b-side playa · yusuf misdaq</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Vazirmatn:wght@700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/shell.css">
 <style id="page-css">
@@ -60,21 +61,36 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .mi:hover .real,.mi:focus-visible .real{opacity:1}
 }
 @media (hover: none){.real{display:none}}
-.bsp{flex:1 1 auto;width:100%;max-width:1216px;margin:0 auto;padding:10px 0 120px;box-sizing:border-box}
-.bsp-top{border-radius:2px;padding:44px 44px 40px;color:#F4EBD6}
-.bsp-h{margin:0;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:clamp(56px,10vw,150px);line-height:.85;letter-spacing:-0.06em;text-transform:lowercase}
-.bsp-sub{margin:18px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.06em;color:#E3C47E;text-transform:lowercase}
-.bsp-list{list-style:none;margin:44px auto 0;padding:0;max-width:760px;display:flex;flex-direction:column;gap:10px}
-.bsp-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid #1E2B55;border-radius:3px;background:#F4EBD6}
-.bsp-row.on{background:#DDA0B4}
-.bsp-pp{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1.5px solid #1E2B55;background:transparent;color:#1E2B55;cursor:pointer;padding:0}
-.bsp-pp svg{width:15px;height:15px;display:block}
-.bsp-pp:hover,.bsp-row.on .bsp-pp{background:#1E2B55;color:#F4EBD6}
-.bsp-pp:focus-visible{outline:2px solid #2E4A8C;outline-offset:3px}
-.bsp-n{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.05em;color:#7A5A1E}
-.bsp-t{flex:1 1 auto;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:16px;line-height:1.25;letter-spacing:-0.03em;color:#1E2B55;text-transform:lowercase}
-.bsp-time{flex:0 0 auto;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.04em;color:#1E2B55}
-@media (max-width:560px){.bsp-top{padding:30px 22px 26px}.bsp-row{gap:10px;padding:10px 12px}.bsp-t{font-size:14px}.bsp-n{display:none}}
+.bsp{flex:1 1 auto;width:100%;max-width:1216px;margin:0 auto;padding:10px 0 110px;box-sizing:border-box;color:#F4EBD6;font-family:'Permanent Marker',cursive}
+body:has(.bsp-page),body:has(.bsp-page) #shell{background:#1E2B55}
+.bsp-page .mbox{box-shadow:inset 0 0 0 1.5px rgba(227,196,126,.45)}
+.bsp-top{position:relative;overflow:hidden;border-radius:3px;background:#DDA0B4;color:#1E2B55;padding:46px 44px 40px}
+.bsp-h{margin:0;font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(52px,10vw,140px);line-height:.95;letter-spacing:.01em;text-transform:lowercase}
+.bsp-player{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:760px;margin:50px auto 0}
+.bsp-disc{display:block;width:min(260px,64vw);aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transform:rotate(-4deg);filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .25s ease}
+.bsp-disc:hover,.bsp-disc:focus-visible{transform:rotate(0) scale(1.02);outline:none}
+.bsp-disc:focus-visible{box-shadow:0 0 0 3px #E3C47E}
+.bsp-disc svg{display:block;width:100%;height:100%;overflow:visible}
+.bsp-disc .bs-bg{fill:#DDA0B4}
+.bsp-disc .bs-sk{fill:none;stroke:#1E2B55;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.bsp-disc .bs-t,.bsp-disc .bs-b{font-family:'Permanent Marker',cursive;font-size:10px;letter-spacing:.01em;fill:#1E2B55;text-transform:lowercase}
+.bsp-disc .bs-b{font-size:12.5px;letter-spacing:.03em}
+.bsp-ctl{display:flex;align-items:center;gap:16px;padding-left:6px}
+.bsp-time{font-size:17px;letter-spacing:.02em;color:#E3C47E}
+.bsp-next{font-family:'Permanent Marker',cursive;font-size:17px;color:#F4EBD6;background:none;border:1.5px solid rgba(244,235,214,.6);border-radius:20px;padding:4px 14px;cursor:pointer}
+.bsp-next:hover{background:#F4EBD6;color:#1E2B55}
+.bsp-next:focus-visible{outline:2px solid #E3C47E;outline-offset:2px}
+.bsp-about{margin:4px 0 0;max-width:40ch;font-size:19px;line-height:1.45;letter-spacing:.01em}
+.bsp-list{list-style:none;margin:36px auto 0;padding:14px 16px;max-width:760px;background:#DDA0B4;border-radius:3px;display:flex;flex-direction:column;gap:2px}
+.bsp-list button{display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 8px;border:0;border-radius:3px;background:none;color:#1E2B55;text-align:left;cursor:pointer;font-family:'Permanent Marker',cursive;font-size:19px;line-height:1.3;letter-spacing:.01em}
+.bsp-list button:hover{background:rgba(30,43,85,.1)}
+.bsp-list button:focus-visible{outline:2px solid #1E2B55;outline-offset:1px}
+.bsp-list li.on button{background:#1E2B55;color:#DDA0B4}
+.bsp-n{flex:0 0 1.6em}
+.bsp-t{flex:1 1 auto;text-transform:lowercase}
+.bsp-tm{flex:0 0 auto;font-size:15px}
+.bsp-big{margin:44px auto 0;max-width:760px;text-align:center;font-size:clamp(40px,7vw,64px);line-height:1;color:#F4EBD6;text-transform:lowercase}
+@media (max-width:560px){.bsp-top{padding:30px 22px 26px}.bsp-player{margin-top:36px}.bsp-about{font-size:17px}.bsp-list{padding:10px}.bsp-list button{font-size:16px}}
 </style>
 </head>
 <body>

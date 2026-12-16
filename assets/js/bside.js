@@ -23,6 +23,36 @@ const FILL = 'M99.47 48.71 Q99.52 50.00 99.49 51.30 Q99.46 52.59 99.36 53.89 Q99
 const SKETCH_PLAY = 'M41.6 37.8 C 42.1 44.6 41.4 55.2 42.3 62.4 M42.3 62.4 C 48.6 58.7 55.9 54.3 61.2 50.6 M61.2 50.6 C 55.4 46.8 47.9 41.9 41.1 38.3 M43.4 40.6 C 44 47 43.1 54.9 43.9 60.1';
 const SKETCH_PAUSE = 'M43.2 39.1 C 43.6 45.8 42.7 54.1 43.5 61.2 M45.1 38.6 C 45.3 46 44.6 53.9 45.4 60.8 M55.2 38.9 C 55.7 46.1 54.8 54.4 55.6 61.4 M57.1 39.4 C 57.2 46.3 56.6 53.8 57.4 60.6';
 
+// the disc itself, shared by the corner player and the big one on the player page (k keeps their path ids apart)
+export function discArt(k, title, playing) {
+  return html`<svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <path id=${k + 'Top'} d="M 14 50 A 36 36 0 0 1 86 50" />
+      <path id=${k + 'Bot'} d="M 13 50 A 37 37 0 0 0 87 50" />
+    </defs>
+    <path d=${FILL} class="bs-bg" />
+    <path d=${RING} fill="#1E2B55" fill-rule="evenodd" />
+    <path d=${RING_STRAY} fill="none" stroke="#1E2B55" stroke-width=".7" stroke-linecap="round" opacity=".8" />
+    ${SPECKS.map((f) => html`<ellipse cx=${f.x} cy=${f.y} rx=${(f.w * 0.48).toFixed(2)} ry=${(f.h * 0.48).toFixed(2)} transform=${'rotate(' + f.r + ' ' + f.x + ' ' + f.y + ')'} fill="#1E2B55" opacity=${(f.o * 0.8).toFixed(2)} />`)}
+    <path class="bs-sk" d=${playing ? SKETCH_PAUSE : SKETCH_PLAY} />
+    <text class="bs-t"><textPath href=${'#' + k + 'Top'} class="bs-title" startOffset="2">${title}<animate attributeName="startOffset" begin="indefinite" repeatCount="indefinite" from="113" to="-200" dur="20s" /></textPath></text>
+    <text class="bs-b"><textPath href=${'#' + k + 'Bot'} startOffset="50%" text-anchor="middle">b-side playa</textPath></text>
+  </svg>`;
+}
+
+// runs the title right to left along the top of a disc; the first pass starts with the title in place at its beginning
+export function runTitle(root, run) {
+  const tp = root && root.querySelector('.bs-title'), an = tp && tp.querySelector('animate');
+  if (!tp || !an || !tp.getComputedTextLength) return;
+  const L = tp.getComputedTextLength(), P = 113; // P: length of the top arc
+  if (!run) { try { an.endElement(); } catch (e) {} tp.setAttribute('startOffset', '2'); return; }
+  an.setAttribute('from', String(P));
+  an.setAttribute('to', String(-L));
+  an.setAttribute('dur', ((P + L) / 9).toFixed(1) + 's');
+  // start, then move this disc's own clock forward so the title sits at its beginning (a negative start is ignored by browsers)
+  try { const svg = an.ownerSVGElement; an.beginElement(); svg.setCurrentTime(svg.getCurrentTime() + (P - 2) / 9); } catch (e) {}
+}
+
 class BSide extends Component {
   constructor() {
     super();
@@ -88,21 +118,11 @@ class BSide extends Component {
   }
   // the title runs along the top of the disc: always on laptops, only while playing on phones
   scroll() {
-    const tp = this.base && this.base.querySelector('.bs-title'), an = tp && tp.querySelector('animate');
-    if (!tp || !an || !tp.getComputedTextLength) return;
     const run = this.state.playing || this.fine;
     const key = (this.list()[this.idx()] || {}).title + '|' + run;
     if (this._sk === key) return;
     this._sk = key;
-    const L = tp.getComputedTextLength(), P = 113; // P: length of the top arc
-    if (!run) { try { an.endElement(); } catch (e) {} tp.setAttribute('startOffset', '2'); return; }
-    // runs right to left, the way it reads; the first pass starts with the title already in place at its beginning
-    const dur = (P + L) / 9;
-    an.setAttribute('from', String(P));
-    an.setAttribute('to', String(-L));
-    an.setAttribute('dur', dur.toFixed(1) + 's');
-    // start, then move this disc's own clock forward so the title sits at its beginning (a negative start is ignored by browsers)
-    try { const svg = an.ownerSVGElement; an.beginElement(); svg.setCurrentTime(svg.getCurrentTime() + (P - 2) / 9); } catch (e) {}
+    runTitle(this.base, run);
   }
   render(_, { open, playing, t, d }) {
     const list = this.list();
@@ -112,19 +132,7 @@ class BSide extends Component {
     const go = () => this.setState({ open: false });
     return html`<div class=${'bside' + (open ? ' open' : '') + (playing ? ' on' : '')}>
       <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (open ? ', hide buttons' : ', show buttons')} onClick=${() => this.setState({ open: !open })}>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <path id="bsTop" d="M 14 50 A 36 36 0 0 1 86 50" />
-            <path id="bsBot" d="M 13 50 A 37 37 0 0 0 87 50" />
-          </defs>
-          <path d=${FILL} class="bs-bg" />
-          <path d=${RING} fill="#1E2B55" fill-rule="evenodd" />
-          <path d=${RING_STRAY} fill="none" stroke="#1E2B55" stroke-width=".7" stroke-linecap="round" opacity=".8" />
-          ${SPECKS.map((f) => html`<ellipse cx=${f.x} cy=${f.y} rx=${(f.w * 0.48).toFixed(2)} ry=${(f.h * 0.48).toFixed(2)} transform=${'rotate(' + f.r + ' ' + f.x + ' ' + f.y + ')'} fill="#1E2B55" opacity=${(f.o * 0.8).toFixed(2)} />`)}
-          <path class="bs-sk" d=${playing ? SKETCH_PAUSE : SKETCH_PLAY} />
-          <text class="bs-t"><textPath href="#bsTop" class="bs-title" startOffset="2">${s.title}<animate attributeName="startOffset" begin="indefinite" repeatCount="indefinite" from="113" to="-200" dur="20s" /></textPath></text>
-          <text class="bs-b"><textPath href="#bsBot" startOffset="50%" text-anchor="middle">b-side playa</textPath></text>
-        </svg>
+        ${discArt('bs', s.title, playing)}
       </button>
       ${open ? html`<div class="bs-float">
         <button class="bs-f bs-f1" type="button" aria-label=${playing ? 'pause' : 'play'} onClick=${() => this.toggle()}>

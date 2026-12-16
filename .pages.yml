@@ -606,6 +606,37 @@ content:
               - { name: title, label: "Title as shown in the player, e.g. song · album", type: string }
               - { name: file, label: "Audio file (mp3, about 3–6 MB)", type: file, options: { path: media/audio, extensions: [mp3, m4a, ogg] } }
 
+  - name: press
+    label: Press
+    type: file
+    path: content/press.json
+    format: json
+    fields:
+      - name: items
+        label: Quotes
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.by} · {fields.group}"
+        fields:
+          - name: group
+            label: Tab
+            type: select
+            options: { values: [music, poetry, fiction] }
+          - { name: hero, label: "Show in the big rotating quote at the top", type: boolean }
+          - { name: short, label: "Short line (shown first, highlighted)", type: text }
+          - { name: text, label: "Full quote (shown on 'keep reading'; leave empty if the short line is all of it)", type: text }
+          - { name: by, label: Who, type: string }
+          - { name: role, label: "Who they are, e.g. Novelist / The WIRE", type: string }
+          - { name: stamp, label: "Stamp: publication or institution name (optional)", type: string }
+          - name: stampStyle
+            label: Stamp style
+            type: select
+            options: { values: [ring, box, seal] }
+          - { name: stampPlace, label: "Stamp: small line, e.g. London", type: string }
+          - { name: hidden, label: Hide, type: boolean }
+
   - name: bio
     label: Bio
     type: file

@@ -61,8 +61,11 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .mi:hover .real,.mi:focus-visible .real{opacity:1}
 }
 @media (hover: none){.real{display:none}}
-.bsp{flex:1 1 auto;width:100%;max-width:1216px;margin:0 auto;padding:10px 0 110px;box-sizing:border-box;color:#F4EBD6;font-family:'Permanent Marker',cursive}
+.bsp{flex:1 1 auto;width:100%;max-width:1216px;margin:0 auto;padding:10px 0 56px;box-sizing:border-box;color:#F4EBD6;font-family:'Permanent Marker',cursive}
 body:has(.bsp-page),body:has(.bsp-page) #shell{background:#1E2B55}
+/* the big off-white 'b-side playa' is this page's footer, so the site footer is hidden here */
+body:has(.bsp-page) #foot{display:none}
+@media (max-width:760px){body:has(.bsp-page) #strip{margin-top:0}.bsp{padding-bottom:40px}}
 .bsp-page .mbox{box-shadow:inset 0 0 0 1.5px rgba(227,196,126,.45)}
 .bsp-top{position:relative;overflow:hidden;border-radius:3px;background:#DDA0B4;color:#1E2B55;padding:46px 44px 40px}
 .bsp-h{margin:0;font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(52px,10vw,140px);line-height:.95;letter-spacing:.01em;text-transform:lowercase}
@@ -89,7 +92,7 @@ body:has(.bsp-page),body:has(.bsp-page) #shell{background:#1E2B55}
 .bsp-n{flex:0 0 1.6em}
 .bsp-t{flex:1 1 auto;text-transform:lowercase}
 .bsp-tm{flex:0 0 auto;font-size:15px}
-.bsp-big{margin:44px auto 0;max-width:760px;text-align:center;font-size:clamp(40px,7vw,64px);line-height:1;color:#F4EBD6;text-transform:lowercase}
+.bsp-big{margin:56px auto 0;max-width:760px;text-align:center;font-size:clamp(40px,7vw,64px);line-height:1;color:#F4EBD6;text-transform:lowercase}
 @media (max-width:560px){.bsp-top{padding:30px 22px 26px}.bsp-player{margin-top:36px}.bsp-about{font-size:17px}.bsp-list{padding:10px}.bsp-list button{font-size:16px}}
 </style>
 </head>

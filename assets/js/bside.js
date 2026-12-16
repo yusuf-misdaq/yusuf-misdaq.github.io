@@ -81,8 +81,12 @@ class BSide extends Component {
     this.playAt(k);
   }
   componentDidUpdate() { this.scroll(); }
-  componentDidMount() { this.scroll(); }
-  // the title runs left to right along the top of the disc: always on laptops, only while playing on phones
+  componentDidMount() {
+    this.scroll();
+    // measure the title again once the marker lettering has loaded
+    try { document.fonts.ready.then(() => { this._sk = null; this.scroll(); }); } catch (e) {}
+  }
+  // the title runs along the top of the disc: always on laptops, only while playing on phones
   scroll() {
     const tp = this.base && this.base.querySelector('.bs-title'), an = tp && tp.querySelector('animate');
     if (!tp || !an || !tp.getComputedTextLength) return;
@@ -92,10 +96,13 @@ class BSide extends Component {
     this._sk = key;
     const L = tp.getComputedTextLength(), P = 113; // P: length of the top arc
     if (!run) { try { an.endElement(); } catch (e) {} tp.setAttribute('startOffset', '2'); return; }
-    an.setAttribute('from', String(-L));
-    an.setAttribute('to', String(P));
-    an.setAttribute('dur', ((P + L) / 9).toFixed(1) + 's');
-    try { an.beginElement(); } catch (e) {}
+    // runs right to left, the way it reads; the first pass starts with the title already in place at its beginning
+    const dur = (P + L) / 9;
+    an.setAttribute('from', String(P));
+    an.setAttribute('to', String(-L));
+    an.setAttribute('dur', dur.toFixed(1) + 's');
+    // start, then move this disc's own clock forward so the title sits at its beginning (a negative start is ignored by browsers)
+    try { const svg = an.ownerSVGElement; an.beginElement(); svg.setCurrentTime(svg.getCurrentTime() + (P - 2) / 9); } catch (e) {}
   }
   render(_, { open, playing, t, d }) {
     const list = this.list();
@@ -115,7 +122,7 @@ class BSide extends Component {
           <path d=${RING_STRAY} fill="none" stroke="#1E2B55" stroke-width=".7" stroke-linecap="round" opacity=".8" />
           ${SPECKS.map((f) => html`<ellipse cx=${f.x} cy=${f.y} rx=${(f.w * 0.48).toFixed(2)} ry=${(f.h * 0.48).toFixed(2)} transform=${'rotate(' + f.r + ' ' + f.x + ' ' + f.y + ')'} fill="#1E2B55" opacity=${(f.o * 0.8).toFixed(2)} />`)}
           <path class="bs-sk" d=${playing ? SKETCH_PAUSE : SKETCH_PLAY} />
-          <text class="bs-t"><textPath href="#bsTop" class="bs-title" startOffset="2">${s.title}<animate attributeName="startOffset" begin="indefinite" repeatCount="indefinite" from="-200" to="113" dur="20s" /></textPath></text>
+          <text class="bs-t"><textPath href="#bsTop" class="bs-title" startOffset="2">${s.title}<animate attributeName="startOffset" begin="indefinite" repeatCount="indefinite" from="113" to="-200" dur="20s" /></textPath></text>
           <text class="bs-b"><textPath href="#bsBot" startOffset="50%" text-anchor="middle">b-side playa</textPath></text>
         </svg>
       </button>

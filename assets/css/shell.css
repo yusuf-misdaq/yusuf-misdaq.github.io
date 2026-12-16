@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 /* the shell around every page: base colours, the music/news strip and the footer. pages bring their own styles. */
 html{background:#1E2B55}
 body{margin:0;background:#F4EBD6}
@@ -68,8 +69,8 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 #bside .bs-disc svg{display:block;width:100%;height:100%;overflow:visible}
 #bside .bs-bg{fill:#DDA0B4}
 #bside .bs-sk{fill:none;stroke:#1E2B55;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-#bside .bs-t,#bside .bs-b{font-size:10.5px;letter-spacing:-0.04em;fill:#1E2B55;text-transform:lowercase}
-#bside .bs-b{font-weight:700;letter-spacing:.02em}
+#bside .bs-t,#bside .bs-b{font-family:'Permanent Marker','IBM Plex Mono',cursive;font-size:10px;letter-spacing:.01em;fill:#1E2B55;text-transform:lowercase}
+#bside .bs-b{font-size:10.5px;letter-spacing:.03em}
 /* the floating buttons, placed along the underside of the disc */
 #bside .bs-float{position:absolute;left:0;top:0;width:var(--S);height:var(--S);pointer-events:none}
 #bside .bs-f,#bside .bs-time{position:absolute;left:calc(50% + var(--R) * var(--x));top:calc(50% + var(--R) * var(--y));transform:translate(-50%,-50%);pointer-events:auto;animation:bsIn .28s ease both}
@@ -80,7 +81,7 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 #bside .bs-f1{--x:-0.866;--y:0.5}
 #bside .bs-f2{--x:-0.342;--y:0.94;animation-delay:.05s}
 #bside .bs-f3{--x:0.342;--y:0.94;animation-delay:.1s}
-#bside .bs-time{--x:-0.05;--y:1.38;padding:3px 8px;border-radius:12px;background:rgba(244,235,214,.92);color:#1E2B55;font-size:11px;letter-spacing:-0.03em;white-space:nowrap;box-shadow:0 2px 6px rgba(14,20,48,.15);animation-delay:.14s}
+#bside .bs-time{--x:-0.05;--y:1.38;padding:3px 9px;border-radius:12px;background:rgba(244,235,214,.92);color:#1E2B55;font-family:'Permanent Marker','IBM Plex Mono',cursive;font-size:12px;letter-spacing:.02em;white-space:nowrap;box-shadow:0 2px 6px rgba(14,20,48,.15);animation-delay:.14s}
 @keyframes bsIn{from{opacity:0;margin-top:-10px}to{opacity:1;margin-top:0}}
 @media (hover:hover) and (pointer:fine){
   #bside .bs-f{animation:bsIn .28s ease both,bsBob 3.2s ease-in-out .3s infinite}

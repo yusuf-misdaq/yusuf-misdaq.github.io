@@ -122,6 +122,38 @@ class Slides extends Component {
   }
 }
 
+// a black bar with a white waveform that keeps moving like a live current (moving on laptops; a still trace on phones)
+class Wave extends Component {
+  componentDidMount() {
+    const c = this.base.querySelector('canvas'), ctx = c.getContext('2d');
+    const seed = Math.random() * 1000, live = motifWanted();
+    let w = 0, h = 0, seen = true;
+    const size = () => { const r = Math.min(window.devicePixelRatio || 1, 1.5); w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+    const y = (x, t, k) => {
+      const u = x / w;
+      const env = 0.55 + 0.45 * Math.sin(u * 5.3 + t * 0.9 + seed) * Math.sin(u * 2.1 - t * 0.37 + k);
+      return h / 2 + (h * 0.36) * env * (0.55 * Math.sin(u * 38 - t * 6.1 + k) + 0.3 * Math.sin(u * 91 + t * 9.7 + seed) + 0.15 * Math.sin(u * 211 - t * 15.3 + k * 2));
+    };
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      [[0.18, 3.2, 1.7], [0.95, 1.4, 0]].forEach(([a, lw, k]) => {
+        ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,' + a + ')'; ctx.lineWidth = lw;
+        for (let x = 0; x <= w; x += 2) { const v = y(x, t, k); x ? ctx.lineTo(x, v) : ctx.moveTo(x, v); }
+        ctx.stroke();
+      });
+    };
+    size(); draw(0);
+    this.onResize = () => { size(); draw((performance.now() / 1000)); };
+    window.addEventListener('resize', this.onResize);
+    if (!live) return;
+    this.io = new IntersectionObserver((e) => { seen = e[0].isIntersecting; }); this.io.observe(c);
+    const loop = (ms) => { if (seen && !document.hidden) draw(ms / 1000); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); window.removeEventListener('resize', this.onResize); }
+  render({ b }) { return html`<div class=${'w-full wavebar' + (b.tight ? ' tight' : '')} aria-hidden="true"><canvas></canvas></div>`; }
+}
+
 // a video inside half of a split block: its thumbnail first, the player after a press
 class HalfVideo extends Component {
   render({ url, title }) {
@@ -460,7 +492,7 @@ function Block({ b, i }) {
     case 'poster': {
       const photo = !!b.image;
       return html`<div class=${width(b.width, 'wide') + tight}>
-        <div class=${'poster ' + (b.size || 'large') + ' c-' + (b.colour || 'lapis') + (photo ? ' photo' : '')} style=${photo ? '--pimg: url(' + JSON.stringify(b.image) + ')' : ''}>
+        <div class=${'poster ' + (b.size || 'large') + ' c-' + (b.colour || 'lapis') + (photo ? ' photo' : '') + (b.colour === 'flash' && motifWanted() ? ' flashing' : '')} style=${photo ? '--pimg: url(' + JSON.stringify(b.image) + ')' : ''}>
           ${!photo && ['lapis', 'lapispink'].includes(b.colour || 'lapis') ? html`<${Flecks} list=${cachedFlecks('poster' + i, 1)} />` : null}
           ${!photo && b.colour === 'mint' ? html`<${Flecks} list=${cachedFlecks('mint' + i, 2.6)} recolor="#E58FAE" />` : null}
           <p class="pt">${b.text}</p>
@@ -580,6 +612,8 @@ function Block({ b, i }) {
       const src = m[0].replace(/size=large/, 'size=small');
       return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
     }
+    case 'wave':
+      return html`<${Wave} b=${b} />`;
     case 'slides':
       return html`<${Slides} b=${b} />`;
     case 'verses':

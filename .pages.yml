@@ -167,7 +167,7 @@ content:
               - name: colour
                 label: Colour
                 type: select
-                options: { values: [lapis, pink, gold, red, ink, cream, pinkgold, mint, lapispink] }
+                options: { values: [lapis, pink, gold, red, ink, cream, pinkgold, mint, lapispink, flash] }
               - name: size
                 label: Type size
                 type: select
@@ -346,6 +346,10 @@ content:
                 label: Style
                 type: select
                 options: { values: [glyph, band] }
+          - name: wave
+            label: Black bar with a moving white waveform (moves on laptops)
+            fields:
+              - { name: tight, label: Sit closer to the block above, type: boolean }
           - name: slides
             label: Photos that crossfade (holds still under the mouse)
             fields:

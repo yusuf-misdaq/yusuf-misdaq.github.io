@@ -83,8 +83,10 @@ class BSide extends Component {
       a.addEventListener('ended', () => this.next());
       a.addEventListener('loadedmetadata', () => this.setState({ d: a.duration || 0 }, () => this.tell()));
       a.addEventListener('timeupdate', () => { const t = Math.floor(a.currentTime); if (t !== this.state.t) this.setState({ t }, () => this.tell()); });
-      a.addEventListener('pause', () => this.setState({ playing: false }, () => this.tell()));
-      a.addEventListener('play', () => this.setState({ playing: true }, () => this.tell()));
+      // pausing means stop: the floating buttons tuck away and the playa goes back to just the disc
+      // (not when a track simply ends, or when the player moves on to another track)
+      a.addEventListener('pause', () => { const stop = !a.ended && !this._sw; this.setState(stop ? { playing: false, open: false } : { playing: false }, () => this.tell()); });
+      a.addEventListener('play', () => { this._sw = false; this.setState({ playing: true }, () => this.tell()); });
     }
     return this._a;
   }
@@ -99,6 +101,7 @@ class BSide extends Component {
     const a = this.audio(), s = this.list()[i];
     if (!s) return;
     this._i = i;
+    this._sw = true; // switching tracks: the pause this causes is not a stop
     this.setState({ t: 0, d: 0 });
     a.src = s.src;
     a.play().catch(() => {});
@@ -131,7 +134,7 @@ class BSide extends Component {
     // the "i" is an ordinary link to the player page, so the site's page changer opens it in this same window
     const go = () => this.setState({ open: false });
     return html`<div class=${'bside' + (open ? ' open' : '') + (playing ? ' on' : '')}>
-      <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (open ? ', hide buttons' : ', show buttons')} onClick=${() => this.setState({ open: !open })}>
+      <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (playing ? ', pause' : open ? ', hide buttons' : ', show buttons')} onClick=${() => { if (playing) this.toggle(); else this.setState({ open: !open }); }}>
         ${discArt('bs', s.title, playing)}
       </button>
       ${open ? html`<div class="bs-float">

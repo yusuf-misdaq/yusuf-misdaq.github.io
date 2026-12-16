@@ -91,7 +91,7 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 @keyframes bsBob{0%,100%{margin-top:0}50%{margin-top:-3px}}
 @media (prefers-reduced-motion:reduce){#bside .bs-f,#bside .bs-time{animation:none}}
 @media (max-width:760px){
-  #bside .bside{--S:90px;--R:64px;top:20px;right:12px}
+  #bside .bside{--S:104px;--R:72px;top:18px;right:12px}
   #bside .bs-disc{filter:none;box-shadow:0 2px 6px rgba(14,20,48,.25)}
   #bside .bs-f{width:36px;height:36px;box-shadow:0 2px 5px rgba(14,20,48,.2)}
   #bside .bs-f1{--x:-0.94;--y:0.342}

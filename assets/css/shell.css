@@ -70,7 +70,7 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 #bside .bs-bg{fill:#DDA0B4}
 #bside .bs-sk{fill:none;stroke:#1E2B55;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #bside .bs-t,#bside .bs-b{font-family:'Permanent Marker','IBM Plex Mono',cursive;font-size:10px;letter-spacing:.01em;fill:#1E2B55;text-transform:lowercase}
-#bside .bs-b{font-size:10.5px;letter-spacing:.03em}
+#bside .bs-b{font-size:12.5px;letter-spacing:.03em}
 /* the floating buttons, placed along the underside of the disc */
 #bside .bs-float{position:absolute;left:0;top:0;width:var(--S);height:var(--S);pointer-events:none}
 #bside .bs-f,#bside .bs-time{position:absolute;left:calc(50% + var(--R) * var(--x));top:calc(50% + var(--R) * var(--y));transform:translate(-50%,-50%);pointer-events:auto;animation:bsIn .28s ease both}

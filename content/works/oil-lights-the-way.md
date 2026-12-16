@@ -8,16 +8,10 @@ cover: media/images/oil-lights-the-way-1.webp
 hidden: false
 blocks:
 - type: text
-  body: <p>A bedside capsule for rings or small objects.</p>
-- type: split
-  panel: cream
-  shape: landscape
-  left:
-    image: media/images/oil-lights-the-way-2.webp
-  right:
-    image: media/images/oil-lights-the-way-3.webp
+  body: <p>Clay, 2012, McLean, VA</p><p class="iv-note">Process</p><p>Hand-dug clay, water-refined (triple-process) red clay, originating from Northern Virginia.<br>Hand-shaped and painted with oils; fired by the sun.</p>
 - type: text
-  body: <p class="iv-note">Process</p><p>Hand-dug clay, water-refined (triple-process) red clay, originating from Northern Virginia. Hand-shaped and painted with oils; fired by the sun.</p>
-- type: credits
-  text: Clay, 2012, McLean, VA
+  body: <p>A bedside capsule for rings or small objects. I was inspired by the shape of oil lamps, but was also inspired by the idea of creating something with everyday utility (and then, with my beloved oil paints, making it as beautiful as possible with simple and bold colour combinations). These images were not colour corrected; I let the blue fade out on my brush so one side appears lighter than the other.</p>
+covers:
+- media/images/oil-lights-the-way-2.webp
+- media/images/oil-lights-the-way-3.webp
 ---

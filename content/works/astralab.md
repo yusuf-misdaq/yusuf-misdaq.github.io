@@ -10,7 +10,7 @@ coverVideo: media/video/astralab-arch-window.mp4
 blocks:
 - type: quote
   style: poster
-  text: Christina and Yusuf are two beautiful souls that have put such effort into Astralab. There’s nothing like it in LA.
+  text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
   by: Lily, Chicago
 - type: quote
   style: quiet
@@ -18,7 +18,7 @@ blocks:
   by: Emma, Fresno
 - type: quote
   style: quiet
-  text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
+  text: Christina and Yusuf are two beautiful souls that have put such effort into Astralab. There’s nothing like it in LA.
   by: Lily, Chicago
 - type: quote
   style: poster

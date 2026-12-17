@@ -21,11 +21,13 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-') or 'person'
 
 
-def cut(path, name, session):
+def cut(path, name, session, trim=0):
     import numpy as np, cv2
     from PIL import Image
     from rembg import remove
     im = Image.open(path).convert('RGB')
+    if trim:   # trim the bottom off first (e.g. feet), as a percentage of the height
+        im = im.crop((0, 0, im.width, max(1, round(im.height * (1 - min(90, float(trim)) / 100)))))
     im.thumbnail((1100, 1100))
     rgb = np.array(im)
     h, w = rgb.shape[:2]
@@ -99,7 +101,8 @@ def main():
         src = x['image'].lstrip('/')
         if not os.path.exists(src):
             continue
-        key = hashlib.sha1(open(src, 'rb').read() + (VERSION + x.get('name', '')).encode()).hexdigest()[:16]
+        trim = x.get('trimBottom') or 0
+        key = hashlib.sha1(open(src, 'rb').read() + (VERSION + x.get('name', '') + str(trim)).encode()).hexdigest()[:16]
         dest = f"{OUT}/{slug(x.get('name', ''))}-{key}.webp"
         cached = f'{CACHE}/{key}.webp'
         try:
@@ -107,7 +110,7 @@ def main():
                 if session is None:
                     from rembg import new_session
                     session = new_session('u2net')
-                img = cut(src, x.get('name', ''), session)
+                img = cut(src, x.get('name', ''), session, trim)
                 if img is None:
                     continue
                 img.save(cached, 'WEBP', quality=84, method=5)

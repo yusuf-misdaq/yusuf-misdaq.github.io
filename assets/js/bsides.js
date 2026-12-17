@@ -28,10 +28,11 @@ class BSides extends Component {
     this.up = () => this.forceUpdate();
     window.addEventListener('bside', this.up);
     if (!window.BSIDE) this.wait = setInterval(() => { if (window.BSIDE) { clearInterval(this.wait); this.up(); } }, 200);
-    try { document.fonts.ready.then(() => { this._sk = null; this.spin(); }); } catch (e) {}
+    const again = () => { this._sk = null; this.spin(); };
+    try { document.fonts.load('10px "Permanent Marker"').then(again); document.fonts.addEventListener('loadingdone', again); this._fa = again; } catch (e) {}
   }
   componentDidUpdate() { this.spin(); }
-  componentWillUnmount() { window.removeEventListener('bside', this.up); clearInterval(this.wait); }
+  componentWillUnmount() { window.removeEventListener('bside', this.up); clearInterval(this.wait); try { document.fonts.removeEventListener('loadingdone', this._fa); } catch (e) {} }
   spin() {
     const P = window.BSIDE, el = this.base && this.base.querySelector('.bsp-disc');
     if (!P || !el) return;

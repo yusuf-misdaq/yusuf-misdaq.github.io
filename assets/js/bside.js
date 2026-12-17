@@ -44,7 +44,19 @@ export function discArt(k, title, playing) {
 export function runTitle(root, run) {
   const tp = root && root.querySelector('.bs-title'), an = tp && tp.querySelector('animate');
   if (!tp || !an || !tp.getComputedTextLength) return;
-  const L = tp.getComputedTextLength(), P = 113; // P: length of the top arc
+  // measure the whole title on a straight line: measured on the arc, browsers only count the letters that fit on it,
+  // which made the scroll start over after the first stretch of a long title
+  let L = 0;
+  try {
+    const svg = tp.ownerSVGElement, t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    const cs = getComputedStyle(tp.parentNode);
+    t.setAttribute('visibility', 'hidden');
+    ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'textTransform'].forEach((k) => { t.style[k] = cs[k]; });
+    t.textContent = tp.textContent;
+    svg.appendChild(t); L = t.getComputedTextLength(); t.remove();
+  } catch (e) {}
+  L = Math.max(L, tp.getComputedTextLength() || 0);
+  const P = 113; // P: length of the top arc
   if (!run) { try { an.endElement(); } catch (e) {} tp.setAttribute('startOffset', '2'); return; }
   an.setAttribute('from', String(P));
   an.setAttribute('to', String(-L));
@@ -117,7 +129,9 @@ class BSide extends Component {
   componentDidMount() {
     this.scroll();
     // measure the title again once the marker lettering has loaded
-    try { document.fonts.ready.then(() => { this._sk = null; this.scroll(); }); } catch (e) {}
+    // (ask for it outright: fonts.ready alone can say 'done' before the marker font has even started loading)
+    const again = () => { this._sk = null; this.scroll(); };
+    try { document.fonts.load('10px "Permanent Marker"').then(again); document.fonts.addEventListener('loadingdone', again); } catch (e) {}
   }
   // the title runs along the top of the disc: always on laptops, only while playing on phones
   scroll() {

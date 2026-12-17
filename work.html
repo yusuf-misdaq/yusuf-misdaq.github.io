@@ -104,6 +104,12 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 @media (max-width:760px){.scene.top{padding-top:16px}.scene.top .scene-bg{margin-top:-16px}}
 .blocks > .tight{margin-top:-46px}
 .w-text{width:100%;max-width:var(--text);margin:0 auto}
+.itx .prose p{font-style:italic}
+.itx .prose em{font-style:normal}
+/* two blocks side by side (the second marked "beside"); stacked on phones */
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center;width:100%;max-width:980px;margin:0 auto}
+.duo > *{width:auto;max-width:none;margin:0}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:40px}.duo > .bcamp.album{justify-self:center}}
 .w-wide{width:100%;max-width:var(--wide);margin:0 auto}
 .w-full{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}
 .w-small{max-width:780px}

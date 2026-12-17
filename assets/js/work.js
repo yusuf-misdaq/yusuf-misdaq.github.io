@@ -196,6 +196,12 @@ function scenes(blocks) {
   blocks.forEach((b, i) => { if (b.type === 'scene') out.push({ scene: b, items: [] }); else out[out.length - 1].items.push([b, i]); });
   return out.filter((g) => g.scene || g.items.length);
 }
+// a block marked "beside" sits to the right of the block before it on laptops (stacked on phones)
+const seq = (items) => items.reduce((out, it, k) => {
+  if (it[0].beside && k > 0 && out.length && !out[out.length - 1].duo) { const prev = out.pop(); out.push({ duo: true, el: html`<div class="duo">${prev.el}${one(it)}</div>` }); }
+  else out.push({ el: one(it) });
+  return out;
+}, []).map((x) => x.el);
 const one = ([b, i]) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`;
 // phones (iPhones especially) only autoplay a clip that is muted as an attribute, so it is set by hand
 const quietPlay = (el) => { if (!el) return; el.muted = true; el.setAttribute('muted', ''); const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); };
@@ -529,7 +535,7 @@ function Block({ b, i }) {
         <div class="w-text"><${Rich} body=${b.body} cls=${b.dropcap ? 'dropcap' : ''} /></div>
         ${b.bgCredit ? html`<p class="bg-credit">${b.bgLink ? html`<a href=${b.bgLink} target="_blank" rel="noopener">${b.bgCredit}</a>` : b.bgCredit}</p>` : null}
       </div>`;
-      return html`<div class=${'w-text' + tight}><${Rich} body=${b.body} cls=${b.dropcap ? 'dropcap' : ''} /></div>`;
+      return html`<div class=${'w-text' + (b.italic ? ' itx' : '') + tight}><${Rich} body=${b.body} cls=${b.dropcap ? 'dropcap' : ''} /></div>`;
     case 'wrap':
       return html`<div class=${'w-text wrapbox' + tight}>
         ${b.image ? html`<figure class=${'wrapfig ' + (b.side === 'right' ? 'right' : 'left') + (b.small ? ' third' : '')}><img src=${b.image} alt=${b.alt || ''} loading="lazy" /><${Cap} text=${b.caption} /></figure>` : null}
@@ -721,8 +727,8 @@ class Work extends Component {
           const groups = scenes(work.blocks || []);
           // a scene placed first starts at the very top: its photo or clip sits behind the title card too
           const top = (work.blocks || []).length && work.blocks[0].type === 'scene' ? groups.shift() : null;
-          return html`${top ? html`<${Scene} s=${top.scene} top=${true}><div class="scene-head">${heroEl}${tagsEl}</div>${top.items.map(one)}</${Scene}>` : html`${heroEl}${tagsEl}`}
-            ${groups.length ? html`<div class="blocks">${groups.map((g) => g.scene ? html`<${Scene} s=${g.scene}>${g.items.map(one)}</${Scene}>` : g.items.map(one))}</div>` : top ? null : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}`;
+          return html`${top ? html`<${Scene} s=${top.scene} top=${true}><div class="scene-head">${heroEl}${tagsEl}</div>${seq(top.items)}</${Scene}>` : html`${heroEl}${tagsEl}`}
+            ${groups.length ? html`<div class="blocks">${groups.map((g) => g.scene ? html`<${Scene} s=${g.scene}>${seq(g.items)}</${Scene}>` : seq(g.items))}</div>` : top ? null : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}`;
         })()}
         <nav class="wk-nav" aria-label="more works">
           ${prev ? html`<a href=${'work.html?w=' + encodeURIComponent(prev.slug)}>← ${prev.title}</a>` : html`<span></span>`}

@@ -155,6 +155,7 @@ content:
             fields:
               - { name: body, label: Writing, type: rich-text, options: { format: html, path: media/images } }
               - { name: dropcap, label: Large first letter, type: boolean }
+              - { name: italic, label: Italic, type: boolean }
               - { name: bg, label: "Photo behind the text (optional)", type: image, options: { path: media/images } }
               - { name: bgCredit, label: "Photo credit (optional)", type: string }
               - { name: bgLink, label: "Photo credit link (optional)", type: string }
@@ -164,6 +165,7 @@ content:
             label: Poster (your words in the big poster type)
             fields:
               - { name: text, label: Words, type: text }
+              - { name: beside, label: "Sit to the right of the block above (laptops)", type: boolean }
               - { name: by, label: "Attribution under the words (optional), e.g. Your Dark Myriads, track 1", type: string }
               - name: colour
                 label: Colour

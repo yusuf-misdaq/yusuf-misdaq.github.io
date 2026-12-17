@@ -7,7 +7,9 @@
     {
       "name": "Miles Davis",
       "size": "large",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/detailed-grayscale-open-palm-cutout.png",
+      "noCut": true
     },
     {
       "name": "Andrei Tarkovsky",
@@ -32,7 +34,9 @@
     {
       "name": "Nina Simone",
       "size": "small",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/regal-woman-in-red-and-gold.png",
+      "noCut": true
     },
     {
       "name": "Akira Kurosawa",
@@ -45,7 +49,9 @@
     {
       "name": "Leo Tolstoy",
       "size": "medium",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/tolstoy.webp",
+      "noCut": true
     },
     {
       "name": "Sun Ra",
@@ -54,7 +60,9 @@
     {
       "name": "Nusrat Fateh Ali Khan",
       "size": "large",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/nusrat.webp",
+      "noCut": true
     },
     {
       "name": "Fyodor Dostoyevsky",
@@ -95,7 +103,9 @@
     {
       "name": "Hermann Hesse",
       "size": "medium",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/hesse.webp",
+      "noCut": true
     },
     {
       "name": "David Lynch",
@@ -148,7 +158,9 @@
     {
       "name": "Ishmael Butler",
       "size": "medium",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/ishmael-butler.webp",
+      "noCut": true
     },
     {
       "name": "Liam Gallagher",
@@ -177,7 +189,9 @@
     {
       "name": "Ryuichi Sakamoto",
       "size": "small",
-      "hidden": false
+      "hidden": false,
+      "image": "media/images/screenshot-2026-10-29-at-30749-pm.png",
+      "noCut": true
     },
     {
       "name": "Muslimgauze",

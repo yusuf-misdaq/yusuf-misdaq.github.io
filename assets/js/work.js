@@ -165,9 +165,11 @@ function scenes(blocks) {
   return out.filter((g) => g.scene || g.items.length);
 }
 const one = ([b, i]) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`;
-function Scene({ s, children }) {
-  return html`<section class="scene w-full">
-    <div class="scene-bg" aria-hidden="true">${s.video ? html`<video src=${s.video} poster=${s.image || ''} autoplay muted loop playsinline preload="auto"></video>` : s.image ? html`<img src=${s.image} alt="" loading="lazy" />` : null}</div>
+// phones (iPhones especially) only autoplay a clip that is muted as an attribute, so it is set by hand
+const quietPlay = (el) => { if (!el) return; el.muted = true; el.setAttribute('muted', ''); const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); };
+function Scene({ s, top, children }) {
+  return html`<section class=${'scene w-full' + (top ? ' top' : '')}>
+    <div class="scene-bg" aria-hidden="true">${s.video ? html`<video ref=${quietPlay} src=${s.video} poster=${s.image || ''} autoplay muted loop playsinline preload="auto"></video>` : s.image ? html`<img src=${s.image} alt="" loading=${top ? 'eager' : 'lazy'} />` : null}</div>
     <div class="scene-in">${children}</div>
   </section>`;
 }
@@ -671,7 +673,8 @@ class Work extends Component {
       ${work.motif && work.motif !== 'none' && motifWanted() ? html`<${Motif} key=${work.motif} kind=${work.motif} />` : null}
       <${Header} here="selected works" />
       <main class="wk">
-        <section class=${'wk-hero lapis' + (hasCover || work.coverVideo ? '' : ' nocover') + (work.coverVideo ? ' hasvid' : '')}>
+        ${(() => {
+          const heroEl = html`<section class=${'wk-hero lapis' + (hasCover || work.coverVideo ? '' : ' nocover') + (work.coverVideo ? ' hasvid' : '')}>
           <${Flecks} list=${cachedFlecks('hero', 1)} />
           <div class="above">
             <h1 class="wk-title">${work.title}</h1>
@@ -679,9 +682,14 @@ class Work extends Component {
             ${work.line ? html`<p class="wk-line">${work.line}</p>` : null}
           </div>
           ${work.coverVideo ? html`<video class="wk-cover wk-vid above" src=${work.coverVideo} poster=${work.cover || ''} autoplay muted loop playsinline preload="auto" aria-hidden="true" style=${'--tilt: ' + TILT + 'deg'}></video>` : hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
-        </section>
-        ${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
-        ${(work.blocks || []).length ? html`<div class="blocks">${scenes(work.blocks).map((g) => g.scene ? html`<${Scene} s=${g.scene}>${g.items.map(one)}</${Scene}>` : g.items.map(one))}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}
+        </section>`;
+          const tagsEl = html`${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>`;
+          const groups = scenes(work.blocks || []);
+          // a scene placed first starts at the very top: its photo or clip sits behind the title card too
+          const top = (work.blocks || []).length && work.blocks[0].type === 'scene' ? groups.shift() : null;
+          return html`${top ? html`<${Scene} s=${top.scene} top=${true}><div class="scene-head">${heroEl}${tagsEl}</div>${top.items.map(one)}</${Scene}>` : html`${heroEl}${tagsEl}`}
+            ${groups.length ? html`<div class="blocks">${groups.map((g) => g.scene ? html`<${Scene} s=${g.scene}>${g.items.map(one)}</${Scene}>` : g.items.map(one))}</div>` : top ? null : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}`;
+        })()}
         <nav class="wk-nav" aria-label="more works">
           ${prev ? html`<a href=${'work.html?w=' + encodeURIComponent(prev.slug)}>← ${prev.title}</a>` : html`<span></span>`}
           ${next ? html`<a href=${'work.html?w=' + encodeURIComponent(next.slug)} style="text-align: right">${next.title} →</a>` : null}

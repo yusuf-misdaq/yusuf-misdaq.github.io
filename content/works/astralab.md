@@ -10,8 +10,12 @@ blocks:
 - type: quote
   style: poster
   text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
-  by: Lila @lilyeagla
+  by: Lily @lilyeagla
   byLink: https://www.instagram.com/lilyeagla/
+- type: image
+  image: media/images/astralab-sunset-arch.webp
+  size: text
+  alt: Astralab at sunset under the arched window, the astralab sign projected on the wall
 - type: image
   image: media/images/astralab-summer-solstice.webp
   size: text
@@ -87,7 +91,7 @@ blocks:
   caption: Blue Lotus ceremony
 - type: quote
   style: quiet
-  text: Not only is the actual space beautifully curated to be a Silk Road oasis, but Christina and Yusuf gather the most interesting and amazing people together at their lovely events.
+  text: Not only is the actual space beautifully curated to be a Silk Road oasis, but [they] gather the most interesting and amazing people together at their lovely events.
   by: Laila, Google review
   beside: true
 - type: quote
@@ -113,4 +117,5 @@ blocks:
   by: Shireen
   beside: true
 coverVideo: media/video/astralab-arch-window.mp4
+coverPoster: media/images/astralab-arch-window.jpg
 ---

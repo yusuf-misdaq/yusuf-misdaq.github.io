@@ -588,14 +588,32 @@ function specks(mid, every, seed) {
   }
   return out;
 }
-// a hand-drawn arrow from the line out to a moment: cream inside a creamy-gold outline, like the line itself
-function TlArrow({ seed, flip }) {
-  const r = rng(seed), y1 = 18 + r() * 8, y2 = 22 + r() * 10, bend = 10 + r() * 14;
-  const shaft = `M96 ${f1(y1)} C70 ${f1(y1 - bend)} 40 ${f1(y2 + bend * 0.4)} 14 ${f1(y2)}`;
-  const head = `M30 ${f1(y2 - 13)} L13 ${f1(y2)} L31 ${f1(y2 + 11)}`;
-  return html`<svg class=${'tl-arrow' + (flip ? ' flip' : '')} viewBox="0 0 100 48" aria-hidden="true">
-    <path d=${shaft} class="tl-ar-o" /><path d=${head} class="tl-ar-o" /><path d=${shaft} class="tl-ar-i" /><path d=${head} class="tl-ar-i" />
-  </svg>`;
+// a vine growing out of the line to each moment, like a pothos: a tapering stem that dips and lifts,
+// a couple of heart-shaped leaves, and a curled tendril at the tip. its outline merges with the line's.
+const LEAF = 'M0 0 C-4.5 -9 4 -16.5 13 -14.5 C21.5 -12.5 29 -4.5 34 1.5 C27 5.5 20.5 13.5 11.5 13 C3 12.5 -3.8 7 0 0 Z';
+function vine(x0, y0, x1, y1, w0, seed, leaves) {
+  const r = rng(seed), dir = x1 > x0 ? 1 : -1, L = Math.abs(x1 - x0);
+  const c1 = [x0 + dir * L * 0.3, y0 + 18 + r() * 26], c2 = [x0 + dir * L * 0.66, y1 - 26 - r() * 22];
+  const P = (t) => { const u = 1 - t; return [u * u * u * x0 + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * y1]; };
+  const tan = (t) => { const a = P(Math.max(0, t - 0.01)), b = P(Math.min(1, t + 0.01)); const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  const A = [], B = [], N = 20;
+  for (let k = 0; k <= N; k++) { const t = k / N, p = P(t), [dx, dy] = tan(t), w = w0 * Math.pow(1 - t, 0.85) + 1.4; A.push([p[0] - dy * w, p[1] + dx * w]); B.push([p[0] + dy * w, p[1] - dx * w]); }
+  const run = (pts) => { let d = ''; for (let k = 1; k < pts.length - 1; k++) d += ` Q${f1(pts[k][0])} ${f1(pts[k][1])} ${f1((pts[k][0] + pts[k + 1][0]) / 2)} ${f1((pts[k][1] + pts[k + 1][1]) / 2)}`; const e = pts[pts.length - 1]; return d + ` L${f1(e[0])} ${f1(e[1])}`; };
+  const stem = `M${f1(A[0][0])} ${f1(A[0][1])}` + run(A) + ` L${f1(B[N][0])} ${f1(B[N][1])}` + run(B.slice().reverse()) + ' Z';
+  // the tendril: a little spiral off the tip, winding up or down
+  const [tx, ty] = tan(1), a0 = Math.atan2(ty, tx), turn = (r() < 0.5 ? 1 : -1) * dir, R0 = (L < 60 ? 5 : 9) + r() * 5;
+  let curl = `M${f1(x1)} ${f1(y1)}`;
+  for (let k = 1; k <= 22; k++) { const f = k / 22, ang = a0 + turn * f * Math.PI * 1.9, rad = R0 * (1 - f * 0.78); const cx = x1 + Math.cos(a0 + turn * Math.PI / 2) * R0, cy = y1 + Math.sin(a0 + turn * Math.PI / 2) * R0; curl += ` L${f1(cx + Math.cos(ang - turn * Math.PI / 2) * rad)} ${f1(cy + Math.sin(ang - turn * Math.PI / 2) * rad)}`; }
+  // a second, smaller tendril partway along, sometimes
+  const tails = [curl];
+  if (r() < 0.6) { const t = 0.45 + r() * 0.2, p = P(t), [dx, dy] = tan(t), s = r() < 0.5 ? 1 : -1, nx = -dy * s, ny = dx * s; let d = `M${f1(p[0])} ${f1(p[1])} Q${f1(p[0] + nx * 10 + dx * 6)} ${f1(p[1] + ny * 10 + dy * 6)} ${f1(p[0] + nx * 14 + dx * 14)} ${f1(p[1] + ny * 12 + dy * 14)}`; const ex = p[0] + nx * 14 + dx * 14, ey = p[1] + ny * 12 + dy * 14; d += ` q${f1(nx * 5 + dx * 4)} ${f1(ny * 5 + dy * 4)} ${f1(dx * 2 - nx * 1)} ${f1(dy * 2 - ny * 1)}`; tails.push(d); }
+  const lv = [];
+  for (let k = 0; k < leaves; k++) {
+    const t = leaves === 1 ? 0.5 : 0.2 + k * (0.62 / Math.max(1, leaves - 1)) + r() * 0.06, p = P(t), [dx, dy] = tan(t), side = k % 2 ? 1 : -1;
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI + side * (38 + r() * 26), sc = (leaves === 1 ? 0.72 : 1.05) + r() * 0.4;
+    lv.push(`translate(${f1(p[0])} ${f1(p[1])}) rotate(${f1(ang)}) scale(${sc.toFixed(2)})`);
+  }
+  return { stem, tails, lv };
 }
 const POSTIT = ['#F3E3A0', '#F2C9D4', '#CFE6CF', '#FBF3DC', '#D9E4F2'];
 function TlCard({ c, seed }) {
@@ -613,22 +631,43 @@ function TlCard({ c, seed }) {
 }
 class Timeline extends Component {
   componentDidMount() {
-    const rows = this.base.querySelector('.tl-rows');
-    const measure = () => { const h = rows.offsetHeight, phone = window.innerWidth <= 760; if (h !== this.state.h || phone !== this.state.phone) this.setState({ h, phone }); };
+    const sec = this.base, rows = sec.querySelector('.tl-rows');
+    const measure = () => {
+      const S = sec.getBoundingClientRect(), phone = window.innerWidth <= 760;
+      const marks = [...sec.querySelectorAll('.tl-row')].map((row) => {
+        const w = row.querySelector('.tl-when') || row.querySelector('.tl-title');
+        if (!w) return null;
+        const R = w.getBoundingClientRect(), left = row.classList.contains('tl-l') && !phone;
+        return { y: Math.round(R.top - S.top + Math.min(R.height, 70) * 0.5), x: Math.round(left ? R.right - S.left + 16 : R.left - S.left - 16) };
+      });
+      const st = { w: Math.round(S.width), h: Math.round(S.height), phone, marks };
+      if (JSON.stringify(st) !== JSON.stringify(this.lastM)) { this.lastM = st; this.setState(st); }
+    };
     measure();
-    if (window.ResizeObserver) { this.ro = new ResizeObserver(measure); this.ro.observe(rows); } else window.addEventListener('resize', measure);
+    this.m = measure;
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(measure); this.ro.observe(rows); this.ro.observe(sec); } else window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }
   componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
-  render({ b }, { h = 0, phone = false }) {
+  render({ b }, { w = 0, h = 0, phone = false, marks = [] }) {
     const entries = (b.entries || []).filter((e) => e && (e.title || e.when));
     if (!entries.length) return null;
-    const W = phone ? 44 : 96, hw = phone ? 11 : 24, H = h + (phone ? 40 : 90);
-    const rib = h ? ribbon(H, W / 2, hw, 7) : null;
+    const top = phone ? 26 : 40, hw = phone ? 11 : 24, cx = phone ? 30 : w / 2;
+    const rib = h ? ribbon(h - top * 2, cx, hw, 7) : null;
     const dots = rib ? specks(rib.mid, phone ? 46 : 20, 11) : [];
+    const vines = rib ? marks.map((m, n) => m && vine(cx, m.y + (phone ? 6 : 16), m.x, m.y, phone ? 6.5 : 13, n * 31 + 5, phone ? 1 : 3)).filter(Boolean) : [];
     return html`<section class="w-full tline" aria-label=${b.label || 'timeline'}>
-      ${rib ? html`<svg class="tl-line" width=${W} height=${H} viewBox=${'0 0 ' + W + ' ' + H} aria-hidden="true">
-        <path d=${rib.d} class="tl-rib" />
-        ${dots.map((p) => html`<path d=${SPECK} fill=${p.c} transform=${`translate(${f1(p.x)} ${f1(p.y)}) rotate(${f1(p.a)}) scale(${p.s.toFixed(2)})`} />`)}
+      ${rib ? html`<svg class="tl-line" width=${w} height=${h} viewBox=${'0 0 ' + w + ' ' + h} aria-hidden="true">
+        <g class="tl-out">
+          <path d=${rib.d} transform=${'translate(0 ' + top + ')'} />
+          ${vines.map((v) => html`<path d=${v.stem} />${v.lv.map((t) => html`<path d=${LEAF} transform=${t} />`)}${v.tails.map((d) => html`<path class="tl-tail" d=${d} />`)}`)}
+        </g>
+        <g class="tl-in">
+          <path d=${rib.d} transform=${'translate(0 ' + top + ')'} />
+          ${vines.map((v) => html`<path d=${v.stem} />${v.lv.map((t) => html`<path d=${LEAF} transform=${t} />`)}${v.tails.map((d) => html`<path class="tl-tail" d=${d} />`)}`)}
+        </g>
+        <g transform=${'translate(0 ' + top + ')'}>${dots.map((p) => html`<path d=${SPECK} fill=${p.c} transform=${`translate(${f1(p.x)} ${f1(p.y)}) rotate(${f1(p.a)}) scale(${p.s.toFixed(2)})`} />`)}</g>
+        <g class="tl-ribs">${vines.map((v) => v.lv.map((t) => html`<path d="M1.5 0.2 Q15 -1.2 31.5 1.4" transform=${t} />`))}</g>
       </svg>` : null}
       <ol class="tl-rows">
         ${entries.map((e, n) => {
@@ -636,7 +675,6 @@ class Timeline extends Component {
           const cards = (e.cards || []).filter(Boolean);
           return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r')}>
             <div class="tl-head">
-              <${TlArrow} seed=${n * 31 + 5} flip=${!left || phone} />
               ${e.when ? html`<p class="tl-when">${e.when}</p>` : null}
               ${e.title ? html`<h3 class="tl-title">${e.title}</h3>` : null}
               ${e.text ? html`<p class="tl-text">${e.text}</p>` : null}
@@ -850,7 +888,7 @@ class Work extends Component {
             ${work.details ? html`<p class="wk-meta">${work.details.replace(/\s+[-\u2013|]\s+/g, ' \u00b7 ')}</p>` : null}
             ${work.line ? html`<p class="wk-line">${work.line}</p>` : null}
           </div>
-          ${work.coverVideo ? html`<video class="wk-cover wk-vid above" src=${work.coverVideo} poster=${work.cover || ''} autoplay muted loop playsinline preload="auto" aria-hidden="true" style=${'--tilt: ' + TILT + 'deg'}></video>` : hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
+          ${work.coverVideo ? html`<video ref=${quietPlay} class="wk-cover wk-vid above" src=${work.coverVideo} poster=${work.coverPoster || ''} autoplay muted loop playsinline preload="auto" aria-hidden="true" style=${'--tilt: ' + TILT + 'deg'}></video>` : hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
         </section>`;
           const tagsEl = html`${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>`;
           const groups = scenes(work.blocks || []);

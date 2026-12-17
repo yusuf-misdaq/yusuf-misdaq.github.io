@@ -21,6 +21,7 @@ function videoSource(url) {
   return null;
 }
 
+const TOUCH = (() => { try { return matchMedia('(hover: none) and (pointer: coarse)').matches; } catch (e) { return false; } })();
 class Video extends Component {
   render({ b }) {
     const src = videoSource(b.url);
@@ -30,8 +31,10 @@ class Video extends Component {
       ${b.format ? html`<p class="vformat">${b.format}</p>` : null}
       <div class="vid">
         ${!src ? html`<div class="lapis" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><${Flecks} list=${cachedFlecks('vidph', 1.6)} /><span class="play above" style="opacity: .6"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg></span></div>`
-        : this.state.on
-          ? html`<iframe src=${src.embed} title=${b.caption || 'video'} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+        : this.state.on || TOUCH
+          // phones won't let a press on our own poster start the player inside the frame (it would need a second press),
+          // so on phones the player itself is shown straight away and one press on it plays
+          ? html`<iframe src=${TOUCH && !this.state.on ? src.embed.replace(/([?&])autoplay=1&?/, '$1').replace(/[?&]$/, '') : src.embed} title=${b.caption || 'video'} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
           : b.look === 'lapis'
             ? html`<button type="button" class="vlapis lapis" aria-label=${'play video' + (b.label ? ': ' + b.label : b.caption ? ': ' + b.caption : '')} onClick=${() => this.setState({ on: true })}>
                 <${Flecks} list=${cachedFlecks('vid' + b.url, 1.6)} />
@@ -43,7 +46,6 @@ class Video extends Component {
               <span class="play"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E" stroke="#D6B25E" stroke-width="1" stroke-linejoin="round"></path></svg></span>
             </button>`}
       </div>
-      ${this.state.on && src && src.watch ? html`<p class="vwatch"><a href=${src.watch} target="_blank" rel="noopener">not playing? watch it on youtube ↗</a></p>` : null}
       <${Cap} text=${b.caption} />
     </figure>`;
   }

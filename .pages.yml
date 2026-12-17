@@ -356,6 +356,7 @@ content:
             label: Photos that crossfade (holds still under the mouse)
             fields:
               - { name: images, label: Photos, type: image, list: true, options: { path: media/images } }
+              - { name: arrows, label: "Blue arrows instead of changing by itself", type: boolean }
               - { name: seconds, label: "Seconds per photo (default 5)", type: number }
               - { name: caption, label: "Caption (optional)", type: string }
               - { name: tight, label: Sit closer to the block above, type: boolean }

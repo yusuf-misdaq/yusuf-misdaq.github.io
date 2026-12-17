@@ -102,7 +102,10 @@ class Deck extends Component {
 
 // photos that crossfade one into the next on the page; they hold still while the mouse is over them
 class Slides extends Component {
+  // with "arrows" set, the photos change only when a visitor presses the blue arrows (or the arrow keys);
+  // otherwise they crossfade on their own and hold still while the mouse is over them
   componentDidMount() {
+    if (this.props.b.arrows) return;
     let still = false;
     try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     const ms = Math.max(2, +this.props.b.seconds || 5) * 1000;
@@ -110,13 +113,19 @@ class Slides extends Component {
   }
   componentWillUnmount() { clearInterval(this.t); }
   list() { return (this.props.b.images || []).map((x) => (x && typeof x === 'object') ? x.image : x).filter(Boolean); }
+  go(d) { const n = this.list().length; this.setState({ i: (((this.state.i || 0) + d) % n + n) % n }); }
   // the frame takes the shape of the widest photo, so a taller photo never leaves a gap above and below the others
   seen(ev) { const im = ev.target, r = im.naturalWidth / im.naturalHeight; if (r && r > (this.state.ar || 0)) this.setState({ ar: r }); }
   render({ b }, { i = 0, ar }) {
     const list = this.list();
     if (!list.length) return null;
-    return html`<figure class=${'w-text slides' + (b.tight ? ' tight' : '')} onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }}>
+    const arrows = !!b.arrows && list.length > 1;
+    const key = (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); this.go(1); } };
+    return html`<figure class=${'w-text slides' + (arrows ? ' arrows' : '') + (b.tight ? ' tight' : '')} onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }} onKeyDown=${arrows ? key : null} aria-roledescription=${arrows ? 'carousel' : null}>
       <div class="sl-stack" style=${ar ? 'aspect-ratio: ' + ar.toFixed(4) : ''}>${list.map((src, k) => html`<img class=${k === i ? 'on' : ''} src=${src} alt=${k === i ? (b.alt || '') : ''} onLoad=${(e) => this.seen(e)} />`)}</div>
+      ${arrows ? html`<button type="button" class="sl-arr sl-prev" aria-label="previous photo" onClick=${() => this.go(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" /></svg></button>
+        <button type="button" class="sl-arr sl-next" aria-label="next photo" onClick=${() => this.go(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20" /></svg></button>
+        <p class="sl-count" aria-live="polite">${i + 1} / ${list.length}</p>` : null}
       <${Cap} text=${b.caption} />
     </figure>`;
   }

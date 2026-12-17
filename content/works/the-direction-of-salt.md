@@ -14,8 +14,8 @@ blocks:
   - media/images/the-direction-of-salt-1.webp
   - media/images/the-direction-of-salt-2.webp
   - media/images/the-direction-of-salt-3.webp
-  seconds: 4
   tight: true
+  arrows: true
 - type: text
   tight: true
   body: <h3>More:</h3><p>Hand-made clay slab, white-washed then painted; inspired by traditional Islamic design. This piece can be used as a decorative indication for the direction of prayer (“qibla”) — or for any other direction/location one sees fit to point towards in a reverent way.</p>

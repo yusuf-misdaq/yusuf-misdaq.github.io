@@ -135,6 +135,15 @@ figure{margin-top:0;margin-bottom:0}
 .sl-stack{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);min-height:0;overflow:hidden}
 .sl-stack img{grid-area:1/1;width:100%;height:100%;max-height:80vh;object-fit:contain;opacity:0;transition:opacity 1.4s ease;align-self:center}
 .sl-stack img.on{opacity:1}
+.slides.arrows{position:relative}
+.slides.arrows .sl-stack img{transition:opacity .45s ease}
+.sl-arr{position:absolute;top:calc(50% - 26px);width:48px;height:48px;border-radius:50%;border:0;background:#2E4A8C;color:#F4EBD6;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(14,20,48,.3);padding:0;z-index:2}
+.sl-arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.sl-arr:hover{background:#1E2B55}
+.sl-arr:focus-visible{outline:3px solid #E3C47E;outline-offset:2px}
+.sl-prev{left:10px}.sl-next{right:10px}
+.sl-count{margin:10px 0 0;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;color:#7A5A1E}
+@media (min-width:1000px){.sl-prev{left:-64px}.sl-next{right:-64px}}
 .prose .tc{text-transform:none;font-size:32px;margin-top:0}
 .dropcap > p:first-of-type::first-letter{font-style:normal;float:left;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:5.2em;line-height:.8;margin:.06em .1em 0 -.02em;color:var(--ink)}
 

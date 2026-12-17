@@ -11,6 +11,14 @@ so the CMS entry pointing at it keeps working. Run by .github/workflows/shrink.y
 """
 import io, os, sys
 from PIL import Image, ImageOps
+for _mod in ('pillow_jxl', 'pillow_heif'):   # open JPEG XL and iPhone HEIC files too, if those readers are installed
+    try:
+        m = __import__(_mod)
+        if _mod == 'pillow_heif':
+            m.register_heif_opener()
+    except Exception:
+        pass
+REAL = {'.jpg': 'JPEG', '.jpeg': 'JPEG', '.png': 'PNG', '.webp': 'WEBP'}
 
 MAX_SIDE, MAX_BYTES = 1800, 450_000
 
@@ -64,10 +72,13 @@ def tidy(path):
     before = os.path.getsize(path)
     raw = open(path, 'rb').read()
     im = Image.open(io.BytesIO(raw))
+    # a file from the web can be another format in disguise (e.g. JPEG XL named .jpg) that most browsers can't show:
+    # re-save it as what its name says
+    disguised = (im.format or '').upper() != REAL[ext]
     turned = (im.getexif().get(0x0112, 1) or 1) != 1
     im, recoloured = to_srgb(im)
     big = before > MAX_BYTES or max(im.size) > MAX_SIDE
-    if ext in ('.jpg', '.jpeg') and not (big or turned or recoloured):
+    if ext in ('.jpg', '.jpeg') and not (big or turned or recoloured or disguised):
         clean = strip_jpeg(raw)                 # data off, picture untouched
         if clean and len(clean) < before:
             open(path, 'wb').write(clean)
@@ -87,7 +98,7 @@ def tidy(path):
             im = im.convert('RGB')
         im.save(buf, 'PNG', optimize=True)
     data = buf.getvalue()
-    meta = any(k in im.info for k in ('exif', 'xmp', 'XML:com.adobe.xmp', 'comment', 'icc_profile')) or recoloured or turned
+    meta = any(k in im.info for k in ('exif', 'xmp', 'XML:com.adobe.xmp', 'comment', 'icc_profile')) or recoloured or turned or disguised
     if len(data) < before or meta or big:
         open(path, 'wb').write(data)
         print(f'{path}: {before // 1024} KB -> {len(data) // 1024} KB, {im.size[0]}x{im.size[1]}, data removed')

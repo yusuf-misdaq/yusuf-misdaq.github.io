@@ -23,6 +23,10 @@ def slug(s):
 
 def cut(path, name, session, trim=0):
     import numpy as np, cv2
+    try:
+        import pillow_jxl  # noqa: F401  (JPEG XL in disguise)
+    except Exception:
+        pass
     from PIL import Image
     from rembg import remove
     im = Image.open(path).convert('RGB')

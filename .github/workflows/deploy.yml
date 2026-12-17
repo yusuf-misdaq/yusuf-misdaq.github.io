@@ -41,7 +41,7 @@ jobs:
           key: cutouts-${{ hashFiles('content/inspirations.json', 'tools/cutout.py') }}
           restore-keys: cutouts-
       - if: steps.cut.outputs.need == 'true'
-        run: pip install "rembg[cpu]==2.0.93" opencv-python-headless && python tools/cutout.py
+        run: pip install "rembg[cpu]==2.0.93" opencv-python-headless pillow-jxl-plugin && python tools/cutout.py
         continue-on-error: true
       - run: rm -rf node_modules
       - uses: actions/configure-pages@v5

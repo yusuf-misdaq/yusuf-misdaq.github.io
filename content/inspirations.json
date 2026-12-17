@@ -1,28 +1,7 @@
 {
   "items": [
     {
-      "name": "leo tolstoy",
-      "size": "medium",
-      "hidden": false
-    },
-    {
-      "name": "hermann hesse",
-      "size": "medium",
-      "hidden": false
-    },
-    {
-      "name": "nusrat fateh ali khan",
-      "size": "large",
-      "hidden": false
-    },
-    {
-      "name": "ishmael butler",
-      "size": "medium",
-      "hidden": false
-    },
-    {
-      "name": "Ryuichi Sakamoto",
-      "size": "small",
+      "name": "Rakim",
       "hidden": false
     },
     {
@@ -31,8 +10,381 @@
       "hidden": false
     },
     {
+      "name": "Andrei Tarkovsky",
+      "hidden": false
+    },
+    {
+      "name": "Michael Jackson",
+      "hidden": false
+    },
+    {
+      "name": "Mike Tyson",
+      "hidden": false
+    },
+    {
+      "name": "Anthony Burgess",
+      "hidden": false
+    },
+    {
+      "name": "W. B. Yeats",
+      "hidden": false
+    },
+    {
       "name": "Nina Simone",
       "size": "small",
+      "hidden": false
+    },
+    {
+      "name": "Akira Kurosawa",
+      "hidden": false
+    },
+    {
+      "name": "Bob Marley",
+      "hidden": false
+    },
+    {
+      "name": "Leo Tolstoy",
+      "size": "medium",
+      "hidden": false
+    },
+    {
+      "name": "Sun Ra",
+      "hidden": false
+    },
+    {
+      "name": "Nusrat Fateh Ali Khan",
+      "size": "large",
+      "hidden": false
+    },
+    {
+      "name": "Fyodor Dostoyevsky",
+      "hidden": false
+    },
+    {
+      "name": "Don Cherry",
+      "hidden": false
+    },
+    {
+      "name": "Henry Ossawa Tanner",
+      "hidden": false
+    },
+    {
+      "name": "Freddie Mercury",
+      "hidden": false
+    },
+    {
+      "name": "Bob Dylan",
+      "hidden": false
+    },
+    {
+      "name": "W. Somerset Maugham",
+      "hidden": false
+    },
+    {
+      "name": "Joni Mitchell",
+      "hidden": false
+    },
+    {
+      "name": "Eric Burdon",
+      "hidden": false
+    },
+    {
+      "name": "George Harrison",
+      "hidden": false
+    },
+    {
+      "name": "Hermann Hesse",
+      "size": "medium",
+      "hidden": false
+    },
+    {
+      "name": "David Lynch",
+      "hidden": false
+    },
+    {
+      "name": "Ernest Hemingway",
+      "hidden": false
+    },
+    {
+      "name": "John Keats",
+      "hidden": false
+    },
+    {
+      "name": "William Carlos Williams",
+      "hidden": false
+    },
+    {
+      "name": "Daniel Abdal-Hayy Moore",
+      "hidden": false
+    },
+    {
+      "name": "Tarjei Vesaas",
+      "hidden": false
+    },
+    {
+      "name": "Kurt Vonnegut",
+      "hidden": false
+    },
+    {
+      "name": "John Coltrane",
+      "hidden": false
+    },
+    {
+      "name": "Pharoah Sanders",
+      "hidden": false
+    },
+    {
+      "name": "Prince",
+      "hidden": false
+    },
+    {
+      "name": "Paul Gauguin",
+      "hidden": false
+    },
+    {
+      "name": "Mos Def",
+      "hidden": false
+    },
+    {
+      "name": "Ishmael Butler",
+      "size": "medium",
+      "hidden": false
+    },
+    {
+      "name": "Liam Gallagher",
+      "hidden": false
+    },
+    {
+      "name": "Jim Morrison",
+      "hidden": false
+    },
+    {
+      "name": "Luciano Pavarotti",
+      "hidden": false
+    },
+    {
+      "name": "Emily Dickinson",
+      "hidden": false
+    },
+    {
+      "name": "Russell Jones aka ODB",
+      "hidden": false
+    },
+    {
+      "name": "Henri Matisse",
+      "hidden": false
+    },
+    {
+      "name": "Ryuichi Sakamoto",
+      "size": "small",
+      "hidden": false
+    },
+    {
+      "name": "Muslimgauze",
+      "hidden": false
+    },
+    {
+      "name": "RZA",
+      "hidden": false
+    },
+    {
+      "name": "Kate Bush",
+      "hidden": false
+    },
+    {
+      "name": "Pablo Picasso",
+      "hidden": false
+    },
+    {
+      "name": "Donovan",
+      "hidden": false
+    },
+    {
+      "name": "Søren Kierkegaard",
+      "hidden": false
+    },
+    {
+      "name": "Julia Kristeva",
+      "hidden": false
+    },
+    {
+      "name": "Octavio Paz",
+      "hidden": false
+    },
+    {
+      "name": "Cody ChesnuTT",
+      "hidden": false
+    },
+    {
+      "name": "Melle Mel",
+      "hidden": false
+    },
+    {
+      "name": "Socrates",
+      "hidden": false
+    },
+    {
+      "name": "Marvin Gaye",
+      "hidden": false
+    },
+    {
+      "name": "Marlon Brando",
+      "hidden": false
+    },
+    {
+      "name": "James Brown",
+      "hidden": false
+    },
+    {
+      "name": "Suzi Gablik",
+      "hidden": false
+    },
+    {
+      "name": "Aldous Huxley",
+      "hidden": false
+    },
+    {
+      "name": "Harold Pinter",
+      "hidden": false
+    },
+    {
+      "name": "Tennessee Williams",
+      "hidden": false
+    },
+    {
+      "name": "The Beatles",
+      "hidden": false
+    },
+    {
+      "name": "Rabindranath Tagore",
+      "hidden": false
+    },
+    {
+      "name": "William Shakespeare",
+      "hidden": false
+    },
+    {
+      "name": "William Blake",
+      "hidden": false
+    },
+    {
+      "name": "Terrence Malick",
+      "hidden": false
+    },
+    {
+      "name": "Brian Eno",
+      "hidden": false
+    },
+    {
+      "name": "Albert Camus",
+      "hidden": false
+    },
+    {
+      "name": "Wu-Tang Clan",
+      "hidden": false
+    },
+    {
+      "name": "David Axelrod",
+      "hidden": false
+    },
+    {
+      "name": "DJ Shadow",
+      "hidden": false
+    },
+    {
+      "name": "Bill Laswell",
+      "hidden": false
+    },
+    {
+      "name": "Elizabeth Fraser",
+      "hidden": false
+    },
+    {
+      "name": "Cocteau Twins",
+      "hidden": false
+    },
+    {
+      "name": "Harold Budd",
+      "hidden": false
+    },
+    {
+      "name": "Glenn Gould",
+      "hidden": false
+    },
+    {
+      "name": "Sensational",
+      "hidden": false
+    },
+    {
+      "name": "Syd Barrett",
+      "hidden": false
+    },
+    {
+      "name": "Ben Okri",
+      "hidden": false
+    },
+    {
+      "name": "Boards of Canada",
+      "hidden": false
+    },
+    {
+      "name": "2Pac",
+      "hidden": false
+    },
+    {
+      "name": "The Notorious B.I.G.",
+      "hidden": false
+    },
+    {
+      "name": "OutKast",
+      "hidden": false
+    },
+    {
+      "name": "Takeshi Kitano",
+      "hidden": false
+    },
+    {
+      "name": "Silvio Rodríguez",
+      "hidden": false
+    },
+    {
+      "name": "Radiohead",
+      "hidden": false
+    },
+    {
+      "name": "Jon Pertwee",
+      "hidden": false
+    },
+    {
+      "name": "Tom Baker",
+      "hidden": false
+    },
+    {
+      "name": "William Shatner",
+      "hidden": false
+    },
+    {
+      "name": "Leonard Nimoy",
+      "hidden": false
+    },
+    {
+      "name": "Charlie Chaplin",
+      "hidden": false
+    },
+    {
+      "name": "Groucho Marx",
+      "hidden": false
+    },
+    {
+      "name": "Chico Marx",
+      "hidden": false
+    },
+    {
+      "name": "Harpo Marx",
+      "hidden": false
+    },
+    {
+      "name": "Stanley Kubrick",
       "hidden": false
     }
   ]

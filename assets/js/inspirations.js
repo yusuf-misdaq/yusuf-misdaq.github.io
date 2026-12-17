@@ -120,15 +120,25 @@ class Component extends DCLogic {
     if (!this._pos) {
       const R = (a, b) => a + Math.random() * (b - a);
       const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-      const centre = shuffle([[820, 380], [1220, 300], [980, 760], [1420, 700], [700, 820], [1600, 420]]);
-      const outer = [];
-      for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 4; gy++) outer.push([120 + gx * 410, 80 + gy * 400]);
-      const slots = centre.concat(shuffle(outer));
       const W = { small: 300, medium: 340, large: 440 };
       const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && (p.name || '').trim());
-      this._pos = list.map((p, k) => { const sl = slots[k % slots.length]; return {
-        x: Math.round(sl[0] + R(-60, 60)), y: Math.round(sl[1] + R(-50, 50)), r: R(-7, 7).toFixed(1), z: k + 1,
-        w: p.image ? (W[p.size] || 340) : null, image: p.image || '', name: (p.name || '').trim(), big: p.size === 'large' ? ' big' : p.size === 'small' ? ' sm' : '',
+      // a loose grid over the whole wall, enough cells for everyone; pictures take the cells nearest the opening view
+      const cols = 7, rows = Math.max(4, Math.ceil(list.length / cols)), cw = 2400 / cols, ch = 1560 / rows;
+      const cells = [];
+      for (let gx = 0; gx < cols; gx++) for (let gy = 0; gy < rows; gy++) cells.push([90 + gx * cw + R(0, cw * 0.25), 60 + gy * ch + R(0, ch * 0.3)]);
+      shuffle(cells);
+      const near = (c) => Math.hypot(c[0] - 1180, c[1] - 600);
+      const order = list.map((p, k) => k).sort((a, b) => (list[b].image ? 1 : 0) - (list[a].image ? 1 : 0));
+      const byNear = cells.slice().sort((a, b) => near(a) - near(b));
+      const slots = [];
+      let pi = 0;
+      order.forEach((k) => { slots[k] = list[k].image ? byNear[pi++] : null; });
+      const rest = cells.filter((c) => !slots.includes(c));
+      order.forEach((k) => { if (!slots[k]) slots[k] = rest.shift() || [R(100, 2300), R(80, 1500)]; });
+      const SZ = [' sm', '', '', ' big'];
+      this._pos = list.map((p, k) => { const sl = slots[k]; return {
+        x: Math.round(sl[0]), y: Math.round(sl[1]), r: (p.image ? R(-7, 7) : R(-4, 4)).toFixed(1), z: k + 1,
+        w: p.image ? (W[p.size] || 340) : null, image: p.image || '', name: (p.name || '').trim(), big: p.size === 'large' ? ' big' : p.size === 'small' ? ' sm' : p.size === 'medium' ? '' : SZ[Math.floor(Math.random() * SZ.length)],
         aria: (p.name || '').trim() }; });
       this._ox = -560; this._oy = -220;
     }

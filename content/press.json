@@ -2,18 +2,6 @@
   "items": [
     {
       "group": "poetry",
-      "hero": true,
-      "by": "Leeza Ahmady",
-      "role": "Independent Curator, Director of Asia Contemporary Art Week, New York City",
-      "short": "This writer is the kind of artist that generations will go on reading…",
-      "text": "",
-      "stamp": "",
-      "stampStyle": "",
-      "stampPlace": "",
-      "logo": ""
-    },
-    {
-      "group": "poetry",
       "by": "Khaled Hosseini",
       "role": "Author of The Kite Runner and A Thousand Splendid Suns",
       "short": "This is lovely, moving work, with a sense of mystery, and the possibility of unexpected discovery, forever at hand.",
@@ -22,7 +10,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": true,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 2,
+      "stampInk": ""
     },
     {
       "group": "poetry",
@@ -34,7 +24,9 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "logo": "media/images/press-hungry-hyaena.webp"
+      "logo": "media/images/press-hungry-hyaena.webp",
+      "heroOrder": 3,
+      "stampInk": ""
     },
     {
       "group": "poetry",
@@ -46,7 +38,9 @@
       "stampStyle": "ring",
       "stampPlace": "Brooklyn, NY",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": "burgundy"
     },
     {
       "group": "poetry",
@@ -58,7 +52,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "poetry",
@@ -70,7 +66,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -82,7 +80,9 @@
       "stamp": "",
       "stampStyle": "",
       "stampPlace": "",
-      "logo": ""
+      "logo": "",
+      "heroOrder": 4,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -94,7 +94,9 @@
       "stampStyle": "box",
       "stampPlace": "London",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -106,7 +108,9 @@
       "stampStyle": "ring",
       "stampPlace": "UK",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -118,7 +122,9 @@
       "stampStyle": "box",
       "stampPlace": "Online",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -130,7 +136,9 @@
       "stampStyle": "seal",
       "stampPlace": "London",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -142,7 +150,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "music",
@@ -154,7 +164,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "fiction",
@@ -166,7 +178,9 @@
       "stampStyle": "ring",
       "stampPlace": "London",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "fiction",
@@ -178,7 +192,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "fiction",
@@ -190,7 +206,9 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
     },
     {
       "group": "fiction",
@@ -202,7 +220,23 @@
       "stampStyle": "",
       "stampPlace": "",
       "hero": false,
-      "logo": ""
+      "logo": "",
+      "heroOrder": 0,
+      "stampInk": ""
+    },
+    {
+      "group": "poetry",
+      "hero": true,
+      "by": "Leeza Ahmady",
+      "role": "Independent Curator, Director of Asia Contemporary Art Week, New York City",
+      "short": "This writer is the kind of artist that generations will go on reading…",
+      "text": "",
+      "stamp": "",
+      "stampStyle": "",
+      "stampPlace": "",
+      "logo": "",
+      "heroOrder": 1,
+      "stampInk": ""
     }
   ]
 }

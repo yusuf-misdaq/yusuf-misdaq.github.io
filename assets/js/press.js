@@ -10,11 +10,12 @@ const TABS = ['all', 'music', 'poetry', 'fiction'];
 // a tiny wobble so every stamp sits a little differently, the same on every visit
 const tilt = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return ((h % 13) - 6) * 1.1; };
 const INKS = ['#1E2B55', '#8E2A2A', '#2E4A8C'];
-const ink = (s) => INKS[Math.abs(s.length * 7) % INKS.length];
+const NAMED = { lapis: '#1E2B55', burgundy: '#7A1F2B', blue: '#2E4A8C', red: '#8E2A2A' };
+const ink = (s, named) => NAMED[named] || INKS[Math.abs(s.length * 7) % INKS.length];
 
 // three stamp families: round postmark, boxed rubber stamp, wax-seal style
-function Stamp({ name, style, place, k }) {
-  const c = ink(name), r = tilt(name), id = 'st' + k;
+function Stamp({ name, style, place, k, inkName }) {
+  const c = ink(name, inkName), r = tilt(name), id = 'st' + k;
   const rough = html`<filter id=${id + 'f'}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed=${k + 3} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 0.85 1" /></feComponentTransfer></filter>`;
   if (style === 'box') {
     return html`<svg class="stamp box" viewBox="0 0 180 96" style=${'--rot:' + r + 'deg;color:' + c} aria-hidden="true">
@@ -54,7 +55,8 @@ class Press extends Component {
     if (!still) this.t = setInterval(() => { if (!this.hold && !document.hidden) this.setState({ hero: (this.state.hero + 1) % Math.max(1, this.heroes().length) }); }, 8000);
   }
   componentWillUnmount() { clearInterval(this.t); }
-  heroes() { return this.props.quotes.filter((q) => q.hero); }
+  // the rotating quotes, in their own order (heroOrder), whatever their place in the list below
+  heroes() { return this.props.quotes.filter((q) => q.hero).map((q, i) => [q, +q.heroOrder || 100 + i]).sort((a, b) => a[1] - b[1]).map((x) => x[0]); }
   render({ quotes }, { tab, hero, open }) {
     const H = this.heroes(), h = H[hero % Math.max(1, H.length)];
     const list = quotes.filter((q) => tab === 'all' || q.group === tab);
@@ -77,7 +79,7 @@ class Press extends Component {
             const k = q.by + '|' + q.short, more = q.text && q.text.trim() && q.text.trim() !== q.short.trim(), isOpen = !!open[k];
             return html`<article class=${'pr-q' + (q.stamp ? ' has-stamp' : '')} key=${k}>
               ${q.logo ? html`<img class="pr-logo" src=${q.logo} alt=${q.role} loading="lazy" style=${'--rot:' + (tilt(q.by) * 0.35).toFixed(1) + 'deg'} />` : null}
-              ${q.stamp ? html`<${Stamp} name=${q.stamp} style=${q.stampStyle || 'ring'} place=${q.stampPlace || ''} k=${quotes.indexOf(q)} />` : null}
+              ${q.stamp ? html`<${Stamp} name=${q.stamp} style=${q.stampStyle || 'ring'} place=${q.stampPlace || ''} inkName=${q.stampInk} k=${quotes.indexOf(q)} />` : null}
               ${isOpen ? html`<p class="pr-full">“${q.text}”</p>` : html`<p class="pr-short"><mark>“${q.short}”</mark></p>`}
               <p class="pr-by">— ${q.by}<span>, ${q.role}</span></p>
               ${more ? html`<button type="button" class="pr-more" aria-expanded=${isOpen ? 'true' : 'false'} onClick=${() => this.setState({ open: Object.assign({}, open, { [k]: !isOpen }) })}>${isOpen ? 'up ↑' : 'keep reading'}</button>` : null}

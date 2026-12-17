@@ -128,7 +128,7 @@ class Component extends DCLogic {
       for (let gx = 0; gx < cols; gx++) for (let gy = 0; gy < rows; gy++) cells.push([90 + gx * cw + R(0, cw * 0.25), 60 + gy * ch + R(0, ch * 0.3)]);
       shuffle(cells);
       const near = (c) => Math.hypot(c[0] - 1180, c[1] - 600);
-      const order = list.map((p, k) => k).sort((a, b) => (list[b].image ? 1 : 0) - (list[a].image ? 1 : 0));
+      const order = shuffle(list.map((p, k) => k)).sort((a, b) => (list[b].image ? 1 : 0) - (list[a].image ? 1 : 0)); // a fresh order every visit, so nobody keeps the same spot
       const byNear = cells.slice().sort((a, b) => near(a) - near(b));
       const slots = [];
       let pi = 0;
@@ -137,7 +137,7 @@ class Component extends DCLogic {
       order.forEach((k) => { if (!slots[k]) slots[k] = rest.shift() || [R(100, 2300), R(80, 1500)]; });
       const SZ = [' sm', '', '', ' big'];
       this._pos = list.map((p, k) => { const sl = slots[k]; return {
-        x: Math.round(sl[0]), y: Math.round(sl[1]), r: (p.image ? R(-7, 7) : R(-4, 4)).toFixed(1), z: k + 1,
+        x: Math.round(sl[0]), y: Math.round(sl[1]), r: (p.image ? R(-7, 7) : R(-4, 4)).toFixed(1), z: p.back ? 1 : k + 10, // "keep in the background" ones sit under everyone else
         w: p.image ? (W[p.size] || 340) : null, image: p.image || '', name: (p.name || '').trim(), big: p.size === 'large' ? ' big' : p.size === 'small' ? ' sm' : p.size === 'medium' ? '' : SZ[Math.floor(Math.random() * SZ.length)],
         aria: (p.name || '').trim() }; });
       this._ox = -560; this._oy = -220;

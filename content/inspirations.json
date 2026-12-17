@@ -34,7 +34,8 @@
       "name": "Anthony Burgess",
       "image": "media/images/0000497-burgess-anthony.jpeg",
       "noCut": false,
-      "hidden": false
+      "hidden": false,
+      "back": true
     },
     {
       "name": "Ben Okri",
@@ -148,7 +149,8 @@
       "name": "Fyodor Dostoyevsky",
       "image": "media/images/fyodor-dostoyevsky-1876-jpg.webp",
       "noCut": true,
-      "hidden": false
+      "hidden": false,
+      "back": true
     },
     {
       "name": "George Harrison",
@@ -381,7 +383,8 @@
       "noCut": true,
       "trimBottom": 20,
       "size": "small",
-      "hidden": false
+      "hidden": false,
+      "back": true
     },
     {
       "name": "RZA",

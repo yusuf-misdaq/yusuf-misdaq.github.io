@@ -346,7 +346,9 @@
     },
     {
       "name": "Prince",
+      "image": "media/images/rs-26731-rectangle-jpg.webp",
       "noCut": false,
+      "size": "large",
       "hidden": false
     },
     {
@@ -385,8 +387,8 @@
       "name": "Silvio Rodríguez",
       "image": "media/images/images-2.jpeg",
       "noCut": false,
-      "hidden": false,
-      "trimBottom": 20
+      "trimBottom": 20,
+      "hidden": false
     },
     {
       "name": "Socrates",

@@ -12,7 +12,7 @@ blocks:
     url: https://archive.org/download/hindu-temple_202612/Hindu%20temple%20.m4a
     transcript: media/transcripts/sufism-in-the-temple.srt
     chapters:
-      - { time: '0:00', label: welcome }
+      - { time: '0:00', label: Shayla’s introduction }
       - { time: '5:45', label: Yusuf begins }
       - { time: '15:51', label: iron and the earth }
       - { time: '18:50', label: one string of pearls }

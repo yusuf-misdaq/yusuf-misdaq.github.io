@@ -84,6 +84,7 @@ blocks:
 - type: image
   image: media/images/astralab-talk.webp
   size: text
+  caption: Blue Lotus ceremony
 - type: quote
   style: quiet
   text: Not only is the actual space beautifully curated to be a Silk Road oasis, but Christina and Yusuf gather the most interesting and amazing people together at their lovely events.

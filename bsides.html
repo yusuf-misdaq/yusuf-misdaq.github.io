@@ -84,6 +84,17 @@ body:has(.bsp-page) #foot{display:none}
 .bsp-next:hover{background:#F4EBD6;color:#1E2B55}
 .bsp-next:focus-visible{outline:2px solid #E3C47E;outline-offset:2px}
 .bsp-about{margin:4px 0 0;max-width:40ch;font-size:19px;line-height:1.45;letter-spacing:.01em}
+/* the intro words with the polaroid wall beside them (below them on phones) */
+.bsp-story{display:flex;align-items:flex-start;gap:40px;width:100%}
+.bsp-story .bsp-about{flex:1 1 auto}
+.pola-wall{flex:0 1 auto;display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;max-width:420px;padding:8px 0 0 6px}
+/* an old polaroid: the white has gone creamy and a little yellowed at the edges, like the 1998 print */
+.pola{margin:0 -14px 6px 0;width:190px;padding:11px 11px 46px;box-sizing:border-box;border-radius:2px;
+  background:radial-gradient(ellipse at 45% 40%,#F1E8D0 0%,#EBDFC0 62%,#DDCBA2 100%);
+  box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 0 0 1px rgba(120,95,50,.18),inset 0 0 18px rgba(150,115,55,.22);
+  transform:translateY(var(--y,0)) rotate(var(--r,3deg))}
+.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:sepia(.12) saturate(.92);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+@media (max-width:760px){.bsp-story{flex-direction:column;gap:22px}.pola-wall{max-width:100%;padding-left:10px}.pola{width:150px;padding:9px 9px 36px}}
 .tapes{display:flex;flex-direction:column;gap:40px;margin:40px auto 0;max-width:980px}
 /* one tape: side a | spine | side b, in a cassette's proportions */
 .tape{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);aspect-ratio:1.59;background:var(--tape);color:#1E2B55;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden;transform:rotate(-.6deg)}

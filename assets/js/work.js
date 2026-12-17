@@ -21,6 +21,29 @@ function videoSource(url) {
   return null;
 }
 
+// a photo shown full size over the page; a click anywhere, or escape, closes it
+function openZoom(src, cap, alt) {
+  const box = document.createElement('div');
+  box.className = 'zoombox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', cap || 'photo');
+  const img = document.createElement('img');
+  img.src = src; img.alt = alt || '';
+  box.appendChild(img);
+  if (cap) { const p = document.createElement('p'); p.textContent = cap; box.appendChild(p); }
+  const x = document.createElement('button');
+  x.type = 'button'; x.className = 'zoom-x'; x.setAttribute('aria-label', 'close'); x.textContent = '×';
+  box.appendChild(x);
+  const back = document.activeElement;
+  const close = () => { box.remove(); document.removeEventListener('keydown', key); if (back && back.focus) back.focus(); };
+  const key = (e) => { if (e.key === 'Escape') close(); };
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', key);
+  document.body.appendChild(box);
+  x.focus();
+}
+
 const TOUCH = (() => { try { return matchMedia('(hover: none) and (pointer: coarse)').matches; } catch (e) { return false; } })();
 class Video extends Component {
   render({ b }) {
@@ -29,6 +52,7 @@ class Video extends Component {
     const thumb = b.poster || (src && src.thumb);
     return html`<figure class=${width(b.size, 'wide')}>
       ${b.format ? html`<p class="vformat">${b.format}</p>` : null}
+      ${b.captionTop && b.caption ? html`<p class="cap cap-top">${b.caption}</p>` : null}
       ${TOUCH && src ? html`<div class="vframe lapis"><${Flecks} list=${cachedFlecks('vframe' + b.url, 1.5)} />${b.label ? html`<p class="vframe-l above">${b.label}</p>` : null}<div class="above">
       <div class="vid">
         ${!src ? html`<div class="lapis" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><${Flecks} list=${cachedFlecks('vidph', 1.6)} /><span class="play above" style="opacity: .6"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg></span></div>`
@@ -66,7 +90,7 @@ class Video extends Component {
             </button>`}
       </div>
       `}
-      <${Cap} text=${b.caption} />
+      ${b.captionTop ? null : html`<${Cap} text=${b.caption} />`}
     </figure>`;
   }
 }
@@ -544,8 +568,10 @@ function Block({ b, i }) {
       </div>`;
     case 'image':
       if (!b.image) return null;
-      return html`<figure class=${width(b.size, 'wide') + ' img' + (b.size === 'band' ? ' band' : '') + tight}>
-        <img src=${b.image} alt=${b.alt || ''} loading="lazy" style=${'object-position: ' + (focus[b.focus] || 'center')} />
+      return html`<figure class=${width(b.size, 'wide') + ' img' + (b.size === 'band' ? ' band' : '') + (b.tilt ? ' snap' : '') + (b.zoom ? ' zoom' : '') + tight}>
+        ${b.zoom
+          ? html`<button type="button" class="zoom-btn" aria-label=${'see full size' + (b.caption ? ': ' + b.caption : '')} onClick=${() => openZoom(b.image, b.caption, b.alt)}><img src=${b.image} alt=${b.alt || ''} loading="lazy" /></button>`
+          : html`<img src=${b.image} alt=${b.alt || ''} loading="lazy" style=${'object-position: ' + (focus[b.focus] || 'center')} />`}
         <${Cap} text=${b.caption} />
       </figure>`;
     case 'poster': {

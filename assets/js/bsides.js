@@ -7,6 +7,9 @@ import { discArt, runTitle } from './bside.js';
 
 // the playlist as cassette j-cards: 7 tracks a side, 14 a tape. a new tape starts when one is full,
 // each in its own colour: pink, then pastel green, gold, creme, then more pastels
+// the polaroids beside the intro: each one set at its own angle and height, so a few together sprout like a little wall
+const TILT = [4, -5, 2.5, -2, 6, -3.5, 1.5];
+const LIFT = [0, 18, -10, 12, -4, 22, 6];
 const TAPE = ['#DDA0B4', '#B9D9B5', '#E3C47E', '#F4EBD6', '#BFD3EA', '#D2C1E6', '#F3C9A6'];
 const tapes = (list) => {
   const out = [];
@@ -42,6 +45,7 @@ class BSides extends Component {
     const list = P ? P.list() : (window.CONTENT.songs || []).filter((x) => x.file);
     const now = P ? P.now() : { i: 0, playing: false, t: 0, d: 0 };
     const cur = list[now.i] || list[0] || { title: '' };
+    const photos = (window.CONTENT['bside-photos'] || []).filter((x) => x && x.image);
     return html`<div class="bsp-page" style="--ink: #1E2B55; background: #1E2B55; min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; padding: 0 32px 28px">
       <${Header} here="b-side playa" />
       <main class="bsp">
@@ -55,7 +59,10 @@ class BSides extends Component {
             <span class="bsp-time">${fmt(now.t)} / ${now.d ? fmt(now.d) : '–:––'}</span>
             <button class="bsp-next" type="button" aria-label="next track" onClick=${() => P && P.next()}>next →</button>
           </div>
-          <p class="bsp-about">nothing official here - these are Yusuf’s b-sides, unreleased tracks, demos, sketches, half-finished songs, some live versions & collabs that close to no-one ever heard b4 - and no-one was meant to hear either, until right now. Enjoy the granular offerings / sonic scatterings and welcome to the alternative Yu-niverse where all timelines become one in sincere sound.</p>
+          <div class="bsp-story">
+            <p class="bsp-about">nothing official here - these are Yusuf’s b-sides, unreleased tracks, demos, sketches, half-finished songs, some live versions & collabs that close to no-one ever heard b4 - and no-one was meant to hear either, until right now. Enjoy the granular offerings / sonic scatterings and welcome to the alternative Yu-niverse where all timelines become one in sincere sound.</p>
+            ${photos.length ? html`<div class="pola-wall" aria-label="old photos">${photos.map((ph, n) => html`<figure class="pola" style=${'--r:' + TILT[n % TILT.length] + 'deg;--y:' + LIFT[n % LIFT.length] + 'px'}><img src=${ph.image} alt=${ph.alt || ''} loading="lazy" /></figure>`)}</div>` : null}
+          </div>
         </section>
         <div class="tapes">
           ${tapes(list).map((tape, v) => html`<section class="tape" style=${'--tape:' + TAPE[v % TAPE.length]} aria-label=${tape.name}>
@@ -82,7 +89,7 @@ class BSides extends Component {
   }
 }
 
-export const files = ['settings', 'songs'];
+export const files = ['settings', 'songs', 'bside-photos'];
 export async function mount(el) {
   await loadContent(files);
   render(html`<${BSides} />`, el);

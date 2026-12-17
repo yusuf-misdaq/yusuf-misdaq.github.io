@@ -14,6 +14,18 @@
     },
     {
       "group": "poetry",
+      "by": "Khaled Hosseini",
+      "role": "Author of The Kite Runner and A Thousand Splendid Suns",
+      "short": "This is lovely, moving work, with a sense of mystery, and the possibility of unexpected discovery, forever at hand.",
+      "text": "This is lovely, moving work, with a sense of mystery, and the possibility of unexpected discovery, forever at hand. At times open ended, elusive, and abstract, Yusuf Misdaq’s poems can also be bold, emphatic, and unafraid.",
+      "stamp": "",
+      "stampStyle": "",
+      "stampPlace": "",
+      "hero": true,
+      "logo": ""
+    },
+    {
+      "group": "poetry",
       "hero": true,
       "by": "Christopher Reiger",
       "role": "Artist & Writer for Hungry Hyaena",
@@ -23,18 +35,6 @@
       "stampStyle": "",
       "stampPlace": "",
       "logo": "media/images/press-hungry-hyaena.webp"
-    },
-    {
-      "group": "poetry",
-      "by": "Khaled Hosseini",
-      "role": "Author of The Kite Runner and A Thousand Splendid Suns",
-      "short": "This is lovely, moving work, with a sense of mystery, and the possibility of unexpected discovery, forever at hand.",
-      "text": "This is lovely, moving work, with a sense of mystery, and the possibility of unexpected discovery, forever at hand. At times open ended, elusive, and abstract, Yusuf Misdaq’s poems can also be bold, emphatic, and unafraid.",
-      "stamp": "",
-      "stampStyle": "",
-      "stampPlace": "",
-      "hero": false,
-      "logo": ""
     },
     {
       "group": "poetry",

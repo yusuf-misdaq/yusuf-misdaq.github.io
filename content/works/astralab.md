@@ -7,18 +7,21 @@ line: a los angeles activation / home for diaspora arts, spirit & independent bu
 cover: media/images/tempimagezgigtx.jpg
 hidden: false
 blocks:
-- type: scene
-  video: media/video/astralab-arch-window.mp4
-  image: media/images/astralab-arch-window.jpg
 - type: quote
   style: poster
   text: Christina and Yusuf are two beautiful souls that have put such effort into Astralab. There’s nothing like it in LA.
   by: Lila @lilyeagla
   byLink: https://www.instagram.com/lilyeagla/
+- type: image
+  image: media/images/astralab-summer-solstice.webp
+  size: text
+  caption: Summer Solstice Gathering
+  alt: A meditation circle at Astralab
 - type: quote
   style: poster
   text: Astralab made me feel more welcome in one night than my family of origin has made me feel in an entire lifetime.
   by: david
+  beside: true
 - type: quote
   style: quiet
   text: Astralab is a pillar in the community and a beacon for hope in times of confusion and conflict.
@@ -27,6 +30,27 @@ blocks:
   style: quiet
   text: The owners, Yusuf and Christina, are some of the kindest and most wholesome people I’ve ever met.
   by: Thasneem Syed
+- type: poster
+  text: 2,261 people signed the petition to keep Astralab open
+  colour: lapis
+  size: medium
+  width: wide
+  by: the petition on change.org
+- type: links
+  items:
+  - label: see the petition
+    url: https://www.change.org/p/astralab-la
+  tight: true
+- type: quote
+  style: quiet
+  text: If you’re seeking community, unique events, and eastern hospitality, this is the place… The care that everyone puts into this space is so visible to anyone who walks through Astralab’s doors for the first time. It’s truly a sanctuary.
+  by: Sahar, Google review
+- type: image
+  image: media/images/astralab-cafe-menu.webp
+  size: text
+  caption: ''
+  alt: 'Yusuf holding the Astralab café menu: Afghan Latté, Crystal Chai, Botanic Sharbat'
+  beside: true
 - type: quote
   style: poster
   text: Astralab is a space where love greets you from all walks of life.
@@ -35,8 +59,20 @@ blocks:
   style: quiet
   text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
   by: Samera
-- type: scene
-  image: media/images/eternal-poetry-astralab-1.jpg
+- type: quote
+  style: poster
+  text: A beautiful space where the most exciting events in LA are happening!
+  by: Ramiz, Google review
+- type: image
+  image: media/images/astralab-silk-road-bazaar.webp
+  size: text
+  caption: Silk Road Revival Bazaar
+  alt: Rugs, brass tables and stalls in the courtyard at the Silk Road Revival Bazaar
+- type: quote
+  style: quiet
+  text: Astralab is a cultural oasis, hosting events that foster connection, dialogue, and a shared love of the Middle East.
+  by: Daniella, Google review
+  beside: true
 - type: quote
   style: poster
   text: Astralab dissolved the red lines of Los Angeles.
@@ -47,8 +83,18 @@ blocks:
   by: Riri
 - type: quote
   style: quiet
+  text: Not only is the actual space beautifully curated to be a Silk Road oasis, but Christina and Yusuf gather the most interesting and amazing people together at their lovely events.
+  by: Laila, Google review
+- type: quote
+  style: quiet
   text: Christina and Yusuf walk with so much compassion and humility… They are actively weaving the prayers and embodying the change for the future we all wish to see.
   by: Shadi
+- type: image
+  image: media/images/astralab-gong.webp
+  size: text
+  caption: ''
+  alt: The gong lit in sunset pink under the projected astralab sign
+  beside: true
 - type: quote
   style: poster
   text: Astralab is a dream realized… listen to each other’s stories, and affirm each other’s humanity.
@@ -57,4 +103,5 @@ blocks:
   style: poster
   text: There is no material equivalent for the cultural value Astralab has cultivated.
   by: Shireen
+coverVideo: media/video/astralab-arch-window.mp4
 ---

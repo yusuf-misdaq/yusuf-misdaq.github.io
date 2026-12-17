@@ -197,8 +197,9 @@ function scenes(blocks) {
   return out.filter((g) => g.scene || g.items.length);
 }
 // a block marked "beside" sits to the right of the block before it on laptops (stacked on phones)
+const prevType = (out, items, k) => (items[k - 1] && items[k - 1][0].type) || '';
 const seq = (items) => items.reduce((out, it, k) => {
-  if (it[0].beside && k > 0 && out.length && !out[out.length - 1].duo) { const prev = out.pop(); out.push({ duo: true, el: html`<div class=${'duo' + (it[0].type === 'bandcamp' ? ' fix-r' : '')}>${prev.el}${one(it)}</div>` }); }
+  if (it[0].beside && k > 0 && out.length && !out[out.length - 1].duo) { const prev = out.pop(); out.push({ duo: true, el: html`<div class=${'duo' + (it[0].type === 'bandcamp' || it[0].type === 'image' ? ' fix-r' : '') + (prevType(out, items, k) === 'image' ? ' img-l' : '')}>${prev.el}${one(it)}</div>` }); }
   else out.push({ el: one(it) });
   return out;
 }, []).map((x) => x.el);

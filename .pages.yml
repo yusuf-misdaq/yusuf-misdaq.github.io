@@ -143,6 +143,7 @@ content:
         type: select
         options: { values: [none, road, rain, butterflies, planes, birds, taj] }
       - { name: hidden, label: Hide this work from the site, type: boolean }
+      - { name: draft, label: "Draft: when hidden, still opens by its own link (to preview)", type: boolean }
       # --- its project page: a stack of blocks, in any order ---
       - name: blocks
         label: Project page
@@ -311,6 +312,41 @@ content:
                 type: select
                 options: { values: [thumbnail, lapis] }
               - { name: label, label: "Title inside the lapis frame (optional), e.g. the song name", type: string }
+          - name: timeline
+            label: Timeline (one hand-drawn line down the page, moments either side)
+            fields:
+              - name: entries
+                label: Moments
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.when} {fields.title}"
+                fields:
+                  - { name: when, label: "When, e.g. dec 2023", type: string }
+                  - { name: title, label: Title, type: string }
+                  - { name: text, label: A line or two (optional), type: text }
+                  - name: cards
+                    label: Cards and post-its beside this moment
+                    type: object
+                    list: true
+                    fields:
+                      - name: kind
+                        label: Kind
+                        type: select
+                        options: { values: [note, poster, photo, clip] }
+                      - name: size
+                        label: Size
+                        type: select
+                        options: { values: [small, medium, large] }
+                      - { name: text, label: "Words (note or poster)", type: text }
+                      - { name: by, label: Who said it (optional), type: string }
+                      - { name: byLink, label: Link for the name (optional), type: string }
+                      - { name: image, label: Photo or flyer (photo), type: image, options: { path: media/images } }
+                      - { name: file, label: "Video file (clip)", type: file, options: { path: media/video, extensions: [mp4, webm] } }
+                      - { name: caption, label: Caption (photo or clip), type: string }
+                      - { name: link, label: Link (optional), type: string }
+                      - { name: linkText, label: Link words (optional), type: string }
           - name: clip
             label: Short silent clip (loops like a moving photo)
             fields:

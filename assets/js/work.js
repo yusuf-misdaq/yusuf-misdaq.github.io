@@ -553,6 +553,102 @@ class Crate extends Component {
     </div>`;
   }
 }
+// --- the timeline: one chunky hand-drawn cream line down the page, an arrow out to each moment,
+// and the quotes, photos and flyers pinned beside it as cards and post-its of different sizes ---
+const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const f1 = (n) => n.toFixed(1);
+// a smooth closed ribbon through points down each edge, with rounded ends: a marker line, thick and thin
+function ribbon(h, cx, hw, seed) {
+  const r = rng(seed), L = [], R = [], mid = [];
+  let wob = 0;
+  for (let y = hw; ; y += 44) {
+    const yy = Math.min(y, h - hw);
+    wob = wob * 0.55 + (r() - 0.5) * hw * 0.55;
+    const w = hw * (0.8 + r() * 0.38);
+    L.push([cx + wob - w, yy]); R.push([cx + wob + w, yy]); mid.push([cx + wob, yy, w]);
+    if (yy >= h - hw) break;
+  }
+  const run = (pts) => { let d = ''; for (let k = 1; k < pts.length - 1; k++) d += ` Q${f1(pts[k][0])} ${f1(pts[k][1])} ${f1((pts[k][0] + pts[k + 1][0]) / 2)} ${f1((pts[k][1] + pts[k + 1][1]) / 2)}`; const e = pts[pts.length - 1]; return d + ` L${f1(e[0])} ${f1(e[1])}`; };
+  const Rr = R.slice().reverse(), lb = L[L.length - 1], rb = R[R.length - 1], lt = L[0], rt = R[0];
+  const d = `M${f1(lt[0])} ${f1(lt[1])}` + run(L)
+    + ` C${f1(lb[0])} ${f1(lb[1] + hw * 1.3)} ${f1(rb[0])} ${f1(rb[1] + hw * 1.1)} ${f1(rb[0])} ${f1(rb[1])}`
+    + run(Rr) + ` C${f1(rt[0])} ${f1(rt[1] - hw * 1.2)} ${f1(lt[0])} ${f1(lt[1] - hw * 1.3)} ${f1(lt[0])} ${f1(lt[1])} Z`;
+  return { d, mid };
+}
+// sharp little apostrophe-ish specks of light gold inside the line, like the spots on a cartoon animal
+const SPECK = 'M0 -5 C2.8 -5.2 3.6 -1.4 1.9 1.6 L-0.6 7.6 L0.1 2.3 C-2.6 1.5 -2.8 -4.8 0 -5 Z';
+function specks(mid, every, seed) {
+  const r = rng(seed), out = [];
+  if (mid.length < 2) return out;
+  const top = mid[0][1], bot = mid[mid.length - 1][1];
+  for (let y = top + 10; y < bot - 10; y += every * (0.6 + r() * 0.8)) {
+    const k = Math.min(mid.length - 2, Math.floor((y - top) / 44)), a = mid[k], b = mid[k + 1], t = (y - a[1]) / (b[1] - a[1] || 1);
+    const cx = a[0] + (b[0] - a[0]) * t, w = a[2] + (b[2] - a[2]) * t;
+    out.push({ x: cx + (r() * 2 - 1) * w * 0.62, y, s: 0.75 + r() * 0.9, a: (r() * 80 - 40) + (r() < 0.3 ? 180 : 0), c: r() < 0.6 ? '#E3C47E' : '#D6B25E' });
+  }
+  return out;
+}
+// a hand-drawn arrow from the line out to a moment: cream inside a creamy-gold outline, like the line itself
+function TlArrow({ seed, flip }) {
+  const r = rng(seed), y1 = 18 + r() * 8, y2 = 22 + r() * 10, bend = 10 + r() * 14;
+  const shaft = `M96 ${f1(y1)} C70 ${f1(y1 - bend)} 40 ${f1(y2 + bend * 0.4)} 14 ${f1(y2)}`;
+  const head = `M30 ${f1(y2 - 13)} L13 ${f1(y2)} L31 ${f1(y2 + 11)}`;
+  return html`<svg class=${'tl-arrow' + (flip ? ' flip' : '')} viewBox="0 0 100 48" aria-hidden="true">
+    <path d=${shaft} class="tl-ar-o" /><path d=${head} class="tl-ar-o" /><path d=${shaft} class="tl-ar-i" /><path d=${head} class="tl-ar-i" />
+  </svg>`;
+}
+const POSTIT = ['#F3E3A0', '#F2C9D4', '#CFE6CF', '#FBF3DC', '#D9E4F2'];
+function TlCard({ c, seed }) {
+  const r = rng(seed), rot = (r() * 6 - 3).toFixed(2), nudge = Math.round(r() * 18 - 9);
+  const size = ' tc-' + (c.size || 'medium');
+  const st = `--rot:${rot}deg;--nx:${nudge}%`;
+  const by = c.by ? html`<p class="tc-by">— ${c.byLink ? html`<a href=${c.byLink} target="_blank" rel="noopener">${c.by}</a>` : c.by}</p>` : null;
+  if (c.kind === 'photo' && c.image) return html`<figure class=${'tcard tc-photo' + size} style=${st}>
+      <button type="button" class="zoom-btn" aria-label=${'see full size' + (c.caption ? ': ' + c.caption : '')} onClick=${() => openZoom(c.image, c.caption, c.alt)}><img src=${c.image} alt=${c.alt || ''} loading="lazy" /></button>
+      ${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}
+    </figure>`;
+  if (c.kind === 'clip' && c.file) return html`<figure class=${'tcard tc-photo' + size} style=${st}><video ref=${quietPlay} src=${c.file} autoplay muted loop playsinline preload="metadata"></video>${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}</figure>`;
+  if (c.kind === 'poster') return html`<figure class=${'tcard tc-poster' + size} style=${st}><p>${c.text}</p>${by}${c.link ? html`<a class="tc-link" href=${c.link} target="_blank" rel="noopener">${c.linkText || 'see more'}</a>` : null}</figure>`;
+  return html`<figure class=${'tcard tc-note' + size} style=${st + ';--paper:' + POSTIT[Math.floor(r() * POSTIT.length)]}><p>${c.text}</p>${by}</figure>`;
+}
+class Timeline extends Component {
+  componentDidMount() {
+    const rows = this.base.querySelector('.tl-rows');
+    const measure = () => { const h = rows.offsetHeight, phone = window.innerWidth <= 760; if (h !== this.state.h || phone !== this.state.phone) this.setState({ h, phone }); };
+    measure();
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(measure); this.ro.observe(rows); } else window.addEventListener('resize', measure);
+  }
+  componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+  render({ b }, { h = 0, phone = false }) {
+    const entries = (b.entries || []).filter((e) => e && (e.title || e.when));
+    if (!entries.length) return null;
+    const W = phone ? 44 : 96, hw = phone ? 11 : 24, H = h + (phone ? 40 : 90);
+    const rib = h ? ribbon(H, W / 2, hw, 7) : null;
+    const dots = rib ? specks(rib.mid, phone ? 46 : 20, 11) : [];
+    return html`<section class="w-full tline" aria-label=${b.label || 'timeline'}>
+      ${rib ? html`<svg class="tl-line" width=${W} height=${H} viewBox=${'0 0 ' + W + ' ' + H} aria-hidden="true">
+        <path d=${rib.d} class="tl-rib" />
+        ${dots.map((p) => html`<path d=${SPECK} fill=${p.c} transform=${`translate(${f1(p.x)} ${f1(p.y)}) rotate(${f1(p.a)}) scale(${p.s.toFixed(2)})`} />`)}
+      </svg>` : null}
+      <ol class="tl-rows">
+        ${entries.map((e, n) => {
+          const left = n % 2 === 0;
+          const cards = (e.cards || []).filter(Boolean);
+          return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r')}>
+            <div class="tl-head">
+              <${TlArrow} seed=${n * 31 + 5} flip=${!left || phone} />
+              ${e.when ? html`<p class="tl-when">${e.when}</p>` : null}
+              ${e.title ? html`<h3 class="tl-title">${e.title}</h3>` : null}
+              ${e.text ? html`<p class="tl-text">${e.text}</p>` : null}
+            </div>
+            ${cards.length ? html`<div class="tl-cards">${cards.map((c, k) => html`<${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} />`)}</div>` : null}
+          </li>`;
+        })}
+      </ol>
+    </section>`;
+  }
+}
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -625,6 +721,8 @@ function Block({ b, i }) {
         <${Cap} text=${b.caption} />
       </figure>`;
     }
+    case 'timeline':
+      return html`<${Timeline} b=${b} />`;
     case 'video':
       return html`<${Video} b=${b} />`;
     case 'clip':
@@ -783,7 +881,8 @@ export async function mount(el) {
     const r = await fetch('content/works/' + encodeURIComponent(slug) + '.json', { cache: 'no-cache' });
     if (r.ok) work = await r.json();
   } catch (e) {}
-  if (work && work.hidden) work = null;
+  // a hidden work stays off the site; a hidden one marked "draft" can still be opened by its own link, to preview
+  if (work && work.hidden && !work.draft) work = null;
   // previous / next: newest first, matching "newest" on the selected works page
   const list = (window.CONTENT.works || []).filter((w) => !w.hidden).sort((a, b) => (+b.year || 0) - (+a.year || 0) || String(a.title).localeCompare(b.title));
   const at = list.findIndex((w) => w.slug === slug);

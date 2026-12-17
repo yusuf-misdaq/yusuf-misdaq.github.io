@@ -144,7 +144,8 @@
     },
     {
       "name": "Fyodor Dostoyevsky",
-      "noCut": false,
+      "image": "media/images/fyodor-dostoyevsky-1876-jpg.webp",
+      "noCut": true,
       "hidden": false
     },
     {

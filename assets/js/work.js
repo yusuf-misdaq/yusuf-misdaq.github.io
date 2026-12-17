@@ -157,6 +157,21 @@ class Wave extends Component {
   render({ b }) { return html`<div class=${'w-full wavebar' + (b.tight ? ' tight' : '')} aria-hidden="true"><canvas></canvas></div>`; }
 }
 
+// "scene" blocks: a full-width photo or looping clip that stays behind the blocks after it while they scroll past,
+// until the next scene takes over
+function scenes(blocks) {
+  const out = [{ scene: null, items: [] }];
+  blocks.forEach((b, i) => { if (b.type === 'scene') out.push({ scene: b, items: [] }); else out[out.length - 1].items.push([b, i]); });
+  return out.filter((g) => g.scene || g.items.length);
+}
+const one = ([b, i]) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`;
+function Scene({ s, children }) {
+  return html`<section class="scene w-full">
+    <div class="scene-bg" aria-hidden="true">${s.video ? html`<video src=${s.video} poster=${s.image || ''} autoplay muted loop playsinline preload="auto"></video>` : s.image ? html`<img src=${s.image} alt="" loading="lazy" />` : null}</div>
+    <div class="scene-in">${children}</div>
+  </section>`;
+}
+
 // a video inside half of a split block: its thumbnail first, the player after a press
 class HalfVideo extends Component {
   render({ url, title }) {
@@ -666,7 +681,7 @@ class Work extends Component {
           ${work.coverVideo ? html`<video class="wk-cover wk-vid above" src=${work.coverVideo} poster=${work.cover || ''} autoplay muted loop playsinline preload="auto" aria-hidden="true" style=${'--tilt: ' + TILT + 'deg'}></video>` : hasCover ? html`<img class=${'wk-cover above' + (work.coverWhole ? ' whole' : '') + (work.coverSmall ? ' small' : '')} src=${work.cover} alt=${work.title + ' cover'} style=${'--tilt: ' + TILT + 'deg'} />` : null}
         </section>
         ${jumps(work)}<p class="wk-tags" aria-label="filed under">${[work.form || 'music', ...(Array.isArray(work.tags) ? work.tags : [])].filter((t, k, a) => t && a.indexOf(t) === k).map((t) => html`<a href=${'works.html?cat=' + encodeURIComponent(t)}>${t}</a>`)}</p>
-        ${(work.blocks || []).length ? html`<div class="blocks">${work.blocks.map((b, i) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`)}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}
+        ${(work.blocks || []).length ? html`<div class="blocks">${scenes(work.blocks).map((g) => g.scene ? html`<${Scene} s=${g.scene}>${g.items.map(one)}</${Scene}>` : g.items.map(one))}</div>` : html`<p class="wk-soon">Yusuf is working on bringing the details to life</p>`}
         <nav class="wk-nav" aria-label="more works">
           ${prev ? html`<a href=${'work.html?w=' + encodeURIComponent(prev.slug)}>← ${prev.title}</a>` : html`<span></span>`}
           ${next ? html`<a href=${'work.html?w=' + encodeURIComponent(next.slug)} style="text-align: right">${next.title} →</a>` : null}

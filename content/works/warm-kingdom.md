@@ -10,9 +10,12 @@ blocks:
 - type: text
   dropcap: true
   body: <p>I had almost forgotten about these 7 songs. Calling them songs seems slightly inaccurate. They are more like the emotional root-tone of a powerful dream. They were created at an interesting time. After having struggled heavily financially for 2 and a half years, and then undergone a sudden loss in my life, I suddenly found myself living in the most beautiful place I had ever seen, the Kingdom of Hawai‘i. It was 2015. Sometimes after heart-break, the blessing of warm weather acts as loving glue with which to heal and reform oneself. That’s what happened here, and these songs (or emo-dream-root-tones) were a part of that process.</p>
+- type: bandcamp
+  code: https://bandcamp.com/EmbeddedPlayer/album=1811253327/size=large/bgcol=333333/linkcol=e99708/transparent=true/
+  title: Warm Kingdom, EP (2019)
 - type: poster
   text: the emotional root-tone of a powerful dream
-  colour: pinkgold
+  colour: sunset
   size: medium
   width: text
 - type: text

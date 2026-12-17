@@ -661,8 +661,10 @@ function Block({ b, i }) {
       // a Bandcamp player: paste Bandcamp's embed code (or its player link); only bandcamp.com players are shown
       const m = String(b.code || '').match(/https:\/\/bandcamp\.com\/EmbeddedPlayer\/[A-Za-z0-9=\/_.-]+/);
       if (!m) return null;
-      const src = m[0].replace(/size=large/, 'size=small');
-      return html`<div class=${'w-text bcamp' + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
+      // a whole album pasted as Bandcamp's "large" player keeps its artwork and tracklist; everything else shows as the slim bar
+      const album = /size=large/.test(m[0]) && /album=/.test(m[0]) && !/track=/.test(m[0]);
+      const src = album ? m[0] : m[0].replace(/size=large/, 'size=small');
+      return html`<div class=${'w-text bcamp' + (album ? ' album' : '') + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
     }
     case 'wave':
       return html`<${Wave} b=${b} />`;

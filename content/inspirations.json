@@ -2,52 +2,36 @@
   "items": [
     {
       "name": "leo tolstoy",
-      "image": "media/images/tolstoy.webp",
-      "description": "novelist · 1828–1910",
       "size": "medium",
       "hidden": false
     },
     {
       "name": "hermann hesse",
-      "image": "media/images/hesse.webp",
-      "description": "novelist & poet · 1877–1962",
       "size": "medium",
       "hidden": false
     },
     {
       "name": "nusrat fateh ali khan",
-      "image": "media/images/nusrat.webp",
-      "description": "qawwali · 1948–1997",
       "size": "large",
       "hidden": false
     },
     {
       "name": "ishmael butler",
-      "image": "media/images/ishmael-butler.webp",
-      "description": "musician · digable planets, shabazz palaces",
       "size": "medium",
       "hidden": false
     },
     {
-      "name": "Ryuichi Sakamoto ",
-      "image": "media/images/screenshot-2026-10-29-at-30749-pm.png",
-      "description": "musician, composer ",
-      "line": "a huge early influence who continually reinvented and innovated his sound and collaborated beautifully and widely",
+      "name": "Ryuichi Sakamoto",
       "size": "small",
       "hidden": false
     },
     {
       "name": "Miles Davis",
-      "image": "media/images/detailed-grayscale-open-palm-cutout.png",
-      "description": "musician, artist",
-      "line": "huge influence in my 20's, live evil, bitches brew, in a silent way, read his autobiography",
       "size": "large",
       "hidden": false
     },
     {
       "name": "Nina Simone",
-      "image": "media/images/regal-woman-in-red-and-gold.png",
-      "line": "one of the first albums I ever got was her 'baltimore,' - my dad hated it for some reason, but I was intrigued, and there it all began",
       "size": "small",
       "hidden": false
     }

@@ -615,9 +615,7 @@ content:
             summary: "{fields.name}"
         fields:
           - { name: name, label: Name, type: string, required: true }
-          - { name: image, label: "Image (a cut-out PNG or WebP looks best)", type: image, options: { path: media/images } }
-          - { name: description, label: "Small caption, e.g. novelist · 1828–1910", type: string }
-          - { name: line, label: A line in your words, type: text }
+          - { name: image, label: "Picture (a cut-out PNG or WebP looks best; until there is one, the name shows on its own)", type: image, options: { path: media/images } }
           - name: size
             label: Size on the wall
             type: select

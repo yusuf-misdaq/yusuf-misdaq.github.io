@@ -21,7 +21,9 @@ ${(v.menu || []).map((m) => html`
 <main style="flex: 1 1 auto; display: flex; flex-direction: column; padding: 0 0 60px">
 <div class="viewport" aria-label="a wall of inspirations: drag or use two fingers to move, pinch to zoom">
 <div class="wall">
-${(v.pieces || []).map((p) => html`<figure class="piece" style="left: ${p.x}px; top: ${p.y}px; width: ${p.w}px; transform: rotate(${p.r}deg); z-index: ${p.z}" tabindex="0" aria-label=${p.aria}><img src=${p.image} alt=${p.name} draggable="false" /><figcaption class="pcard"><span class="pn">${p.name}</span><span class="pm2">${p.meta}</span>${(p.line) ? html`<span class="pl2">${p.line}</span>` : null}</figcaption></figure>`)}
+${(v.pieces || []).map((p) => p.image
+  ? html`<figure class="piece" style="left: ${p.x}px; top: ${p.y}px; width: ${p.w}px; transform: rotate(${p.r}deg); z-index: ${p.z}" tabindex="0" aria-label=${p.aria}><img src=${p.image} alt=${p.name} draggable="false" /><figcaption class="pcard"><span class="pn">${p.name}</span></figcaption></figure>`
+  : html`<figure class=${'piece nameonly' + p.big} style="left: ${p.x}px; top: ${p.y}px; transform: rotate(${p.r}deg); z-index: ${p.z}" tabindex="0" aria-label=${p.aria}><span class="pname">${p.name}</span></figure>`)}
 </div>
 <span class="hint">drag · pinch to zoom</span>
 </div>
@@ -123,11 +125,11 @@ class Component extends DCLogic {
       for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 4; gy++) outer.push([120 + gx * 410, 80 + gy * 400]);
       const slots = centre.concat(shuffle(outer));
       const W = { small: 300, medium: 340, large: 440 };
-      const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && p.image);
+      const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && (p.name || '').trim());
       this._pos = list.map((p, k) => { const sl = slots[k % slots.length]; return {
         x: Math.round(sl[0] + R(-60, 60)), y: Math.round(sl[1] + R(-50, 50)), r: R(-7, 7).toFixed(1), z: k + 1,
-        w: W[p.size] || 340, image: p.image, name: p.name || '', meta: p.description || '', line: p.line || '',
-        aria: (p.name || '') + (p.description ? ', ' + p.description : '') }; });
+        w: p.image ? (W[p.size] || 340) : null, image: p.image || '', name: (p.name || '').trim(), big: p.size === 'large' ? ' big' : p.size === 'small' ? ' sm' : '',
+        aria: (p.name || '').trim() }; });
       this._ox = -560; this._oy = -220;
     }
     return {

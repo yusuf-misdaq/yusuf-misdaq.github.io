@@ -18,7 +18,7 @@ blocks:
     cards:
     - kind: poster
       text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
-      by: Lily @lilyeagla
+      by: Lily @lilyeagla, change.org
       size: medium
       byLink: https://www.instagram.com/lilyeagla/
     - kind: photo
@@ -31,7 +31,7 @@ blocks:
       alt: A meditation circle at Astralab
     - kind: poster
       text: Astralab made me feel more welcome in one night than my family of origin has made me feel in an entire lifetime.
-      by: david
+      by: david, change.org
       size: medium
   - when: mon 20xx
     title: placeholder title 2
@@ -39,11 +39,11 @@ blocks:
     cards:
     - kind: note
       text: Astralab is a pillar in the community and a beacon for hope in times of confusion and conflict.
-      by: Nyla
+      by: Nyla, change.org
       size: small
     - kind: note
       text: The owners, Yusuf and Christina, are some of the kindest and most wholesome people I’ve ever met.
-      by: Thasneem Syed
+      by: Thasneem Syed, Google review
       size: medium
   - when: mon 20xx
     title: placeholder title 3
@@ -69,11 +69,11 @@ blocks:
     cards:
     - kind: poster
       text: Astralab is a space where love greets you from all walks of life.
-      by: Monica
+      by: Monica, change.org
       size: large
     - kind: note
       text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
-      by: Samera
+      by: Samera, change.org
       size: medium
   - when: mon 20xx
     title: placeholder title 5
@@ -90,7 +90,7 @@ blocks:
       alt: Rugs, brass tables and stalls in the courtyard at the Silk Road Revival Bazaar
     - kind: note
       text: Astralab is a cultural oasis, hosting events that foster connection, dialogue, and a shared love of the Middle East.
-      by: Daniella, Google review
+      by: Daniela, Google review
       size: medium
   - when: mon 20xx
     title: placeholder title 6
@@ -98,11 +98,11 @@ blocks:
     cards:
     - kind: poster
       text: Astralab dissolved the red lines of Los Angeles.
-      by: Shireen
+      by: Shireen, change.org
       size: large
     - kind: note
       text: Astralab is bigger than the building it’s in because it’s a force, an energy, a light and wherever they go the community will follow.
-      by: Riri
+      by: Riri, Google review
       size: small
   - when: mon 20xx
     title: placeholder title 7
@@ -118,7 +118,7 @@ blocks:
       size: medium
     - kind: note
       text: Christina and Yusuf walk with so much compassion and humility… They are actively weaving the prayers and embodying the change for the future we all wish to see.
-      by: Shadi
+      by: Shadi, change.org
       size: medium
   - when: mon 20xx
     title: placeholder title 8
@@ -130,7 +130,7 @@ blocks:
       alt: The gong lit in sunset pink under the projected astralab sign
     - kind: poster
       text: Astralab is a dream realized… listen to each other’s stories, and affirm each other’s humanity.
-      by: Imaan
+      by: Imaan, change.org
       size: medium
   - when: mon 20xx
     title: placeholder title 9
@@ -141,7 +141,7 @@ blocks:
       size: medium
     - kind: poster
       text: There is no material equivalent for the cultural value Astralab has cultivated.
-      by: Shireen
+      by: Shireen, change.org
       size: large
 coverVideo: media/video/astralab-arch-window.mp4
 coverPoster: media/images/astralab-arch-window.jpg

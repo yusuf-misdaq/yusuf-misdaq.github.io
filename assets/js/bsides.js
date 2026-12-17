@@ -67,7 +67,7 @@ class BSides extends Component {
                     const on = i === now.i && (now.playing || now.t > 0);
                     return html`<li class=${on ? 'on' : ''}>
                       <button type="button" onClick=${() => { if (!P) return; on ? P.toggle() : P.playAt(i); }} aria-label=${(on && now.playing ? 'pause ' : 'play ') + s.title}>
-                        <span class="bsp-n">${n + 1})</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
+                        <span class="bsp-n">${side * 7 + n + 1})</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
                       </button>
                     </li>`;
                   })}

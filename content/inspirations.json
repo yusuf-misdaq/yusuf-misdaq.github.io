@@ -50,6 +50,7 @@
     },
     {
       "name": "Boards of Canada",
+      "image": "media/images/13409.jpg",
       "noCut": false,
       "hidden": false
     },
@@ -378,6 +379,7 @@
       "name": "Ryuichi Sakamoto",
       "image": "media/images/screenshot-2026-10-29-at-30749-pm.png",
       "noCut": true,
+      "trimBottom": 20,
       "size": "small",
       "hidden": false
     },
@@ -395,7 +397,7 @@
       "name": "Silvio Rodríguez",
       "image": "media/images/images-2.jpeg",
       "noCut": false,
-      "trimBottom": 49,
+      "trimBottom": 20,
       "hidden": false
     },
     {

@@ -5,13 +5,13 @@ import { loadContent } from './site.js';
 import { Header, Flecks, cachedFlecks } from './chrome.js';
 import { discArt, runTitle } from './bside.js';
 
-// the playlist as cassette j-cards: 8 tracks a side, 16 a tape. a new tape starts when one is full,
+// the playlist as cassette j-cards: 7 tracks a side, 14 a tape. a new tape starts when one is full,
 // each in its own colour: pink, then pastel green, gold, creme, then more pastels
 const TAPE = ['#DDA0B4', '#B9D9B5', '#E3C47E', '#F4EBD6', '#BFD3EA', '#D2C1E6', '#F3C9A6'];
 const tapes = (list) => {
   const out = [];
   list.forEach((s, i) => {
-    const v = Math.floor(i / 16), side = Math.floor((i % 16) / 8);
+    const v = Math.floor(i / 14), side = Math.floor((i % 14) / 7);
     if (!out[v]) out[v] = { name: 'yoshi b-sides mixtape' + (v ? ' vol. ' + (v + 1) : ''), sides: [[], []] };
     out[v].sides[side].push({ s, i });
   });
@@ -67,11 +67,11 @@ class BSides extends Component {
                     const on = i === now.i && (now.playing || now.t > 0);
                     return html`<li class=${on ? 'on' : ''}>
                       <button type="button" onClick=${() => { if (!P) return; on ? P.toggle() : P.playAt(i); }} aria-label=${(on && now.playing ? 'pause ' : 'play ') + s.title}>
-                        <span class="bsp-n">${side ? 'b' : 'a'}${n + 1}</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
+                        <span class="bsp-n">${n + 1})</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
                       </button>
                     </li>`;
                   })}
-                  ${Array.from({ length: 8 - tape.sides[side].length }, () => html`<li class="blank" aria-hidden="true"></li>`)}
+                  ${Array.from({ length: 7 - tape.sides[side].length }, () => html`<li class="blank" aria-hidden="true"></li>`)}
                 </ol>
               </div>`)}
           </section>`)}

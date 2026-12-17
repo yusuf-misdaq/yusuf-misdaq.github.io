@@ -55,7 +55,7 @@ class BSides extends Component {
             <span class="bsp-time">${fmt(now.t)} / ${now.d ? fmt(now.d) : '–:––'}</span>
             <button class="bsp-next" type="button" aria-label="next track" onClick=${() => P && P.next()}>next →</button>
           </div>
-          <p class="bsp-about">a media player for Yusuf’s b-sides, unreleased tracks, demos, sketches and live versions, enjoy ;)</p>
+          <p class="bsp-about">nothing official here - these are Yusuf’s b-sides, unreleased tracks, demos, sketches, half-finished songs, some live versions & collabs that close to no-one ever heard b4 - and no-one was meant to hear either, until right now. Enjoy the granular offerings / sonic scatterings and welcome to the alternative Yu-niverse where all timelines become one in sincere sound.</p>
         </section>
         <div class="tapes">
           ${tapes(list).map((tape, v) => html`<section class="tape" style=${'--tape:' + TAPE[v % TAPE.length]} aria-label=${tape.name}>

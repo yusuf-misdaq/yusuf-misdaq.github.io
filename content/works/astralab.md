@@ -81,10 +81,14 @@ blocks:
   style: quiet
   text: Astralab is bigger than the building it’s in because it’s a force, an energy, a light and wherever they go the community will follow.
   by: Riri
+- type: image
+  image: media/images/astralab-talk.webp
+  size: text
 - type: quote
   style: quiet
   text: Not only is the actual space beautifully curated to be a Silk Road oasis, but Christina and Yusuf gather the most interesting and amazing people together at their lovely events.
   by: Laila, Google review
+  beside: true
 - type: quote
   style: quiet
   text: Christina and Yusuf walk with so much compassion and humility… They are actively weaving the prayers and embodying the change for the future we all wish to see.

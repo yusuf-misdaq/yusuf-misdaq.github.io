@@ -90,7 +90,7 @@ class Video extends Component {
             </button>`}
       </div>
       `}
-      ${b.captionTop ? null : html`<${Cap} text=${b.caption} />`}
+      ${b.captionTop ? null : b.captionRight && b.caption ? html`<p class="cap cap-right">${b.caption}</p>` : html`<${Cap} text=${b.caption} />`}
     </figure>`;
   }
 }

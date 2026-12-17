@@ -10,6 +10,11 @@ blocks:
 - type: text
   dropcap: true
   body: '<p>Created during the COVID-19 pandemic, this expansive album (much like 2013’s <em>If You Ask Me, Yes</em>) is situated more in the ‘epic’ camp of Misdaq’s LPs.</p><p>As the title implies, the album is divided into two halves: first, a distorted companionship that is suddenly and sharply lost; then a series of cloudy, wavey, comforting blankets, suffused with pads of nostalgia and heart.</p>'
+- type: video
+  url: https://www.youtube.com/watch?v=mg9PyNeGht8
+  size: wide
+  caption: Black Shadow, track 19, directed by Negine Sekandari
+  captionRight: true
 - type: links
   items:
   - label: listen on bandcamp
@@ -31,6 +36,11 @@ blocks:
   colour: lapispink
   size: medium
   tight: false
+- type: video
+  url: https://www.youtube.com/watch?v=udEQocXzL0U
+  size: wide
+  caption: Mirosa, track 8, directed by Samira Rawan
+  captionRight: true
 - type: gallery
   style: triptych
   images:

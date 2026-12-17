@@ -304,6 +304,7 @@ content:
                 options: { values: [wide, small, text, full] }
               - { name: caption, label: Caption, type: string }
               - { name: captionTop, label: "Caption above the video, top left", type: boolean }
+              - { name: captionRight, label: "Caption below the video, bottom right", type: boolean }
               - { name: poster, label: Still image before it plays (optional), type: image, options: { path: media/images } }
               - name: look
                 label: Before it plays, show

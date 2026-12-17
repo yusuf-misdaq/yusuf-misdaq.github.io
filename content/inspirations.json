@@ -9,6 +9,7 @@
       "name": "Akira Kurosawa",
       "image": "media/images/akira-kurosawa-001.jpg",
       "noCut": false,
+      "size": "medium",
       "hidden": false
     },
     {
@@ -316,7 +317,7 @@
       "name": "Nina Simone",
       "image": "media/images/regal-woman-in-red-and-gold.png",
       "noCut": true,
-      "size": "small",
+      "size": "medium",
       "hidden": false
     },
     {

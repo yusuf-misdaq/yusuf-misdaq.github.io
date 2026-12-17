@@ -10,7 +10,9 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # let a publish that has started finish (saving again in the CMS queues the next one instead of cancelling it);
+  # otherwise a run of quick saves can cancel every publish and nothing new reaches the site
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest

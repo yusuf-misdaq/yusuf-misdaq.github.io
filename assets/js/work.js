@@ -223,7 +223,10 @@ function scenes(blocks) {
 // a block marked "beside" sits to the right of the block before it on laptops (stacked on phones)
 const prevType = (out, items, k) => (items[k - 1] && items[k - 1][0].type) || '';
 const seq = (items) => items.reduce((out, it, k) => {
-  if (it[0].beside && k > 0 && out.length && !out[out.length - 1].duo) { const prev = out.pop(); out.push({ duo: true, el: html`<div class=${'duo' + (it[0].type === 'bandcamp' || it[0].type === 'image' ? ' fix-r' : '') + (prevType(out, items, k) === 'image' ? ' img-l' : '')}>${prev.el}${one(it)}</div>` }); }
+  const last = out[out.length - 1];
+  if (it[0].beside && k > 0 && last && !last.duo) { const prev = out.pop(); out.push({ duo: true, parts: [prev.el, one(it)], el: html`<div class=${'duo' + (it[0].type === 'bandcamp' || it[0].type === 'image' ? ' fix-r' : '') + (prevType(out, items, k) === 'image' ? ' img-l' : '')}>${prev.el}${one(it)}</div>` }); }
+  // a third block marked "beside" joins them: a column either side of the middle one (stacked on phones)
+  else if (it[0].beside && last && last.duo && last.parts && last.parts.length === 2) { out.pop(); const p = [...last.parts, one(it)]; out.push({ duo: true, parts: p, el: html`<div class="duo trio">${p}</div>` }); }
   else out.push({ el: one(it) });
   return out;
 }, []).map((x) => x.el);

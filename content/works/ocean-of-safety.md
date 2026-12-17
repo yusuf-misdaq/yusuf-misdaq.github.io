@@ -27,11 +27,18 @@ blocks:
 - type: image
   image: media/images/ocean-of-safety-celebration-center-2019.jpg
   size: text
-  caption: Celebration Center screening, late December, 2019
+  caption: Celebration Center screening, Saturday December 21st, 2019
   tilt: true
   zoom: true
 - type: text
   body: <h2 class="tc">Previous Screenings</h2><ul><li>October – December 2014 · McLean, VA · multiple home screenings</li><li>January 3rd 2015 · Silver Spring, MD · Sufi community gathering / home screening</li><li>February 2015 · Leesburg, VA · home screening</li><li>April 29th 2015 · New York Public Library @ 42nd St, NYC · private screening</li><li>August 2015 · Honolulu, Hawai’i · home screening</li><li>October 16th 2015 · The New School, Manhattan, NYC · academic class screening</li><li>October 16th 2015 · Harlem, NYC · home screening</li><li>February 16th 2016 · Honolulu, Hawai’i · home screening</li><li>March 8th 2018 · SOAS University of London, UK · academic class screening</li><li>December 21st 2019 · Celebration Center, Falls Church, VA · public screening</li><li>Spring 2023 · Foundation for Spirituality &amp; the Arts, Charleston, SC · public screening</li></ul>
+  beside: true
+- type: image
+  image: media/images/ocean-of-safety-soas-2018.jpg
+  size: text
+  caption: SOAS University of London, March 8th, 2018
+  tilt: true
+  zoom: true
   beside: true
 - type: image
   image: media/images/ocean-of-safety-poster.jpg

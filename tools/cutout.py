@@ -35,7 +35,9 @@ def cut(path, name, session, trim=0):
     im.thumbnail((1100, 1100))
     rgb = np.array(im)
     h, w = rgb.shape[:2]
-    mask = np.array(remove(im, only_mask=True, session=session)) > 128
+    # when a picture has been trimmed, keep everything down to the trim line even where the finder was unsure
+    # (e.g. a guitar held across the lap), so the cut takes in what's held, not just the person
+    mask = np.array(remove(im, only_mask=True, session=session)) > (40 if trim else 128)
     # keep the person (the biggest pieces), drop stray specks
     n, lab, st, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), 8)
     if n <= 1:

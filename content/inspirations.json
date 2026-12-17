@@ -3,12 +3,14 @@
     {
       "name": "2Pac",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Akira Kurosawa",
       "image": "media/images/akira-kurosawa-001.jpg",
       "noCut": false,
+      "back": false,
       "size": "medium",
       "hidden": false
     },
@@ -16,186 +18,219 @@
       "name": "Albert Camus",
       "image": "media/images/af26a1f8-eebb-4706-b130-9dc804de0d81-563x558.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Aldous Huxley",
       "image": "media/images/gettyimages-517388008-2ae524cbbde34a63ac34432e3b989a34.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Andrei Tarkovsky",
       "image": "media/images/andrei-tarkovsky-008.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Anthony Burgess",
       "image": "media/images/0000497-burgess-anthony.jpeg",
       "noCut": false,
-      "hidden": false,
-      "back": true
+      "back": true,
+      "hidden": false
     },
     {
       "name": "Ben Okri",
       "image": "media/images/ben-okri-web-bw.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Bill Laswell",
       "image": "media/images/bill-laswell-photograph-by-hiroshi-ohnuma-jdg-masthead.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Boards of Canada",
       "image": "media/images/13409.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Bob Dylan",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Bob Marley",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Brian Eno",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Charlie Chaplin",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Chico Marx",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Cocteau Twins",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Cody ChesnuTT",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Daniel Abdal-Hayy Moore",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "David Axelrod",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "David Lynch",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "DJ Shadow",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Don Cherry",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Donovan",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Elizabeth Fraser",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Emily Dickinson",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Eric Burdon",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Ernest Hemingway",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Freddie Mercury",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Fyodor Dostoyevsky",
       "image": "media/images/fyodor-dostoyevsky-1876-jpg.webp",
       "noCut": true,
-      "hidden": false,
-      "back": true
+      "back": true,
+      "hidden": false
     },
     {
       "name": "George Harrison",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Glenn Gould",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Groucho Marx",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Harold Budd",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Harold Pinter",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Harpo Marx",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Henri Matisse",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Henry Ossawa Tanner",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Hermann Hesse",
       "image": "media/images/hesse.webp",
       "noCut": true,
+      "back": false,
       "size": "medium",
       "hidden": false
     },
@@ -203,123 +238,146 @@
       "name": "Ishmael Butler",
       "image": "media/images/ishmael-butler.webp",
       "noCut": true,
+      "back": false,
       "size": "medium",
       "hidden": false
     },
     {
       "name": "James Brown",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Jim Morrison",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "John Coltrane",
       "image": "media/images/ej-feature-john-coltrane-ballads-mobile.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "John Keats",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Jon Pertwee",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Joni Mitchell",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Julia Kristeva",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Kate Bush",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Kurt Vonnegut",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Leo Tolstoy",
       "image": "media/images/tolstoy.webp",
       "noCut": true,
+      "back": false,
       "size": "medium",
       "hidden": false
     },
     {
       "name": "Leonard Nimoy",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Liam Gallagher",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Luciano Pavarotti",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Marlon Brando",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Marvin Gaye",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Melle Mel",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Michael Jackson",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Mike Tyson",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Miles Davis",
       "image": "media/images/detailed-grayscale-open-palm-cutout.png",
       "noCut": true,
+      "back": false,
       "size": "large",
       "hidden": false
     },
     {
       "name": "Mos Def",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Muslimgauze",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Nina Simone",
       "image": "media/images/regal-woman-in-red-and-gold.png",
       "noCut": true,
+      "back": false,
       "size": "medium",
       "hidden": false
     },
@@ -327,184 +385,217 @@
       "name": "Nusrat Fateh Ali Khan",
       "image": "media/images/nusrat.webp",
       "noCut": true,
+      "back": false,
       "size": "large",
       "hidden": false
     },
     {
       "name": "Octavio Paz",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "OutKast",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Pablo Picasso",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Paul Gauguin",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Pharoah Sanders",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Prince",
       "image": "media/images/rs-26731-rectangle-jpg.webp",
       "noCut": false,
+      "back": false,
       "size": "large",
       "hidden": false
     },
     {
       "name": "Rabindranath Tagore",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Rakim",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Russell Jones aka ODB",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Ryuichi Sakamoto",
       "image": "media/images/screenshot-2026-10-29-at-30749-pm.png",
       "noCut": true,
-      "trimBottom": 20,
+      "back": true,
+      "trimBottom": 40,
       "size": "small",
-      "hidden": false,
-      "back": true
+      "hidden": false
     },
     {
       "name": "RZA",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Sensational",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Silvio Rodríguez",
       "image": "media/images/images-2.jpeg",
       "noCut": false,
+      "back": false,
       "trimBottom": 20,
       "hidden": false
     },
     {
       "name": "Socrates",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Søren Kierkegaard",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Stanley Kubrick",
       "image": "media/images/mv5bmtiwmzawmzg1mv5bml5banbnxkftztywmjc4odq2-v1.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Sun Ra",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Suzi Gablik",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Syd Barrett",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Takeshi Kitano",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Tarjei Vesaas",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Tennessee Williams",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Terrence Malick",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "The Beatles",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "The Notorious B.I.G.",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Tom Baker",
       "image": "media/images/pom09-jpg.webp",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "W. B. Yeats",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "W. Somerset Maugham",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "William Blake",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "William Carlos Williams",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "William Shakespeare",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "William Shatner",
       "image": "media/images/images.jpeg",
       "noCut": false,
+      "back": false,
       "hidden": false
     },
     {
       "name": "Jaco Pastorius",
       "image": "media/images/jacopastorius.jpg",
       "noCut": false,
+      "back": false,
       "hidden": false
     }
   ]

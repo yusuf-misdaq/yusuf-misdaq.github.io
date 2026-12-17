@@ -13,7 +13,7 @@ const Cap = ({ text }) => (text ? html`<p class="cap">${text}</p>` : null);
 function videoSource(url) {
   const u = (url || '').trim();
   let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
-  if (m) return { embed: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0', thumb: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' };
+  if (m) return { embed: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0&playsinline=1', thumb: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', watch: 'https://www.youtube.com/watch?v=' + m[1] };
   m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (m) return { embed: 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1&dnt=1', thumb: '' };
   m = u.match(/archive\.org\/(?:details|embed)\/([\w.-]+)/);
@@ -43,6 +43,7 @@ class Video extends Component {
               <span class="play"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E" stroke="#D6B25E" stroke-width="1" stroke-linejoin="round"></path></svg></span>
             </button>`}
       </div>
+      ${this.state.on && src && src.watch ? html`<p class="vwatch"><a href=${src.watch} target="_blank" rel="noopener">not playing? watch it on youtube ↗</a></p>` : null}
       <${Cap} text=${b.caption} />
     </figure>`;
   }

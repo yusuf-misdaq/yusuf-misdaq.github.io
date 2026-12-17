@@ -132,6 +132,7 @@ content:
       - { name: cover, label: Cover image (top of its page; music covers also show on the tile's hover), type: image, options: { path: media/images } }
       - { name: coverWhole, label: "Show the whole cover on the project page (no square crop)", type: boolean }
       - { name: coverSmall, label: "Smaller cover on the project page", type: boolean }
+      - { name: coverVideo, label: "Looping silent clip in place of the cover on the project page (mp4, small; the cover image still shows on its card)", type: file, options: { path: media/video, extensions: [mp4, webm] } }
       - { name: hideCover, label: "Keep the top of the project page text only (the cover still shows on the tile)", type: boolean }
       - name: page
         label: Page colour

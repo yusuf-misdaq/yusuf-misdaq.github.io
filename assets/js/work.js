@@ -535,7 +535,7 @@ function Block({ b, i }) {
       return html`<div class=${'w-wide split' + tight}>${half(b.left, 'l')}${half(b.right, 'r')}</div>`;
     }
     case 'quote':
-      return html`<figure class=${(b.style === 'poster' ? 'w-wide q-poster' : 'w-text q-quiet') + tight}><p>${b.text}</p>${b.by ? html`<figcaption class="q-by">— ${b.by}</figcaption>` : null}</figure>`;
+      return html`<figure class=${(b.style === 'poster' ? 'w-wide q-poster' : 'w-text q-quiet') + tight}><p>${b.text}</p>${b.by ? html`<figcaption class="q-by">— ${b.byLink ? html`<a href=${b.byLink} target="_blank" rel="noopener">${b.by}</a>` : b.by}</figcaption>` : null}</figure>`;
     case 'poem':
       return html`<div class=${'w-text poem-b' + (b.colour && b.colour !== 'none' ? ' pbox pc-' + b.colour : '') + tight}>${b.title ? html`<h3>${b.title}</h3>` : null}${b.by ? html`<p class="pmby">${b.by}</p>` : null}<pre>${b.text}</pre>${b.place ? html`<p class="pmplace">${b.place}</p>` : null}</div>`;
     case 'gallery': {

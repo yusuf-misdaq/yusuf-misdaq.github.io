@@ -253,6 +253,7 @@ content:
             fields:
               - { name: text, label: Quote, type: text }
               - { name: by, label: Who said it (optional), type: string }
+              - { name: byLink, label: "Link for the name (optional), e.g. their Instagram", type: string }
               - name: style
                 label: Style
                 type: select

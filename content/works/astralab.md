@@ -12,6 +12,11 @@ blocks:
   image: media/images/astralab-arch-window.jpg
 - type: quote
   style: poster
+  text: Christina and Yusuf are two beautiful souls that have put such effort into Astralab. There’s nothing like it in LA.
+  by: Lila @lilyeagla
+  byLink: https://www.instagram.com/lilyeagla/
+- type: quote
+  style: poster
   text: Astralab made me feel more welcome in one night than my family of origin has made me feel in an entire lifetime.
   by: david
 - type: quote

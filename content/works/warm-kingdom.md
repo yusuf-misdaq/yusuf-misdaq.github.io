@@ -37,7 +37,7 @@ blocks:
   body: <p>I could have added a lot more to these pieces after discovering and mastering them now, in late 2019 (to make them more impressive or polished, my producer’s ear can hear so much more potential for this). But I have decided to leave them in their original form. I hope that the primal emotion reaches through, and that listening to the spaces in between enables you to hear even more of the music that is all around you.</p><p>Be loving; everything will be okay.<br>Yusuf</p>
 - type: links
   items:
-  - label: listen on bandcamp
+  - label: purchase on bandcamp
     url: https://ymisdaq.bandcamp.com/album/warm-kingdom-ep-2019
 - type: credits
   text: 'Released December 27, 2019

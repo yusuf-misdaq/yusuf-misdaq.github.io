@@ -29,6 +29,7 @@ class Video extends Component {
     const thumb = b.poster || (src && src.thumb);
     return html`<figure class=${width(b.size, 'wide')}>
       ${b.format ? html`<p class="vformat">${b.format}</p>` : null}
+      ${TOUCH && src ? html`<div class="vframe lapis"><${Flecks} list=${cachedFlecks('vframe' + b.url, 1.5)} />${b.label ? html`<p class="vframe-l above">${b.label}</p>` : null}<div class="above">
       <div class="vid">
         ${!src ? html`<div class="lapis" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><${Flecks} list=${cachedFlecks('vidph', 1.6)} /><span class="play above" style="opacity: .6"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg></span></div>`
         : this.state.on || TOUCH
@@ -46,6 +47,25 @@ class Video extends Component {
               <span class="play"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E" stroke="#D6B25E" stroke-width="1" stroke-linejoin="round"></path></svg></span>
             </button>`}
       </div>
+      </div></div>` : html`
+      <div class="vid">
+        ${!src ? html`<div class="lapis" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><${Flecks} list=${cachedFlecks('vidph', 1.6)} /><span class="play above" style="opacity: .6"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg></span></div>`
+        : this.state.on || TOUCH
+          // phones won't let a press on our own poster start the player inside the frame (it would need a second press),
+          // so on phones the player itself is shown straight away and one press on it plays
+          ? html`<iframe src=${TOUCH && !this.state.on ? src.embed.replace(/([?&])autoplay=1&?/, '$1').replace(/[?&]$/, '') : src.embed} title=${b.caption || 'video'} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+          : b.look === 'lapis'
+            ? html`<button type="button" class="vlapis lapis" aria-label=${'play video' + (b.label ? ': ' + b.label : b.caption ? ': ' + b.caption : '')} onClick=${() => this.setState({ on: true })}>
+                <${Flecks} list=${cachedFlecks('vid' + b.url, 1.6)} />
+                ${b.label ? html`<span class="vlabel above">${b.label}</span>` : null}
+                <svg class="vtri above" width="34" height="34" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E"></path></svg>
+              </button>`
+          : html`<button type="button" aria-label=${'play video' + (b.caption ? ': ' + b.caption : '')} onClick=${() => this.setState({ on: true })}>
+              ${thumb ? html`<img class="poster-img" src=${thumb} alt="" loading="lazy" />` : html`<${Flecks} list=${cachedFlecks('vid' + b.url, 1.6)} />`}
+              <span class="play"><svg width="28" height="28" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 1.8 L12 7 L3.8 12.2 Z" fill="#D6B25E" stroke="#D6B25E" stroke-width="1" stroke-linejoin="round"></path></svg></span>
+            </button>`}
+      </div>
+      `}
       <${Cap} text=${b.caption} />
     </figure>`;
   }

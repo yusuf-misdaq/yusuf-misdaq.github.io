@@ -155,6 +155,10 @@ content:
             fields:
               - { name: body, label: Writing, type: rich-text, options: { format: html, path: media/images } }
               - { name: dropcap, label: Large first letter, type: boolean }
+              - name: dropcapColour
+                label: Large first letter colour (optional)
+                type: select
+                options: { values: [sunset] }
               - { name: italic, label: Italic, type: boolean }
               - { name: bg, label: "Photo behind the text (optional)", type: image, options: { path: media/images } }
               - { name: bgCredit, label: "Photo credit (optional)", type: string }

@@ -11,6 +11,7 @@ blocks:
   dropcap: true
   body: <p>I had almost forgotten about these 7 songs. Calling them songs seems slightly inaccurate. They are more like the emotional root-tone of a powerful dream. They were created at an interesting time. After having struggled heavily financially for 2 and a half years, and then undergone a sudden loss in my life, I suddenly found myself living in the most beautiful place I had ever seen, the Kingdom of Hawai‘i. It was 2015. Sometimes after heart-break, the blessing of warm weather acts as loving glue with which to heal and reform oneself. That’s what happened here, and these songs (or emo-dream-root-tones) were a part of that process.</p>
   italic: true
+  dropcapColour: sunset
 - type: bandcamp
   code: https://bandcamp.com/EmbeddedPlayer/album=1811253327/size=large/bgcol=333333/linkcol=e99708/tracklist=true/transparent=true/
   title: Warm Kingdom, EP (2019)
@@ -21,7 +22,7 @@ blocks:
   width: wide
   beside: true
 - type: text
-  body: <p>For some fated reason, after arriving on the Island, I was convinced that I was going to die, and that this would happen very soon. (I wrote about this in the liner notes for the 2017 LP <em>Misted Almond Legacy</em>, which I began recording many months after making these songs). I had left behind all of my musical instruments on the East Coast, and so these bare recordings were made with whatever limited musical options I had at hand. Something primal and basic was coming from me. Ambient sounds, calming vibes, healing tones, phrases of care. I grew up listening to Harold Budd, the Cocteau Twins, Muslimgauze, Brian Eno, Ryuichi Sakamoto and Aphex Twin. I think their spirits are probably all floating around somewhere in these ghostly, misty messages.</p>
+  body: <p>For some fated reason, after arriving on the Island, I was convinced that I was going to die, and that this would happen very soon. (I wrote about this in the liner notes for the 2017 LP <em>Misted Almond Legacy</em>, which I began recording many months after making these songs). I had left behind all of my musical instruments on the East Coast, and promised myself that I would make no music for at least six months while I settled into what was going to be my new home. These bare recordings were made with the most limited musical options I had at hand (I was even forced to use my laptop’s keyboard as a virtual synth to create some of these pieces). Something primal and basic was coming from me, I was compelled to make these. Ambient sounds, calming vibes, healing tones, phrases of care. I grew up listening to Harold Budd, the Cocteau Twins, Muslimgauze, Brian Eno, Ryuichi Sakamoto and Aphex Twin. I think their spirits are probably all floating around somewhere in these ghostly, misty messages.</p>
   italic: true
 - type: wrap
   image: media/images/warm-kingdom-hawaii.webp

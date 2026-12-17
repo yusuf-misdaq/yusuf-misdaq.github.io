@@ -21,6 +21,26 @@ jobs:
           node-version: 20
       - run: npm install --no-save --no-package-lock js-yaml@4.1.0
       - run: node tools/build.mjs
+      # inspirations wall: cut each uploaded picture out, as if by a slightly drunk hand with scissors (tools/cutout.py)
+      - id: cut
+        run: echo "need=$(python3 tools/cutout.py --need)" >> "$GITHUB_OUTPUT"
+      - if: steps.cut.outputs.need == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: steps.cut.outputs.need == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cutcache
+            ~/.u2net
+            ~/.rembg
+            ~/.cache/pip
+          key: cutouts-${{ hashFiles('content/inspirations.json', 'tools/cutout.py') }}
+          restore-keys: cutouts-
+      - if: steps.cut.outputs.need == 'true'
+        run: pip install "rembg[cpu]==2.0.93" && python tools/cutout.py
+        continue-on-error: true
       - run: rm -rf node_modules
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

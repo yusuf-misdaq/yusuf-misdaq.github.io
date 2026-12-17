@@ -48,7 +48,7 @@ blocks:
   - media/images/shedark-mirosa-childhood.jpg
 - type: poster
   text: O, Power of this universe, enter my being! O, Power of Love! Enter my being! I can (see You) I know I can (see You).
-  by: Mirosa, track 12
+  by: Mirosa, track 8
   colour: pink
   size: medium
 - type: credits

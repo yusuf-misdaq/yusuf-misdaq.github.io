@@ -537,7 +537,7 @@ function Block({ b, i }) {
       </div>`;
       return html`<div class=${'w-text' + (b.italic ? ' itx' : '') + tight}><${Rich} body=${b.body} cls=${b.dropcap ? 'dropcap' : ''} /></div>`;
     case 'wrap':
-      return html`<div class=${'w-text wrapbox' + tight}>
+      return html`<div class=${'w-text wrapbox' + (b.italic ? ' itx' : '') + tight}>
         ${b.image ? html`<figure class=${'wrapfig ' + (b.side === 'right' ? 'right' : 'left') + (b.small ? ' third' : '')}><img src=${b.image} alt=${b.alt || ''} loading="lazy" /><${Cap} text=${b.caption} /></figure>` : null}
         <${Rich} body=${b.body} />
       </div>`;

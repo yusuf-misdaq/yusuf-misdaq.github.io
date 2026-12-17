@@ -437,11 +437,7 @@
     },
     {
       "name": "Silvio Rodríguez",
-      "noCut": false,
-      "hidden": false
-    },
-    {
-      "name": "Radiohead",
+      "image": "media/images/images-2.jpeg",
       "noCut": false,
       "hidden": false
     },
@@ -452,6 +448,7 @@
     },
     {
       "name": "Tom Baker",
+      "image": "media/images/pom09-jpg.webp",
       "noCut": false,
       "hidden": false
     },

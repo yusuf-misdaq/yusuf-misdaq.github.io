@@ -1,0 +1,49 @@
+# when a picture is uploaded (e.g. through the CMS), shrink it if it's bigger than the site needs,
+# commit the smaller version in its place, then republish. only newly added pictures are touched.
+name: Shrink new uploads
+on:
+  push:
+    branches: [main]
+    paths: ['media/images/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: shrink
+  cancel-in-progress: false
+jobs:
+  shrink:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: List new pictures
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if git cat-file -e "$BEFORE" 2>/dev/null; then
+            git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- media/images > /tmp/new.txt
+          else
+            git diff --name-only --diff-filter=A HEAD~1 HEAD -- media/images > /tmp/new.txt || true
+          fi
+          cat /tmp/new.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/shrink.py /tmp/new.txt
+      - name: Commit smaller pictures and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- media/images; then echo "nothing to shrink"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/images
+          git commit -m "Shrink new uploads"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && break
+            sleep 5
+          done
+          gh workflow run deploy.yml --ref main

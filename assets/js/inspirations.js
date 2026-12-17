@@ -22,7 +22,7 @@ ${(v.menu || []).map((m) => html`
 <div class="viewport" aria-label="a wall of inspirations: drag or use two fingers to move, pinch to zoom">
 <div class="wall">
 ${(v.pieces || []).map((p) => p.image
-  ? html`<figure class="piece" style="left: ${p.x}px; top: ${p.y}px; width: ${p.w}px; transform: rotate(${p.r}deg); z-index: ${p.z}" tabindex="0" aria-label=${p.aria}><img src=${p.image} alt=${p.name} draggable="false" /><figcaption class="pcard"><span class="pn">${p.name}</span></figcaption></figure>`
+  ? html`<figure class="piece" style="left: ${p.x}px; top: ${p.y}px; width: ${p.w}px; transform: rotate(${p.r}deg); z-index: ${p.z}" tabindex="0" aria-label=${p.aria}><img src=${p.image} alt=${p.name} draggable="false" loading="lazy" decoding="async" /><figcaption class="pcard"><span class="pn">${p.name}</span></figcaption></figure>`
   : html`<figure class=${'piece nameonly' + p.big} style="left: ${p.x}px; top: ${p.y}px; transform: rotate(${p.r}deg); z-index: ${p.z}" tabindex="0" aria-label=${p.aria}><span class="pname">${p.name}</span></figure>`)}
 </div>
 <span class="hint">drag · pinch to zoom</span>

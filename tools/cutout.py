@@ -11,7 +11,7 @@ Run by the publish workflow:  python3 tools/cutout.py
 """
 import hashlib, json, os, re, sys, zlib
 
-VERSION = 'v1'
+VERSION = 'v2'
 SRC = 'content/inspirations.json'
 OUT = 'media/cut'
 CACHE = os.path.expanduser('~/.cutcache')   # outside the site, so it is never published
@@ -74,7 +74,9 @@ def cut(path, name, session):
     pad = 6
     y0, y1, x0, x1 = max(0, ys.min() - pad), min(h, ys.max() + pad), max(0, xs.min() - pad), min(w, xs.max() + pad)
     rgba = np.dstack([rgb, alpha])[y0:y1, x0:x1]
-    return Image.fromarray(rgba, 'RGBA')
+    out = Image.fromarray(rgba, 'RGBA')
+    out.thumbnail((800, 800), Image.LANCZOS)   # plenty for the wall, even zoomed in; keeps each one small
+    return out
 
 
 def main():

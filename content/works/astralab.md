@@ -104,9 +104,13 @@ blocks:
   style: poster
   text: Astralab is a dream realized… listen to each other’s stories, and affirm each other’s humanity.
   by: Imaan
+- type: clip
+  file: media/video/astralab-arch-window.mp4
+  size: text
 - type: quote
   style: poster
   text: There is no material equivalent for the cultural value Astralab has cultivated.
   by: Shireen
+  beside: true
 coverVideo: media/video/astralab-arch-window.mp4
 ---

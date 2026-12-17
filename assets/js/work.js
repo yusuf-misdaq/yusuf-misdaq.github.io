@@ -626,7 +626,7 @@ function Block({ b, i }) {
       return html`<${Video} b=${b} />`;
     case 'clip':
       if (!b.file) return null;
-      return html`<figure class=${width(b.size, 'wide') + ' clip' + tight}><video src=${b.file} autoplay muted loop playsinline preload="metadata"></video><${Cap} text=${b.caption} /></figure>`;
+      return html`<figure class=${width(b.size, 'wide') + ' clip' + tight}><video ref=${quietPlay} src=${b.file} autoplay muted loop playsinline preload="metadata"></video><${Cap} text=${b.caption} /></figure>`;
     case 'audio':
       if (!b.file && !b.url) return null;
       if ((b.chapters && b.chapters.length) || b.transcript || b.cues) return html`<${Listen} b=${b} />`;

@@ -113,6 +113,9 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .duo.fix-r{grid-template-columns:minmax(0,1fr) auto;max-width:1100px}
 .duo > figure.img{width:min(380px,38vw)}
 .duo > figure.img img{width:100%;max-height:none}
+/* a looping clip beside words: tall and generous on laptops */
+.duo > figure.clip{width:min(440px,40vw)}
+@media (max-width:760px){.duo > figure.clip{width:min(100%,360px);justify-self:center}}
 /* a smaller snapshot, set at an angle; with "zoom" a click shows it full size */
 .duo > figure.img.snap{width:min(270px,30vw);justify-self:center;transform:rotate(-3deg)}
 figure.img.snap img{box-shadow:0 8px 22px rgba(30,43,85,.28);border-radius:2px}

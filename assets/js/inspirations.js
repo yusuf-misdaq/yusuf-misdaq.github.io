@@ -121,7 +121,7 @@ class Component extends DCLogic {
       const R = (a, b) => a + Math.random() * (b - a);
       const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
       const W = { small: 300, medium: 340, large: 440 };
-      const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && (p.name || '').trim());
+      const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && (p.name || '').trim() && p.image); // only people with a picture appear
       // a loose grid over the whole wall, enough cells for everyone; pictures take the cells nearest the opening view
       const cols = 7, rows = Math.max(4, Math.ceil(list.length / cols)), cw = 2400 / cols, ch = 1560 / rows;
       const cells = [];

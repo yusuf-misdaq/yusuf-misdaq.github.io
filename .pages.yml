@@ -615,7 +615,7 @@ content:
             summary: "{fields.name}"
         fields:
           - { name: name, label: Name, type: string, required: true }
-          - { name: image, label: "Picture (a cut-out PNG or WebP looks best; until there is one, the name shows on its own)", type: image, options: { path: media/images } }
+          - { name: image, label: "Picture (any photo; it is cut out automatically. The person only appears on the wall once there is one)", type: image, options: { path: media/images } }
           - name: size
             label: Size on the wall
             type: select

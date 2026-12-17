@@ -591,6 +591,9 @@ body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-but
   .tcard{transform:rotate(var(--rot,0deg))}
   .tc-large{width:100%}
 }
+/* silent looping clips never show Safari's big play button (it appears when Low Power Mode holds autoplay back); the first touch starts them */
+.wk-vid::-webkit-media-controls,.clip video::-webkit-media-controls,.tc-photo video::-webkit-media-controls,.scene-bg video::-webkit-media-controls{display:none!important}
+.wk-vid::-webkit-media-controls-start-playback-button,.clip video::-webkit-media-controls-start-playback-button,.tc-photo video::-webkit-media-controls-start-playback-button,.scene-bg video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 </style>
 </head>
 <body>

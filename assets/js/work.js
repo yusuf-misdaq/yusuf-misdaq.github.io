@@ -232,7 +232,24 @@ const seq = (items) => items.reduce((out, it, k) => {
 }, []).map((x) => x.el);
 const one = ([b, i]) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Block} b=${b} i=${i} /></div>` : html`<${Block} b=${b} i=${i} />`;
 // phones (iPhones especially) only autoplay a clip that is muted as an attribute, so it is set by hand
-const quietPlay = (el) => { if (!el) return; el.muted = true; el.setAttribute('muted', ''); const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); };
+// Safari is fussier: it only autoplays a clip that is already muted and inline when it starts loading, and calling
+// play() too early (before the clip is on the page) can switch its autoplay off. so: mute first, then try to play
+// once it is on the page and has something to show, and again on the visitor's first touch, scroll or key
+// (iPhones in Low Power Mode allow it then)
+const QUIET = new Set();
+const tryPlay = (el) => { if (el && el.isConnected && el.paused) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } };
+const wake = () => QUIET.forEach((el) => { if (!el.isConnected) QUIET.delete(el); else tryPlay(el); });
+['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach((ev) => window.addEventListener(ev, wake, { passive: true }));
+const quietPlay = (el) => {
+  if (!el || el._quiet) return;
+  el._quiet = true;
+  el.muted = true; el.defaultMuted = true; el.playsInline = true;
+  el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+  QUIET.add(el);
+  ['loadeddata', 'canplay'].forEach((ev) => el.addEventListener(ev, () => tryPlay(el)));
+  requestAnimationFrame(() => requestAnimationFrame(() => tryPlay(el)));
+  setTimeout(() => tryPlay(el), 600);
+};
 function Scene({ s, top, children }) {
   return html`<section class=${'scene w-full' + (top ? ' top' : '')}>
     <div class="scene-bg" aria-hidden="true">${s.video ? html`<video ref=${quietPlay} src=${s.video} poster=${s.image || ''} autoplay muted loop playsinline preload="auto"></video>` : s.image ? html`<img src=${s.image} alt="" loading=${top ? 'eager' : 'lazy'} />` : null}</div>

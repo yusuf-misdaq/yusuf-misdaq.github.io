@@ -9,7 +9,7 @@ hidden: false
 blocks:
 - type: quote
   style: poster
-  text: Christina and Yusuf are two beautiful souls that have put such effort into Astralab. There’s nothing like it in LA.
+  text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
   by: Lila @lilyeagla
   byLink: https://www.instagram.com/lilyeagla/
 - type: image

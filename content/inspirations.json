@@ -406,6 +406,7 @@
     },
     {
       "name": "Ben Okri",
+      "image": "media/images/ben-okri-web-bw.jpg",
       "noCut": false,
       "hidden": false
     },
@@ -456,6 +457,7 @@
     },
     {
       "name": "William Shatner",
+      "image": "media/images/images.jpeg",
       "noCut": false,
       "hidden": false
     },

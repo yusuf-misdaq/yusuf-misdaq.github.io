@@ -198,7 +198,7 @@ function scenes(blocks) {
 }
 // a block marked "beside" sits to the right of the block before it on laptops (stacked on phones)
 const seq = (items) => items.reduce((out, it, k) => {
-  if (it[0].beside && k > 0 && out.length && !out[out.length - 1].duo) { const prev = out.pop(); out.push({ duo: true, el: html`<div class="duo">${prev.el}${one(it)}</div>` }); }
+  if (it[0].beside && k > 0 && out.length && !out[out.length - 1].duo) { const prev = out.pop(); out.push({ duo: true, el: html`<div class=${'duo' + (it[0].type === 'bandcamp' ? ' fix-r' : '')}>${prev.el}${one(it)}</div>` }); }
   else out.push({ el: one(it) });
   return out;
 }, []).map((x) => x.el);
@@ -670,7 +670,8 @@ function Block({ b, i }) {
       // a whole album pasted as Bandcamp's "large" player keeps its artwork and tracklist; everything else shows as the slim bar
       const album = /size=large/.test(m[0]) && /album=/.test(m[0]) && !/track=/.test(m[0]);
       const src = album ? m[0] : m[0].replace(/size=large/, 'size=small');
-      return html`<div class=${'w-text bcamp' + (album ? ' album' : '') + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless></iframe></div>`;
+      const hm = album && String(b.code || '').match(/height:\s*(\d+)px/); // keep the height Bandcamp's code asked for (it depends on the tracklist)
+      return html`<div class=${'w-text bcamp' + (album ? ' album' : '') + tight}><iframe src=${src} title=${b.title || 'Bandcamp player'} loading="lazy" seamless style=${hm ? 'height:' + hm[1] + 'px' : null}></iframe></div>`;
     }
     case 'wave':
       return html`<${Wave} b=${b} />`;

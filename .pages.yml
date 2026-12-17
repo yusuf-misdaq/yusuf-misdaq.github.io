@@ -442,10 +442,11 @@ content:
                   - { name: by, label: "Who (outlet, or name)", type: string }
                   - { name: where, label: "Where (for people), e.g. Amman, Jordan", type: string }
           - name: bandcamp
-            label: Bandcamp player (one track)
+            label: Bandcamp player (a track, or a whole album)
             fields:
-              - { name: code, label: "Paste Bandcamp's embed code here (Share / Embed → small player)", type: text }
-              - { name: title, label: Track name (for screen readers), type: string }
+              - { name: code, label: "Paste Bandcamp's embed code here (Share / Embed: small player for a track; large player for a whole album)", type: text }
+              - { name: title, label: Track or album name (for screen readers), type: string }
+              - { name: beside, label: "Sit to the right of the block above (laptops)", type: boolean }
           - name: crate
             label: Record crate (mixes from SoundCloud)
             fields:

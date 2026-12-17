@@ -31,6 +31,7 @@ blocks:
   body: <p>Emotionally, the pieces were made in a strange spirit of acceptance at what I thought was my fate, I was letting go. It was a strangely beautiful time, when all the things that happened in my waking life felt completely like a dream, each day filled with mystical and unexplainable coincidences. I took long walks, went to visit caves and sat in them, ascended beautiful green mountains. My mouth always was closed. And whatever love or life was left in my still-grieving / actively-recovering heart was captured in these very simple, basic recordings when I got home. The warmth I felt as I beheld the beautiful Kingdom of Hawai‘i was matched by the inner-warmth I was feeling as I, on some level, began looking past this life and set my thoughts on what is to come after the final sunset (that’s the <em>other</em> Kingdom in the EP’s title; although the Kingdom of childhood might be a third interpretation).</p>
   italic: true
   tight: true
+  caption: Pali Lookout, Honolulu
 - type: text
   italic: true
   tight: true

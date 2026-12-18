@@ -10,7 +10,7 @@ blocks:
 - type: text
   body: <p>Upon the release of Maghreb Isha &amp; Space LP, and the documentary [No Title], by Yusuf Misdaq. May 3rd, 2010. Gratitude to Monica Villavicencio.</p>
 - type: playlist
-  title: mastakai · innerviews
+  title: yusuf misdaq · may 3rd, 2010 · innerviews
   items:
   - title: wordlessness
     url: https://archive.org/download/mastakai-innerviews-press-release-2010-05-incidental-unity/MASTAKAI%20-%20Innerviews%20%28Press%20Release%2C%202010%29%20-%2001%20Wordlessness.mp3

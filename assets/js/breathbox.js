@@ -1,13 +1,13 @@
 // the breath box: a small lapis menu box with no words. a drift of gold dust crosses it left to right, rising for
 // two seconds (the in-breath) and falling for three (the out-breath), and a number on its right goes up by one each
-// time: the visitor's own breaths on this site, counted at a calm resting pace of 10.5 a minute (about 5.7 s each,
+// time: the visitor's own breaths on this site, counted at a calm resting pace of 10 a minute (6 s each,
 // in-breath to out-breath 1:2),
 // only while the site is open on screen. clicking it opens breath.html, where the secret is told.
 // light by design: one tiny canvas, one shared animation loop that sleeps whenever the page is hidden,
 // and the count kept in this browser only.
 import { html, Component } from './vendor/preact-htm.js';
 
-const KEY = 'ym-breaths', CYCLE = 60000 / 10.5; export const RISE = 1 / 3; // 10.5 breaths a minute (about 5.7 s each); in-breath to out-breath 1:2
+const KEY = 'ym-breaths', CYCLE = 60000 / 10; export const RISE = 1 / 3; // 10 breaths a minute; in-breath to out-breath 1:2
 let count = 0;
 try { count = Math.max(0, parseInt(localStorage.getItem(KEY) || '0', 10) || 0); } catch (e) {}
 const boxes = new Set();

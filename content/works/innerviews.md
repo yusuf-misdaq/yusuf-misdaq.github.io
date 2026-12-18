@@ -3,10 +3,12 @@ title: Innerviews
 form: talk
 year: '2010'
 details: press release · may 3, 2010
-line: six short spoken pieces, released alongside maghreb isha & space and the documentary [no title]
+line: six short spoken pieces, released alongside maghreb isha & space & the documentary [no title]
 cover: media/images/innerviews-06.jpg
 hidden: false
 blocks:
+- type: text
+  body: <p>Upon the release of Maghreb Isha &amp; Space LP, and the documentary [No Title], by Yusuf Misdaq. May 3rd, 2010. Gratitude to Monica Villavicencio.</p>
 - type: playlist
   title: mastakai · innerviews
   items:

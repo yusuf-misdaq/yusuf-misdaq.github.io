@@ -4,7 +4,34 @@
 import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
 import { Header } from './chrome.js';
-import { breaths } from './breathbox.js';
+import { breaths, breatheWith, arc, RISE } from './breathbox.js';
+
+// the big backdrop: the menu box's gold dust, many times larger, drifting across the whole page behind the circles
+// in time with it. lighter on phones (fewer specks)
+function backdrop(cv) {
+  let s = 4049;
+  const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  const phone = window.innerWidth <= 760;
+  const dust = Array.from({ length: phone ? 60 : 150 }, () => ({ lag: r() * 0.42, dy: (r() - 0.5) * (phone ? 70 : 150), sz: (phone ? 1 : 1.4) + r() * (phone ? 2.2 : 3.4), tw: r() * 6.28, c: r() < 0.55 ? '227,196,126' : '214,178,94', streak: r() < 0.22 }));
+  let w = 0, h = 0, ctx = null;
+  const size = () => { const k = Math.min(window.devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = Math.round(w * k); cv.height = Math.round(h * k); ctx = cv.getContext('2d'); ctx.setTransform(k, 0, 0, k, 0, 0); };
+  size();
+  const ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(cv);
+  const stop = breatheWith({ draw(p) {
+    if (!ctx || !w) return;
+    ctx.clearRect(0, 0, w, h);
+    const x0 = w * 0.04, x1 = w * 0.96, top = h * 0.12, bot = h * 0.88;
+    for (const d of dust) {
+      const q = p - d.lag; if (q < 0) continue;
+      const x = x0 + (x1 - x0) * q, y = bot - (bot - top) * arc(q) + d.dy * (0.4 + 0.6 * arc(q));
+      const a = Math.min(1, q * 8) * Math.min(1, (1 - q) * 6) * (0.28 + 0.27 * Math.sin(d.tw + p * 18));
+      ctx.fillStyle = 'rgba(' + d.c + ',' + a.toFixed(3) + ')';
+      if (d.streak) { ctx.save(); ctx.translate(x, y); ctx.rotate(q < RISE ? -0.6 : 0.5); ctx.fillRect(-d.sz * 1.6, -d.sz * 0.35, d.sz * 3.2, d.sz * 0.7); ctx.restore(); }
+      else { ctx.beginPath(); ctx.arc(x, y, d.sz, 0, 6.283); ctx.fill(); }
+    }
+  } });
+  return () => { stop(); if (ro) ro.disconnect(); };
+}
 
 const KEY = 'ym-dhikr';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
@@ -33,8 +60,9 @@ class Breath extends Component {
     const box = this.base.querySelector('.ring');
     const fit = () => { const w = box.clientWidth; if (w !== this.state.size) this.setState({ size: w }); };
     fit(); this.ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (this.ro) this.ro.observe(box); else window.addEventListener('resize', fit);
+    this.bd = backdrop(this.base.querySelector('.br-dust'));
   }
-  componentWillUnmount() { window.removeEventListener('breath', this.up); clearTimeout(this.t); if (this.ro) this.ro.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('breath', this.up); clearTimeout(this.t); if (this.ro) this.ro.disconnect(); if (this.bd) this.bd(); }
   list() {
     // before a dhikr is chosen, the middle circle only says 'select your dhikr'; once one is chosen it goes for good,
     // and a salawat circle takes the place on the edge that the chosen one left
@@ -66,6 +94,8 @@ class Breath extends Component {
     return html`<div class="br-page">
       <${Header} here="breath" />
       <main class="br">
+        <div class="br-stage">
+        <canvas class="br-dust" aria-hidden="true"></canvas>
         <h1 class="br-title">breaths</h1>
         <div class="ring" style=${'--D:' + D.toFixed(1) + 'px'}>
           ${list.map((x, k) => {
@@ -85,26 +115,24 @@ class Breath extends Component {
               <span class="dk-mid">${x.select
                 ? html`<span class="dk-sel">select your dhikr</span>`
                 : x.salawat
-                  ? (inMid ? html`<span class="dk-open"><span class="dk-sal">allahumma salli ‘ala Muhammadin wa ‘ala aali Muhammadin wa sallim</span><span class="dk-snum">${c.n}</span></span>` : html`<span class="dk-sel">salawat</span>`)
-                  : html`<span class="dk-ar" lang="ar">${x.arabic || x.words}</span>`}</span>
+                  ? (inMid ? html`<span class="dk-open"><span class="dk-sal">allahumma salli ‘ala Muhammadin wa ‘ala aali Muhammadin wa sallim</span><span class="dk-snum">${c.n}</span></span>` : html`<span class="dk-ar" lang="ar">صَلَوَات</span>`)
+                  : inMid
+                    ? html`<span class="dk-open"><span class="dk-ar" lang="ar">${x.arabic || x.words}</span>${x.words && x.arabic ? html`<span class="dk-tr">${x.words}</span>` : null}<span class="dk-ct">${c.n} / ${x.target}${c.r ? html`<br />rounds ${c.r}` : null}</span></span>`
+                    : html`<span class="dk-ar" lang="ar">${x.arabic || x.words}</span>`}</span>
             </button>`;
           })}
+          ${!mid.select && (mc.n || mc.r) && size ? html`<button type="button" class="dk-x" style=${'top:' + (size / 2 + D / 2 + 6).toFixed(0) + 'px'} onClick=${() => this.reset(mid.id)}>reset</button>` : null}
         </div>
-        <div class="dk-cap">
-          ${mid.select ? null : mid.salawat ? html`<p class="dk-w">salawat</p>` : mid.words ? html`<p class="dk-w">${mid.words}</p>` : null}
-          ${mid.select ? null : html`<p class="dk-c">${mid.open ? (mc.n ? 'tap the centre to count' : 'tap the centre to begin') : mc.n + ' / ' + mid.target + (mc.r ? ' · rounds ' + mc.r : '')}</p>`}
-          ${!mid.select && (mc.n || mc.r) ? html`<button type="button" class="dk-x" onClick=${() => this.reset(mid.id)}>reset</button>` : null}
-          <p class="dk-hint">${mid.select ? 'tap a circle around the edge to begin' : 'tap a circle around the edge to bring it to the centre'}</p>
         </div>
         <section class="br-top">
           <p class="br-kick">the secret count</p>
           <p class="br-h">you have taken about <b>${b.toLocaleString()}</b> breaths here.</p>
-          <p class="br-how">counted while this site is open on your screen, at the calm pace of a resting breath: ten a minute, each out-breath twice as long as the in-breath. the gold dust in the menu box rises for the in-breath and falls for the out-breath. the count lives only in your browser.</p>
+          <p class="br-how">counted while this site is open on your screen, at the calm pace of a resting breath: ten a minute.</p>
           <a class="br-cert" href="certificate.html">certificate</a>
         </section>
         <figure class="br-q">
-          <p>“This entire spiritual path is about breath. If you keep your breath safe, you’d be successful. If you forget your breath, you fail.”</p>
-          <footer>— a teaching of the naqshbandi sufi order, from <a href="work.html?w=sufi-meditation-hindu-temple">sufism in the temple</a>, 2023</footer>
+          <p>“This Order is built on breath. So it is a must for everyone to safeguard his breath in the time of his inhalation and exhalation, and further, to safeguard his breath in the interval between the inhalation and exhalation.”</p>
+          <footer>— shah bahauddin naqshband, on <a href="https://naqshbandi.org/?p=1798" target="_blank" rel="noopener">hosh dar dam</a> (awareness in the breath)</footer>
         </figure>
       </main>
     </div>`;

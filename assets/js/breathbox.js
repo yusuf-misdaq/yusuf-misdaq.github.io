@@ -7,7 +7,7 @@
 // and the count kept in this browser only.
 import { html, Component } from './vendor/preact-htm.js';
 
-const KEY = 'ym-breaths', CYCLE = 60000 / 10, RISE = 1 / 3; // 10 breaths a minute; in-breath to out-breath 1:2
+const KEY = 'ym-breaths', CYCLE = 60000 / 10; export const RISE = 1 / 3; // 10 breaths a minute; in-breath to out-breath 1:2
 let count = 0;
 try { count = Math.max(0, parseInt(localStorage.getItem(KEY) || '0', 10) || 0); } catch (e) {}
 const boxes = new Set();
@@ -15,6 +15,9 @@ const boxes = new Set();
 let last = 0, carry = 0, raf = 0;
 
 export const breaths = () => count;
+// other drawings that breathe in time with the box (the breath page's big backdrop): { draw(p) }, p = 0..1 through a breath
+const others = new Set();
+export function breatheWith(d) { others.add(d); wake(); return () => others.delete(d); }
 function add() {
   count += 1;
   try { localStorage.setItem(KEY, String(count)); } catch (e) {}
@@ -28,16 +31,17 @@ function step(now) {
   if (last) { carry += Math.min(1000, now - last); while (carry >= CYCLE) { carry -= CYCLE; add(); } }
   last = now;
   boxes.forEach((b) => b.draw(carry / CYCLE));
+  others.forEach((d) => d.draw(carry / CYCLE));
   raf = requestAnimationFrame(step);
 }
-function wake() { if (!raf && boxes.size && !document.hidden) { last = 0; raf = requestAnimationFrame(step); } }
+function wake() { if (!raf && (boxes.size || others.size) && !document.hidden) { last = 0; raf = requestAnimationFrame(step); } }
 document.addEventListener('visibilitychange', wake);
 
 // the dust: each speck trails a little behind the one before, with its own height, size and shimmer
 const rnd = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const R = rnd(7919);
 const DUST = Array.from({ length: 26 }, () => ({ lag: R() * 0.32, dy: (R() - 0.5) * 9, sz: 0.6 + R() * 1.6, tw: R() * 6.28, c: R() < 0.55 ? '227,196,126' : '214,178,94', streak: R() < 0.2 }));
-const arc = (p) => (p < RISE ? Math.sin((p / RISE) * Math.PI / 2) : Math.cos(((p - RISE) / (1 - RISE)) * Math.PI / 2));
+export const arc = (p) => (p < RISE ? Math.sin((p / RISE) * Math.PI / 2) : Math.cos(((p - RISE) / (1 - RISE)) * Math.PI / 2));
 
 export class BreathBox extends Component {
   // the number is written straight into the page (not by the menu's own redraws, which would leave a second copy behind)

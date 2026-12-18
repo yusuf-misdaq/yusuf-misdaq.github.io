@@ -52,7 +52,20 @@ class Press extends Component {
   componentDidMount() {
     let still = false;
     try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (!still) this.t = setInterval(() => { if (!this.hold && !document.hidden) this.setState({ hero: (this.state.hero + 1) % Math.max(1, this.heroes().length) }); }, 8000);
+    this.touch = false;
+    try { this.touch = matchMedia('(hover: none) and (pointer: coarse)').matches; } catch (e) {}
+    // phones turn a little faster (every 5.5 s) than computers (8 s)
+    if (!still) this.restart = () => { clearInterval(this.t); this.t = setInterval(() => { if (!this.hold && !document.hidden) this.next(); }, this.touch ? 5500 : 8000); };
+    if (this.restart) this.restart();
+  }
+  next() { this.setState({ hero: (this.state.hero + 1) % Math.max(1, this.heroes().length) }); }
+  // phones: holding a finger on the quote keeps it still; a quick tap anywhere on it moves on to the next one
+  down() { if (!this.touch) return; this.hold = true; this.downAt = Date.now(); }
+  up(e) {
+    if (!this.touch) return;
+    this.hold = false;
+    const quick = Date.now() - (this.downAt || 0) < 400;
+    if (quick && !(e.target.closest && e.target.closest('.pr-dots'))) { this.next(); if (this.restart) this.restart(); }
   }
   componentWillUnmount() { clearInterval(this.t); }
   // the rotating quotes, in their own order (heroOrder), whatever their place in the list below
@@ -63,13 +76,13 @@ class Press extends Component {
     return html`<div style="--ink: #1E2B55; background: #F4EBD6; min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; padding: 0 32px 28px">
       <${Header} here="press" />
       <main class="pr">
-        ${h ? html`<section class="pr-hero lapis" onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }} aria-live="polite">
+        ${h ? html`<section class="pr-hero lapis" onMouseEnter=${() => { if (!this.touch) this.hold = true; }} onMouseLeave=${() => { if (!this.touch) this.hold = false; }} onPointerDown=${() => this.down()} onPointerUp=${(e) => this.up(e)} onPointerCancel=${() => { this.hold = false; }} aria-live="polite">
           <${Flecks} list=${cachedFlecks('press-hero', 1)} />
           <blockquote class="pr-hq above" key=${'h' + hero}>
             <p class="pr-hq-t">“${h.heroText || h.short}”</p>
             <footer class="pr-hq-by">— ${h.by}<span>, ${h.heroRole || h.role}</span></footer>
           </blockquote>
-          ${H.length > 1 ? html`<div class="pr-dots above">${H.map((_, i) => html`<button type="button" class=${i === hero % H.length ? 'on' : ''} aria-label=${'quote ' + (i + 1)} onClick=${() => this.setState({ hero: i })}></button>`)}</div>` : null}
+          ${H.length > 1 ? html`<div class="pr-dots above">${H.map((_, i) => html`<button type="button" class=${i === hero % H.length ? 'on' : ''} aria-label=${'quote ' + (i + 1)} onClick=${() => { this.setState({ hero: i }); if (this.restart) this.restart(); }}></button>`)}</div>` : null}
         </section>` : null}
         <nav class="pr-tabs" aria-label="press by medium">
           ${TABS.map((t) => html`<button type="button" class=${t === tab ? 'on' : ''} aria-pressed=${t === tab ? 'true' : 'false'} onClick=${() => this.setState({ tab: t })}>${t}</button>`)}

@@ -71,6 +71,8 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .pr-dots button{width:12px;height:12px;padding:0;border-radius:50%;border:1.5px solid #E3C47E;background:transparent;cursor:pointer}
 .pr-dots button.on{background:#E3C47E}
 .pr-dots button:focus-visible{outline:2px solid #F4EBD6;outline-offset:3px}
+/* phones: bigger dots with a generous invisible touch area, and the whole quote is tappable */
+@media (hover: none) and (pointer: coarse){.pr-hero{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.pr-dots{gap:22px}.pr-dots button{width:16px;height:16px;box-sizing:content-box;border-width:2px;background-clip:content-box;padding:0;margin:0;position:relative}.pr-dots button::after{content:'';position:absolute;inset:-12px}}
 .pr-tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin:40px 0 10px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.03em}
 .pr-tabs button{border:0;background:none;padding:8px 0;min-height:44px;cursor:pointer;font:inherit;color:#2E4A8C;text-transform:lowercase}
 .pr-tabs button:hover{color:#1E2B55}

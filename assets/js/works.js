@@ -1,6 +1,7 @@
 // generated from the design canvas board; edit content in /content, not here.
 import { html, render, Component as PreactComponent } from './vendor/preact-htm.js';
 import { loadContent, pageProps } from './site.js';
+import { BreathBox } from './breathbox.js';
 
 const KEEP = (window.__worksKeep = window.__worksKeep || {});
 
@@ -48,6 +49,7 @@ function tpl(v) {
 ${(v.menu || []).map((m) => html`
 <a href=${m.href} class="mi" aria-current=${m.current} aria-label=${m.aria}><span class="mbox"><span class="fx" aria-hidden="true">${(m.fk || []).map((f) => html`<i class="fk" style="left: ${f.x}%; top: ${f.y}%; width: ${f.w}px; height: ${f.h}px; transform: translate(-50%, -50%) rotate(${f.r}deg); opacity: ${f.o}; background: ${f.c}; border-radius: ${f.br}; filter: blur(${f.b}px)"></i>`)}</span><span class="poe ${m.sw}">${m.name}</span><span class="real" aria-hidden="true">${m.gen}</span></span><span class="gen" aria-hidden="true">${m.gen}</span></a>
 `)}
+<${BreathBox} />
 </nav>
 </header>
 

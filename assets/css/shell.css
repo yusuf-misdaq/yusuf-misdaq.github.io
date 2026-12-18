@@ -99,3 +99,10 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
   #bside .bs-f3{--x:0.05;--y:1}
   #bside .bs-time{--x:-0.5;--y:1.6}
 }
+
+/* ---- the breath box: the 7th menu box (no words; gold dust rising and falling, and a count) ---- */
+.mi.breathbox .mbox{padding:0}
+.breathbox .bb-dust{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.breathbox .bb-n{position:absolute;right:9px;top:50%;transform:translateY(-50%);z-index:1;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:16px;line-height:1;letter-spacing:-0.03em;color:#E3C47E;font-variant-numeric:tabular-nums}
+.mi.breathbox:hover .mbox,.mi.breathbox:focus-visible .mbox{background:#25336A}
+@media (min-width:1280px){nav.menu{grid-template-columns:repeat(6,150px) 76px;column-gap:6px}.mi.breathbox{width:76px}}

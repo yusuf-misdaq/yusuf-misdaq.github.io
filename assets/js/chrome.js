@@ -1,5 +1,6 @@
 // shared page chrome for hand-built pages: lapis flecks, the header (name box + rotating menu) and the footer.
 import { html, Component } from './vendor/preact-htm.js';
+import { BreathBox } from './breathbox.js';
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -89,6 +90,7 @@ export class Header extends Component {
             <span class="mbox"><${Flecks} list=${cachedFlecks('menu' + k, 0.55)} /><span class=${'poe sw' + this.state.mf[k]}>${name}</span><span class="real" aria-hidden="true">${d.gen}</span></span>
             <span class="gen" aria-hidden="true">${d.gen}</span>
           </a>`; })}
+        <${BreathBox} here=${here === 'breath'} />
       </nav>
     </header>`;
   }

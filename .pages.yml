@@ -666,6 +666,24 @@ content:
             fields:
               - { name: title, label: "Title as shown in the player, e.g. song · album", type: string }
               - { name: file, label: "Audio file (mp3, about 3–6 MB)", type: file, options: { path: media/audio, extensions: [mp3, m4a, ogg] } }
+      - name: breath
+        label: Breath page (dhikr counters)
+        type: file
+        path: content/breath.json
+        format: json
+        fields:
+          - name: items
+            label: Counters (the open one is always first and isn't listed here)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.words} · {fields.target}"
+            fields:
+              - { name: arabic, label: Arabic (shown in the circle), type: string }
+              - { name: words, label: "In English letters, under the circle", type: string }
+              - { name: target, label: "Count for one round, e.g. 33", type: number }
+              - { name: hidden, label: Hide, type: boolean }
       - name: bside-photos
         label: B-side playa polaroids
         type: file

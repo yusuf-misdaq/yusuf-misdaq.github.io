@@ -4,7 +4,7 @@ import { html, render } from './vendor/preact-htm.js';
 import { Footer } from './chrome.js';
 import { deckPage } from './deck.js';
 
-const ROUTES = ['index.html', 'works.html', 'work.html', 'opportunities.html', 'inspirations.html', 'bio.html', 'contact.html', 'yushall.html', 'bsides.html', 'press.html'];
+const ROUTES = ['index.html', 'works.html', 'work.html', 'opportunities.html', 'inspirations.html', 'bio.html', 'contact.html', 'yushall.html', 'bsides.html', 'press.html', 'breath.html'];
 const app = document.getElementById('app');
 const me = document.currentScript || document.querySelector('script[data-page]');
 let unmount = null;

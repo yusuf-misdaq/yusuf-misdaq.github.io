@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "arabic": "سبحان الله",
+      "words": "subhan allah",
+      "target": 33,
+      "hidden": false
+    },
+    {
+      "arabic": "الحمد لله",
+      "words": "alhamdulillah",
+      "target": 33,
+      "hidden": false
+    },
+    {
+      "arabic": "الله أكبر",
+      "words": "allahu akbar",
+      "target": 33,
+      "hidden": false
+    },
+    {
+      "arabic": "الله",
+      "words": "allah",
+      "target": 99,
+      "hidden": false
+    },
+    {
+      "arabic": "أستغفر الله",
+      "words": "astaghfirullah",
+      "target": 100,
+      "hidden": false
+    },
+    {
+      "arabic": "لا إله إلا الله",
+      "words": "la ilaha illallah",
+      "target": 100,
+      "hidden": false
+    }
+  ]
+}

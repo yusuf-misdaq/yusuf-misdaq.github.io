@@ -42,10 +42,16 @@ blocks:
   image: media/images/if-you-ask-me-yes.webp
   side: left
   body: <p>“The album was funded by a Kickstarter campaign. I raised over five and a half thousand dollars in under 30 days. It was remarkable, and one of the first times I had dared / allowed myself to ask for help from others.</p>
+- type: image
+  image: media/images/if-you-ask-me-yes-session-2013.jpg
+  size: text
+  caption: Ebadullah Ebadi, Nistha Raj and Yusuf in session, July ’13
+  alt: Three musicians on Persian rugs with tabla, violin and guitar, seen from above
 - type: quote
   style: poster
   text: “When I recorded these sessions at the studio, the engineers were all laughing with me, we all got high together on these vocals, on this spirit.”
   by: Yusuf ‘Yoshi’ Misdaq
+  beside: true
 - type: text
   body: <p>“It is an epic album, it runs long, and I got very excited, which you can hear in the ecstatic utterances of many of the songs. The songs are life and spirit affirming. I suppose it’s all in the album title, really.</p><p>I created a physical CD copy that was held in a fabric sleeve hand-woven by a friend and featuring 33 stitches in dark green, my favorite colour.”</p>
 - type: poster

@@ -106,14 +106,14 @@ class Breath extends Component {
             const c = s[x.id] || { n: 0, r: 0 }, frac = x.target ? c.n / x.target : 0, path = ring(1013 + [...x.id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 99991, 7)); // each circle keeps its own shape
             return html`<button type="button" key=${x.id} class=${'dk-btn' + (inMid ? ' mid' : '') + (done === x.id ? ' done' : '') + (x.salawat ? ' dk-new' : '')}
               style=${size ? 'transform:translate(' + (cx - D / 2).toFixed(1) + 'px,' + (cy - D / 2).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')' : 'visibility:hidden'}
-              aria-label=${x.select ? 'select your dhikr from the circles around this one' : inMid ? (x.salawat ? 'salawat' : (x.words || x.arabic)) + ': ' + c.n + (x.target ? ' of ' + x.target : '') + '. press to count' : 'bring ' + (x.salawat ? 'salawat' : (x.words || x.arabic)) + ' to the centre'}
+              aria-label=${x.select ? 'remember your creator: choose a dhikr from the circles around this one' : inMid ? (x.salawat ? 'salawat' : (x.words || x.arabic)) + ': ' + c.n + (x.target ? ' of ' + x.target : '') + '. press to count' : 'bring ' + (x.salawat ? 'salawat' : (x.words || x.arabic)) + ' to the centre'}
               onClick=${() => (x.select ? null : inMid ? this.tap(x) : this.centre(x.id, order))}>
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <path class="dk-ring" d=${path} />
                 ${x.target ? html`<path class="dk-prog" d=${path} pathLength="1" style=${'stroke-dasharray:' + Math.min(1, frac).toFixed(4) + ' 1'} />` : null}
               </svg>
               <span class="dk-mid">${x.select
-                ? html`<span class="dk-sel">select your dhikr</span>`
+                ? html`<span class="dk-sel">remember your<br />creator</span>`
                 : x.salawat
                   ? (inMid ? html`<span class="dk-open"><span class="dk-sal">allahumma salli ‘ala Muhammadin wa ‘ala aali Muhammadin wa sallim</span><span class="dk-snum">${c.n}</span></span>` : html`<span class="dk-ar" lang="ar">صَلَوَات</span>`)
                   : inMid

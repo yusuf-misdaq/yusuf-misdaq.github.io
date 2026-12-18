@@ -80,7 +80,7 @@ function draw(cv, name) {
   signature(ctx, W / 2 - 180, 880);
   ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(W / 2 - 260, 905); ctx.lineTo(W / 2 + 260, 905); ctx.stroke();
   centre(ctx, 'Yusuf Misdaq', 945, '28px "IM Fell English", Georgia, serif');
-  centre(ctx, 'Certified by Yusuf Misdaq Inc.  ·  All rights reserved  ·  © Copyright  ·  ™ Trademark', 1030, 'italic 22px "IM Fell English", Georgia, serif', '#6B5030');
+  centre(ctx, 'This certificate is witnessed by the mighty unseen force that makes all things possible.', 1030, 'italic 24px "IM Fell English", Georgia, serif', '#6B5030');
 }
 
 class Cert extends Component {

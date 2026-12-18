@@ -94,7 +94,7 @@ class Press extends Component {
               ${q.logo ? html`<img class="pr-logo" src=${q.logo} alt=${q.role} loading="lazy" style=${'--rot:' + (tilt(q.by) * 0.35).toFixed(1) + 'deg'} />` : null}
               ${q.stamp ? html`<${Stamp} name=${q.stamp} style=${q.stampStyle || 'ring'} place=${q.stampPlace || ''} inkName=${q.stampInk} k=${quotes.indexOf(q)} />` : null}
               ${isOpen ? q.text.trim().split(/\n\s*\n/).map((para, n, all) => html`<p class="pr-full">${n === 0 ? '“' : ''}${para}${n === all.length - 1 ? '”' : ''}</p>`) : html`<p class="pr-short"><mark>“${q.short}”</mark></p>`}
-              <p class="pr-by">— ${q.by}<span>, ${q.role}</span></p>
+              <p class="pr-by">— ${q.by}${q.role ? html`<span>, ${q.role}</span>` : null}</p>
               ${more ? html`<button type="button" class="pr-more" aria-expanded=${isOpen ? 'true' : 'false'} onClick=${() => this.setState({ open: Object.assign({}, open, { [k]: !isOpen }) })}>${isOpen ? 'up ↑' : 'keep reading'}</button>` : null}
             </article>`;
           })}

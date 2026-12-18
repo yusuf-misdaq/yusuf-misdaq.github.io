@@ -171,6 +171,34 @@
       "stampInk": ""
     },
     {
+      "group": "music",
+      "hero": false,
+      "logo": "",
+      "heroOrder": 0,
+      "stamp": "",
+      "stampStyle": "",
+      "stampPlace": "",
+      "stampInk": "",
+      "by": "Splendid Magazine",
+      "role": "",
+      "short": "Yoshi’s music is exciting, buoyed by a frankness bordering on naiveté…",
+      "text": "Yoshi’s music is exciting, buoyed by a frankness bordering on naiveté as he unabashedly proclaims, ‘I got a mindful of music, I love it a lot.’ Indeed, his love of hip-hop, and of music in general, comes through in both his willingness to experiment and in his lyrics… [His] genuine enthusiasm can’t help but seep into your consciousness, its example encouraging you to pursue the things that you love."
+    },
+    {
+      "group": "music",
+      "hero": false,
+      "logo": "",
+      "heroOrder": 0,
+      "stamp": "",
+      "stampStyle": "",
+      "stampPlace": "",
+      "stampInk": "",
+      "by": "Punk Planet",
+      "role": "",
+      "short": "Yoshi lays down tight tracks with smart vocal infusions and political narratives.",
+      "text": ""
+    },
+    {
       "group": "fiction",
       "by": "Dr. James Caron",
       "role": "South Asia Department, SOAS, University of London",

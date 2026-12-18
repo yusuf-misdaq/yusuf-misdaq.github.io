@@ -131,8 +131,8 @@ class Breath extends Component {
           <a class="br-cert" href="certificate.html">certificate</a>
         </section>
         <figure class="br-q">
-          <p>“This Order is built on breath. So it is a must for everyone to safeguard his breath in the time of his inhalation and exhalation, and further, to safeguard his breath in the interval between the inhalation and exhalation.”</p>
-          <footer>— shah bahauddin naqshband, on <a href="https://naqshbandi.org/?p=1798" target="_blank" rel="noopener">hosh dar dam</a> (awareness in the breath)</footer>
+          <p>“This entire spiritual path is about breath. If you keep your breath safe, you’d be successful. If you forget your breath, you fail.”</p>
+          <footer>— yusuf paraphrasing the maxim of the great sufi saint<br /><span class="br-nm">Shah Naqshband Muhammad al-Uwaisi al-Bukhari</span>, taken from <a href="work.html?w=sufi-meditation-hindu-temple">a talk on sufism</a></footer>
         </figure>
       </main>
     </div>`;

@@ -12,4 +12,6 @@ blocks:
     image: media/images/lilongwe-after-visitation.jpg
     size: wide
     caption: 'Lilongwe (After Visitation). Oil on plastic, 2011'
+    larger: true
+    capCentre: true
 ---

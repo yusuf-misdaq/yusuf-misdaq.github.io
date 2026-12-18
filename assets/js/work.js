@@ -773,7 +773,7 @@ function Block({ b, i }) {
       </div>`;
     case 'image':
       if (!b.image) return null;
-      return html`<figure class=${width(b.size, 'wide') + ' img' + (b.size === 'band' ? ' band' : '') + (b.tilt ? ' snap' : '') + (b.zoom ? ' zoom' : '') + tight}>
+      return html`<figure class=${width(b.size, 'wide') + ' img' + (b.size === 'band' ? ' band' : '') + (b.tilt ? ' snap' : '') + (b.zoom ? ' zoom' : '') + (b.larger ? ' larger' : '') + (b.capCentre ? ' cap-c' : '') + tight}>
         ${b.zoom
           ? html`<button type="button" class="zoom-btn" aria-label=${'see full size' + (b.caption ? ': ' + b.caption : '')} onClick=${() => openZoom(b.image, b.caption, b.alt)}><img src=${b.image} alt=${b.alt || ''} loading="lazy" /></button>`
           : html`<img src=${b.image} alt=${b.alt || ''} loading="lazy" style=${'object-position: ' + (focus[b.focus] || 'center')} />`}

@@ -11,8 +11,8 @@ const KEY = 'ym-breaths', CYCLE = 60000 / 10, RISE = 1 / 3; // 10 breaths a minu
 let count = 0;
 try { count = Math.max(0, parseInt(localStorage.getItem(KEY) || '0', 10) || 0); } catch (e) {}
 const boxes = new Set();
-let last = 0, carry = 0, raf = 0, still = false;
-try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+// the drift is slow and small, so it plays even when the phone asks for reduced motion (it's how the count is shown)
+let last = 0, carry = 0, raf = 0;
 
 export const breaths = () => count;
 function add() {
@@ -27,7 +27,7 @@ function step(now) {
   if (document.hidden) { last = 0; return; }
   if (last) { carry += Math.min(1000, now - last); while (carry >= CYCLE) { carry -= CYCLE; add(); } }
   last = now;
-  if (!still) boxes.forEach((b) => b.draw(carry / CYCLE));
+  boxes.forEach((b) => b.draw(carry / CYCLE));
   raf = requestAnimationFrame(step);
 }
 function wake() { if (!raf && boxes.size && !document.hidden) { last = 0; raf = requestAnimationFrame(step); } }
@@ -50,11 +50,9 @@ export class BreathBox extends Component {
     this.size();
     this.ro = window.ResizeObserver ? new ResizeObserver(() => this.size()) : null;
     if (this.ro) this.ro.observe(this.cv);
-    if (still) this.draw(RISE); // reduced motion: the dust rests at the top of its arc
-    if (still && !this.iv) this.iv = setInterval(() => { if (!document.hidden) add(); }, CYCLE);
     wake();
   }
-  componentWillUnmount() { boxes.delete(this); if (this.ro) this.ro.disconnect(); clearInterval(this.iv); }
+  componentWillUnmount() { boxes.delete(this); if (this.ro) this.ro.disconnect(); }
   tick() { const n = this.base && this.base.querySelector('.bb-n'); if (n) { n.textContent = count; this.nw = n.offsetWidth; } }
   size() {
     const c = this.cv, r = Math.min(window.devicePixelRatio || 1, 2);
@@ -62,7 +60,6 @@ export class BreathBox extends Component {
     c.width = Math.round(this.w * r); c.height = Math.round(this.h * r);
     this.ctx = c.getContext('2d'); this.ctx.setTransform(r, 0, 0, r, 0, 0);
     const n = this.base.querySelector('.bb-n'); this.nw = n ? n.offsetWidth : 22;
-    if (still) this.draw(RISE); // resizing wipes a canvas: put the resting dust back (the moving dust redraws itself)
   }
   draw(p) {
     const ctx = this.ctx, w = this.w, h = this.h;

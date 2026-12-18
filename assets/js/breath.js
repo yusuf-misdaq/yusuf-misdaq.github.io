@@ -3,7 +3,6 @@
 // counts are kept in this browser only.
 import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
-import { Header } from './chrome.js';
 import { breaths, breatheWith, arc, RISE } from './breathbox.js';
 
 // the big backdrop: the menu box's gold dust, many times larger, drifting across the whole page behind the circles
@@ -66,7 +65,7 @@ class Breath extends Component {
   list() {
     // before a dhikr is chosen, the middle circle only says 'select your dhikr'; once one is chosen it goes for good,
     // and a salawat circle takes the place on the edge that the chosen one left
-    const first = this.state.started ? { id: 'salawat', open: true, salawat: true } : { id: 'select', select: true };
+    const first = this.state.started ? { id: 'salawat', salawat: true, target: 300 } : { id: 'select', select: true };
     return [first].concat(((window.CONTENT.breath || [])).filter((x) => x && !x.hidden && (x.arabic || x.words)).map((x) => ({ id: (x.arabic || x.words) + '|' + (x.target || 0), ...x })));
   }
   tap(x) {
@@ -92,7 +91,6 @@ class Breath extends Component {
     const D = size * 0.38, d = size * 0.2, R = size * 0.38, n = order.length - 1;
     const mid = list.find((x) => x.id === order[0]) || list[0], mc = s[mid.id] || { n: 0, r: 0 };
     return html`<div class="br-page">
-      <${Header} here="breath" />
       <main class="br">
         <div class="br-stage">
         <canvas class="br-dust" aria-hidden="true"></canvas>
@@ -115,9 +113,9 @@ class Breath extends Component {
               <span class="dk-mid">${x.select
                 ? html`<span class="dk-sel">remember your<br />creator</span>`
                 : x.salawat
-                  ? (inMid ? html`<span class="dk-open"><span class="dk-sal">allahumma salli ‘ala Muhammadin wa ‘ala aali Muhammadin wa sallim</span><span class="dk-snum">${c.n}</span></span>` : html`<span class="dk-ar" lang="ar">صَلَوَات</span>`)
+                  ? (inMid ? html`<span class="dk-open"><span class="dk-sal">allahumma salli ‘ala Muhammadin wa ‘ala aali Muhammadin wa sallim</span><span class="dk-ct">${c.n} / ${x.target}${c.r ? html`<br />rounds ${c.r}` : null}</span></span>` : html`<span class="dk-ar" lang="ar">صَلَوَات</span>`)
                   : inMid
-                    ? html`<span class="dk-open"><span class="dk-ar" lang="ar">${x.arabic || x.words}</span>${x.words && x.arabic ? html`<span class="dk-tr">${x.words}</span>` : null}<span class="dk-ct">${c.n} / ${x.target}${c.r ? html`<br />rounds ${c.r}` : null}</span></span>`
+                    ? html`<span class="dk-open"><span class="dk-ar" lang="ar">${x.arabic || x.words}</span>${x.words && x.arabic ? html`<span class="dk-tr">${x.words}${x.meaning ? ' – ' + x.meaning : ''}</span>` : null}<span class="dk-ct">${x.target ? c.n + ' / ' + x.target : c.n}${c.r ? html`<br />rounds ${c.r}` : null}</span></span>`
                     : html`<span class="dk-ar" lang="ar">${x.arabic || x.words}</span>`}</span>
             </button>`;
           })}
@@ -133,6 +131,10 @@ class Breath extends Component {
         <figure class="br-q">
           <p>“This entire spiritual path is about breath. If you keep your breath safe, you’d be successful. If you forget your breath, you fail.”</p>
           <footer>— yusuf paraphrasing the maxim of the great sufi saint<br /><span class="br-nm">Shah Naqshband Muhammad al-Uwaisi al-Bukhari</span>, taken from <a href="work.html?w=sufi-meditation-hindu-temple">a talk on sufism</a></footer>
+        </figure>
+        <figure class="br-q br-q2">
+          <p>“Chant in the Names of the Lord and you’ll be Free!”</p>
+          <footer>— <span class="br-nm">George Harrison</span>, <i class="br-nm">Awaiting on You All</i></footer>
         </figure>
       </main>
     </div>`;

@@ -64,23 +64,32 @@ function signature(ctx, x, y) {
 }
 
 function centre(ctx, text, y, font, color) { ctx.font = font; ctx.fillStyle = color || INK; ctx.textAlign = 'center'; ctx.fillText(text, W / 2, y); }
+// centred lines, wrapped to fit; returns the y below the last line
+function wrapped(ctx, text, y, font, lh, maxW, color) {
+  ctx.font = font; const words = text.split(' '), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur);
+  lines.forEach((l, k) => centre(ctx, l, y + k * lh, font, color));
+  return y + lines.length * lh;
+}
 
 function draw(cv, name) {
   const ctx = cv.getContext('2d');
   paper(ctx);
   const b = breaths(), g = remembered(), d = new Date();
   const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  centre(ctx, 'Certificate of Breath', 230, '92px "UnifrakturMaguntia", "IM Fell English", serif');
-  centre(ctx, 'This is to certify that', 330, 'italic 38px "IM Fell English", Georgia, serif');
-  centre(ctx, name || 'a breathing soul', 460, '108px "Pinyon Script", "IM Fell English", cursive', '#2B1E0C');
-  ctx.strokeStyle = GOLD; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(W / 2 - 420, 490); ctx.lineTo(W / 2 + 420, 490); ctx.stroke();
-  centre(ctx, 'breathed ' + b.toLocaleString() + ' breath' + (b === 1 ? '' : 's') + ' on yusufmisdaq.com', 580, '46px "IM Fell English", Georgia, serif');
-  centre(ctx, g ? 'and remembered God ' + g.toLocaleString() + (g === 1 ? ' time.' : ' times.') : 'and remembered God.', 645, '46px "IM Fell English", Georgia, serif');
-  centre(ctx, 'Given this ' + ord(d.getDate()) + ' day of ' + months[d.getMonth()] + ', ' + d.getFullYear(), 735, 'italic 30px "IM Fell English", Georgia, serif');
-  signature(ctx, W / 2 - 180, 880);
-  ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(W / 2 - 260, 905); ctx.lineTo(W / 2 + 260, 905); ctx.stroke();
-  centre(ctx, 'Yusuf Misdaq', 945, '28px "IM Fell English", Georgia, serif');
-  centre(ctx, 'This certificate is witnessed by the mighty unseen force that makes all things possible.', 1030, 'italic 24px "IM Fell English", Georgia, serif', '#6B5030');
+  centre(ctx, 'Certificate of Breath', 200, '84px "UnifrakturMaguntia", "IM Fell English", serif');
+  centre(ctx, 'This is to certify that', 282, 'italic 34px "IM Fell English", Georgia, serif');
+  centre(ctx, name || 'a breathing soul', 392, '96px "Pinyon Script", "IM Fell English", cursive', '#2B1E0C');
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(W / 2 - 400, 420); ctx.lineTo(W / 2 + 400, 420); ctx.stroke();
+  const body = 'breathed ' + b.toLocaleString() + ' breath' + (b === 1 ? '' : 's') + ' on yusufmisdaq.com and remembered God' + (g ? ' ' + g.toLocaleString() + (g === 1 ? ' time' : ' times') : '') + ' in the manner of the Naqshbandi mystics of Central Asia and beyond, “Hosh dar Dam” – mind through breath, or conscious breathing.';
+  let y = wrapped(ctx, body, 492, '36px "IM Fell English", Georgia, serif', 48, 1180);
+  y = wrapped(ctx, 'Hold on tight and be steadfast, the cure is within you, always.', y + 14, 'italic 36px "IM Fell English", Georgia, serif', 48, 1180);
+  centre(ctx, 'Given this ' + ord(d.getDate()) + ' day of ' + months[d.getMonth()] + ', ' + d.getFullYear(), Math.max(y + 30, 770), 'italic 28px "IM Fell English", Georgia, serif');
+  signature(ctx, W / 2 - 180, 895);
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(W / 2 - 260, 920); ctx.lineTo(W / 2 + 260, 920); ctx.stroke();
+  centre(ctx, 'Yusuf Misdaq', 958, '26px "IM Fell English", Georgia, serif');
+  centre(ctx, 'This certificate is witnessed by the mighty unseen force that makes all things possible.', 1035, 'italic 24px "IM Fell English", Georgia, serif', '#6B5030');
 }
 
 class Cert extends Component {
@@ -124,7 +133,6 @@ class Cert extends Component {
           <button type="button" onClick=${() => this.save()}>save as picture</button>
           <button type="button" onClick=${() => this.print()}>print</button>
         </div>
-        <p class="ct-note">the numbers come from your own visits: breaths counted while the site was open, and every tap on the circles of the breath page.</p>
         <div class="ct-print" aria-hidden="true"><img class="p-wide" alt="" /><img class="p-up" alt="" /></div>
       </main>
     </div>`;

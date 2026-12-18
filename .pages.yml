@@ -696,7 +696,8 @@ content:
             fields:
               - { name: arabic, label: Arabic (shown in the circle), type: string }
               - { name: words, label: "In English letters, under the circle", type: string }
-              - { name: target, label: "Count for one round, e.g. 33", type: number }
+              - { name: meaning, label: "Its meaning, after a dash (optional)", type: string }
+              - { name: target, label: "Count for one round, e.g. 33 (0 = endless)", type: number }
               - { name: hidden, label: Hide, type: boolean }
       - name: bside-photos
         label: B-side playa polaroids

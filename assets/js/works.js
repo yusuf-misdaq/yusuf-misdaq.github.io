@@ -401,8 +401,8 @@ class Component extends DCLogic {
     const cat = sub || group.key;
     // 'all' starts random; a single category starts newest first
     // two separate choices: the layout (scattered, the 'order' totem, or tiles in rows) and the order (random, newest, oldest).
-    // newest/oldest reorder whatever layout is showing; random goes back to the scattered layout; 'order' tidies into the totem,
-    // and pressing it again on a laptop (full list only) swaps between the totem and the rows.
+    // newest/oldest reorder whatever layout is showing; random goes back to the scattered layout; 'order' tidies into the rows
+    // first on a laptop (full list only), and pressing it again swaps between the rows and the totem (elsewhere: just the totem).
     const layout = s.layout || 'scatter';
     const picked = s.sort || (cat === 'all' ? 'random' : 'newest');
     const sort = layout !== 'scatter' && picked === 'random' ? 'newest' : picked; // a tidy layout reads newest first unless oldest is chosen
@@ -453,7 +453,8 @@ class Component extends DCLogic {
         if (c === 'random' && !tidy && sort === 'random') { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; this._colKey = null; this.setState({ k: (s.k || 0) + 1 }); }
         // on laptops, on the full list: pressing 'order' again swaps between the totem and tiles in rows
         else if (c === 'random') this.setState({ sort: 'random', layout: 'scatter' });
-        else if (c === 'order') this.setState({ layout: !tidy ? 'totem' : (layout === 'totem' && cat === 'all' && fine) ? 'grid' : 'totem' });
+        // order: tiles in rows first (laptops, 'all'), then the totem, then back to rows; where rows aren't offered it's always the totem
+        else if (c === 'order') { const rows = cat === 'all' && fine; this.setState({ layout: rows && layout !== 'grid' && (!tidy || layout === 'totem') ? 'grid' : 'totem' }); }
         else this.setState({ sort: c });
       }
     }));

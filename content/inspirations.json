@@ -353,7 +353,8 @@
       "hidden": false
     },
     {
-      "name": "Mos Def",
+      "name": "Yasin Bey aka Mos Def",
+      "image": "media/images/img-1648.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
@@ -432,6 +433,7 @@
     },
     {
       "name": "Russell Jones aka ODB",
+      "image": "media/images/img-1647.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
@@ -447,6 +449,7 @@
     },
     {
       "name": "RZA",
+      "image": "media/images/img-1646.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
@@ -467,6 +470,7 @@
     },
     {
       "name": "Socrates",
+      "image": "media/images/img-1645.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false

@@ -89,7 +89,7 @@ class Breath extends Component {
         <section class="br-top">
           <p class="br-kick">the secret count</p>
           <h1 class="br-h">you have taken about <b>${b.toLocaleString()}</b> breaths here.</h1>
-          <p class="br-how">counted while this site is open on your screen, at the calm pace of a resting breath: eleven a minute, each out-breath twice as long as the in-breath. the gold dust in the menu box rises for the in-breath and falls for the out-breath. the count lives only in your browser.</p>
+          <p class="br-how">counted while this site is open on your screen, at the calm pace of a resting breath: ten a minute, each out-breath twice as long as the in-breath. the gold dust in the menu box rises for the in-breath and falls for the out-breath. the count lives only in your browser.</p>
           <a class="br-cert" href="certificate.html">certificate</a>
         </section>
         <figure class="br-q">

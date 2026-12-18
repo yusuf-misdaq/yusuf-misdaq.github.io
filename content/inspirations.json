@@ -94,7 +94,7 @@
     {
       "name": "Marx Brothers",
       "image": "media/images/img-1632.webp",
-      "noCut": false,
+      "noCut": true,
       "back": false,
       "hidden": false
     },

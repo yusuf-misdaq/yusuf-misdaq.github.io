@@ -36,7 +36,6 @@ blocks:
   size: book
   alt: book cover
 - type: links
-  tight: true
   items:
   - label: buy on amazon
     url: https://www.amazon.com/Spilling-Kingdoms-Yusuf-Misdaq/dp/0955502446

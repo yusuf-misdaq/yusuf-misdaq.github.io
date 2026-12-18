@@ -617,6 +617,8 @@ body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-but
 .pl-list img{width:48px;height:48px;object-fit:cover;flex:none}
 .pl-n{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#E3C47E}
 .pl-lt{font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-size:15px;text-transform:lowercase}
+/* beside another block (e.g. a bandcamp player): smaller picture, one column of tracks */
+.duo > .plist{align-self:stretch}.duo .pl-now{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px}.duo .pl-list{grid-template-columns:minmax(0,1fr)}.duo .pl-t{font-size:clamp(26px,2.8vw,40px)}
 @media (max-width:760px){.plist{padding:18px}.pl-now{grid-template-columns:minmax(0,1fr);gap:18px}.pl-art{max-width:420px}.pl-list{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>

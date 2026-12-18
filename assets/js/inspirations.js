@@ -88,6 +88,13 @@ class Component extends DCLogic {
     return 'radial-gradient(circle at ' + cx + '% ' + cy + '%, #E3C47E 0 9%, transparent 32%), conic-gradient(from ' + deg + 'deg at 38% 62%, ' + tint + ', #2E4A8C, #E9DDBE, #3E5560, ' + tint + ')';
   }
   componentDidMount() {
+    // phones: open straight onto the wall, filling the screen (the menu is just above, a swipe away)
+    setTimeout(() => {
+      try {
+        const vp = this.base && this.base.querySelector('.viewport');
+        if (vp && window.innerWidth <= 760 && window.scrollY < 40) window.scrollTo(0, vp.getBoundingClientRect().top + window.scrollY);
+      } catch (e) {}
+    }, 160);
     import('./wall.js').then((m) => { if (this._gone) return; this._wall = m.attachWall(this.base && this.base.querySelector('.viewport')); });
     let reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}

@@ -29,7 +29,7 @@ export function attachWall(vp) {
   const local = (e) => { const r = vp.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
   // start: the middle cluster, a little zoomed out on small screens
-  s = Math.min(1, Math.max(minScale(), 0.55, vp.clientWidth / 1300));
+  s = vp.clientWidth <= 760 ? Math.max(minScale(), 0.36) : Math.min(1, Math.max(minScale(), 0.55, vp.clientWidth / 1300)); // phones start further out, so several people show at once
   ox = vp.clientWidth / 2 - (WALL_W / 2) * s;
   oy = vp.clientHeight / 2 - (WALL_H / 2) * s;
   apply();

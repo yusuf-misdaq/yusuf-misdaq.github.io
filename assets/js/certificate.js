@@ -97,7 +97,15 @@ class Cert extends Component {
   blob() { return new Promise((res) => this.cv.toBlob(res, 'image/png')); }
   file() { return 'certificate-of-breath' + (this.state.name.trim() ? '-' + this.state.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') : '') + '.png'; }
   async save() { const b = await this.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = this.file(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
-  print() { const img = this.base.querySelector('.ct-print img'); img.src = this.cv.toDataURL('image/png'); setTimeout(() => window.print(), 150); }
+  print() {
+    const wide = this.base.querySelector('.ct-print .p-wide'), up = this.base.querySelector('.ct-print .p-up');
+    wide.src = this.cv.toDataURL('image/png');
+    // the same certificate turned a quarter, for upright paper (what phones usually print on)
+    const t = document.createElement('canvas'); t.width = H; t.height = W;
+    const c = t.getContext('2d'); c.translate(H, 0); c.rotate(Math.PI / 2); c.drawImage(this.cv, 0, 0);
+    up.src = t.toDataURL('image/png');
+    setTimeout(() => window.print(), 250);
+  }
   // phones: hand the picture straight to mail / messages; computers: save it, then open an email ready for it
   async send() {
     const b = await this.blob(), f = new File([b], this.file(), { type: 'image/png' });
@@ -117,7 +125,7 @@ class Cert extends Component {
           <button type="button" onClick=${() => this.print()}>print</button>
         </div>
         <p class="ct-note">the numbers come from your own visits: breaths counted while the site was open, and every tap on the circles of the breath page.</p>
-        <div class="ct-print" aria-hidden="true"><img alt="" /></div>
+        <div class="ct-print" aria-hidden="true"><img class="p-wide" alt="" /><img class="p-up" alt="" /></div>
       </main>
     </div>`;
   }

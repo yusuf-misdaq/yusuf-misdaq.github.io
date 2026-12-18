@@ -76,7 +76,18 @@ body:has(.ct-page),body:has(.ct-page) #shell{background:#1E2B55}
 .ct-acts button:hover{background:#E3C47E;color:#1E2B55}
 .ct-note{margin:12px auto 0;max-width:60ch;text-align:center;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-size:13px;color:rgba(244,235,214,.65)}
 .ct-print{display:none}
-@media print{body *{visibility:hidden}.ct-print,.ct-print *{visibility:visible}.ct-print{display:block;position:fixed;inset:0}.ct-print img{width:100%;height:auto}@page{size:landscape;margin:0}}
+/* printing: only the certificate, on one page. everything else is taken out of the layout (not just hidden), and on
+   upright (portrait) paper a turned copy is used so it fills the page instead of a strip across the top */
+@media print{
+  #strip,#foot,#bside,.bside,.hdr,.ct-name,.ct-paper,.ct-acts,.ct-note{display:none !important}
+  html,body,#shell,.ct-page{background:#fff !important;min-height:0 !important;padding:0 !important;margin:0 !important}
+  .ct{padding:0 !important;max-width:none !important}
+  .ct-print{display:block !important}
+  .ct-print img{display:block;width:100%;height:auto;max-height:100vh;object-fit:contain;margin:0 auto;break-inside:avoid}
+  .ct-print .p-up{display:none}
+  @page{margin:8mm}
+}
+@media print and (orientation: portrait){.ct-print .p-wide{display:none}.ct-print .p-up{display:block}}
 @media (max-width:560px){.ct-page{padding:0 12px 30px}}
 </style>
 </head>

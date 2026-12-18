@@ -66,7 +66,7 @@ class Press extends Component {
         ${h ? html`<section class="pr-hero lapis" onMouseEnter=${() => { this.hold = true; }} onMouseLeave=${() => { this.hold = false; }} aria-live="polite">
           <${Flecks} list=${cachedFlecks('press-hero', 1)} />
           <blockquote class="pr-hq above" key=${'h' + hero}>
-            <p class="pr-hq-t">“${h.short}”</p>
+            <p class="pr-hq-t">“${h.heroText || h.short}”</p>
             <footer class="pr-hq-by">— ${h.by}<span>, ${h.role}</span></footer>
           </blockquote>
           ${H.length > 1 ? html`<div class="pr-dots above">${H.map((_, i) => html`<button type="button" class=${i === hero % H.length ? 'on' : ''} aria-label=${'quote ' + (i + 1)} onClick=${() => this.setState({ hero: i })}></button>`)}</div>` : null}

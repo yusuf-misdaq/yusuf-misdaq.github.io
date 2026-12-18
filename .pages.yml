@@ -699,6 +699,7 @@ content:
             options: { values: [music, poetry, fiction] }
           - { name: hero, label: "Show in the big rotating quote at the top", type: boolean }
           - { name: heroOrder, label: "Its place in the rotation (1 = first)", type: number }
+          - { name: heroText, label: "Words for the big quote (optional; otherwise the short line is used)", type: text }
           - { name: short, label: "Short line (shown first, highlighted)", type: text }
           - { name: text, label: "Full quote (shown on 'keep reading'; leave empty if the short line is all of it)", type: text }
           - { name: by, label: Who, type: string }

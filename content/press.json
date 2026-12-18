@@ -37,10 +37,11 @@
       "stamp": "Brooklyn College Conservatory of Music",
       "stampStyle": "ring",
       "stampPlace": "Brooklyn, NY",
-      "hero": false,
+      "hero": true,
       "logo": "",
-      "heroOrder": 0,
-      "stampInk": "burgundy"
+      "heroOrder": 5,
+      "stampInk": "burgundy",
+      "heroText": "He is enough in himself to give one hope. His language is explosively brilliant, and I trust him with everything at first sight."
     },
     {
       "group": "poetry",

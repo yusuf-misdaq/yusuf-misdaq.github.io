@@ -99,7 +99,7 @@
       "hidden": false
     },
     {
-      "name": "Cocteau Twins",
+      "name": "Elizabeth Fraser & Cocteau Twins",
       "image": "media/images/img-1634.jpeg",
       "noCut": false,
       "back": false,
@@ -136,36 +136,34 @@
     {
       "name": "Don Cherry",
       "image": "media/images/img-1639.jpeg",
-      "noCut": false,
+      "noCut": true,
       "back": false,
       "hidden": false
     },
     {
       "name": "Donovan",
-      "noCut": false,
-      "back": false,
-      "hidden": false
-    },
-    {
-      "name": "Elizabeth Fraser",
+      "image": "media/images/img-1640.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
     },
     {
       "name": "Emily Dickinson",
+      "image": "media/images/img-1641.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
     },
     {
       "name": "Eric Burdon",
+      "image": "media/images/img-1642.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
     },
     {
       "name": "Ernest Hemingway",
+      "image": "media/images/img-1643.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false

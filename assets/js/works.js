@@ -205,6 +205,19 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   componentDidMount() {
+    // the little glyphs are stepping stones back up: a click takes you to the glyph above it (or to the top if there is
+    // none), and the الله glyph always takes you right to the top. one listener for the whole page, nothing running otherwise
+    this._gclick = (e) => {
+      const g = e.target.closest && e.target.closest('.gwrap');
+      if (!g) return;
+      let smooth = 'smooth';
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) smooth = 'auto'; } catch (err) {}
+      const all = [...document.querySelectorAll('.gwrap')].filter((x) => x.offsetParent !== null);
+      const k = all.indexOf(g), up = k > 0 ? all[k - 1] : null;
+      if (!up || g.querySelector('.allah')) window.scrollTo({ top: 0, behavior: smooth });
+      else up.scrollIntoView({ block: 'center', behavior: smooth });
+    };
+    this.base.addEventListener('click', this._gclick);
     this.placeSubs();
     this._ps = () => this.placeSubs();
     window.addEventListener('resize', this._ps);
@@ -233,6 +246,7 @@ class Component extends DCLogic {
     }, 4200);
   }
   componentWillUnmount() {
+    if (this._gclick && this.base) this.base.removeEventListener('click', this._gclick);
     window.removeEventListener('resize', this._ps);
     if (this._t) clearInterval(this._t);
     if (this._io) this._io.disconnect();

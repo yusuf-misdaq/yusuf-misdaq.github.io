@@ -131,22 +131,24 @@ class Component extends DCLogic {
       const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
       const W = { small: 300, medium: 340, large: 440 };
       const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && (p.name || '').trim() && p.image); // only people with a picture appear
-      // a loose grid over the whole wall, enough cells for everyone; pictures take the cells nearest the opening view
-      const room = Math.max(list.length, (CONTENT.inspirations || []).filter((p) => !p.hidden).length); // a cell for everyone on the list, pictured or not yet
-      const cols = 12, rows = Math.max(4, Math.ceil(room / cols)), cw = 5200 / cols, ch = 3400 / rows;
-      const cells = [];
-      for (let gx = 0; gx < cols; gx++) for (let gy = 0; gy < rows; gy++) cells.push([90 + gx * cw + R(0, cw * 0.25), 60 + gy * ch + R(0, ch * 0.3)]);
-      shuffle(cells);
-      const near = (c) => Math.hypot(c[0] - 2600, c[1] - 1700); // pictures take the cells nearest the middle, so a part-filled wall isn't sparse
-      const order = shuffle(list.map((p, k) => k)).sort((a, b) => (list[b].image ? 1 : 0) - (list[a].image ? 1 : 0)); // a fresh order every visit, so nobody keeps the same spot
-      const byNear = cells.slice().sort((a, b) => near(a) - near(b));
-      const slots = [];
-      let pi = 0;
-      order.forEach((k) => { slots[k] = list[k].image ? byNear[pi++] : null; });
-      const rest = cells.filter((c) => !slots.includes(c));
-      order.forEach((k) => { if (!slots[k]) slots[k] = rest.shift() || [R(100, 5100), R(80, 3300)]; });
+      // scattered, not in rows: each person lands at whichever of a dozen random spots is furthest from everyone placed so far
+      // ("best candidate" scattering). the scatter area grows with the number of people, around the middle of the wall,
+      // so a part-filled wall isn't sparse and a full one uses the whole space
+      const n = list.length, cell = (5400 * 3600) / 96;
+      const aw = Math.min(5000, Math.sqrt(n * cell * 1.5)), ah = Math.min(3250, aw / 1.5);
+      const x0 = 2700 - aw / 2, y0 = 1800 - ah / 2;
+      const placed = [], slots = [];
+      shuffle(list.map((p, k) => k)).forEach((k) => {
+        let best = null, bd = -1;
+        for (let t = 0; t < 14; t++) {
+          const c = [x0 + R(0, aw) - 170, y0 + R(0, ah) - 190];
+          const dd = placed.length ? Math.min(...placed.map((q) => Math.hypot((q[0] - c[0]) * 0.8, q[1] - c[1]))) : 1e9;
+          if (dd > bd) { bd = dd; best = c; }
+        }
+        placed.push(best); slots[k] = best;
+      });
       const SZ = [' sm', '', '', ' big'];
-      this._pos = list.map((p, k) => { const sl = slots[k]; return {
+      this._pos = list.map((p, k) => { const sl = slots[k] || [R(100, 5000), R(80, 3200)]; return {
         x: Math.round(sl[0]), y: Math.round(sl[1]), r: (p.image ? R(-7, 7) : R(-4, 4)).toFixed(1), z: p.back ? 1 : k + 10, // "keep in the background" ones sit under everyone else
         w: p.image ? (W[p.size] || 340) : null, image: p.image || '', name: (p.name || '').trim(), big: p.size === 'large' ? ' big' : p.size === 'small' ? ' sm' : p.size === 'medium' ? '' : SZ[Math.floor(Math.random() * SZ.length)],
         aria: (p.name || '').trim() }; });

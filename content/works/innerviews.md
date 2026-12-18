@@ -3,7 +3,7 @@ title: Innerviews
 form: talk
 year: '2010'
 details: press release · may 3, 2010
-line: six short spoken pieces, released alongside maghreb isha & space & the documentary [no title]
+line: ruminations on wordlessness, imperfection, and the future of humanity
 cover: media/images/innerviews-06.jpg
 hidden: false
 blocks:

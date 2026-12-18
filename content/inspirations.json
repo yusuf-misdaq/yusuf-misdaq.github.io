@@ -100,6 +100,7 @@
     },
     {
       "name": "Cocteau Twins",
+      "image": "media/images/img-1634.jpeg",
       "noCut": false,
       "back": false,
       "hidden": false
@@ -196,12 +197,6 @@
       "hidden": false
     },
     {
-      "name": "Groucho Marx",
-      "noCut": false,
-      "back": false,
-      "hidden": false
-    },
-    {
       "name": "Harold Budd",
       "noCut": false,
       "back": false,
@@ -209,12 +204,6 @@
     },
     {
       "name": "Harold Pinter",
-      "noCut": false,
-      "back": false,
-      "hidden": false
-    },
-    {
-      "name": "Harpo Marx",
       "noCut": false,
       "back": false,
       "hidden": false

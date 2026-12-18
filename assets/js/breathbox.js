@@ -39,8 +39,12 @@ const DUST = Array.from({ length: 26 }, () => ({ lag: R() * 0.32, dy: (R() - 0.5
 const arc = (p) => (p < RISE ? Math.sin((p / RISE) * Math.PI / 2) : Math.cos(((p - RISE) / (1 - RISE)) * Math.PI / 2));
 
 export class BreathBox extends Component {
+  // the number is written straight into the page (not by the menu's own redraws, which would leave a second copy behind)
+  shouldComponentUpdate(next) { return next.here !== this.props.here; }
+  componentDidUpdate() { this.tick(); }
   componentDidMount() {
     this.cv = this.base.querySelector('canvas');
+    this.tick();
     boxes.add(this);
     this.size();
     this.ro = window.ResizeObserver ? new ResizeObserver(() => this.size()) : null;
@@ -76,7 +80,7 @@ export class BreathBox extends Component {
   }
   render({ here }) {
     return html`<a href="breath.html" class="mi breathbox" aria-current=${here ? 'page' : 'false'} aria-label="a secret count">
-      <span class="mbox"><canvas class="bb-dust" aria-hidden="true"></canvas><span class="bb-n" aria-hidden="true">${count}</span></span>
+      <span class="mbox"><canvas class="bb-dust" aria-hidden="true"></canvas><span class="bb-n" aria-hidden="true"></span></span>
     </a>`;
   }
 }

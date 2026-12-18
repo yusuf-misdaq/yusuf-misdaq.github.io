@@ -125,18 +125,19 @@ class Component extends DCLogic {
       const W = { small: 300, medium: 340, large: 440 };
       const list = (CONTENT.inspirations || []).filter((p) => !p.hidden && (p.name || '').trim() && p.image); // only people with a picture appear
       // a loose grid over the whole wall, enough cells for everyone; pictures take the cells nearest the opening view
-      const cols = 7, rows = Math.max(4, Math.ceil(list.length / cols)), cw = 2400 / cols, ch = 1560 / rows;
+      const room = Math.max(list.length, (CONTENT.inspirations || []).filter((p) => !p.hidden).length); // a cell for everyone on the list, pictured or not yet
+      const cols = 12, rows = Math.max(4, Math.ceil(room / cols)), cw = 5200 / cols, ch = 3400 / rows;
       const cells = [];
       for (let gx = 0; gx < cols; gx++) for (let gy = 0; gy < rows; gy++) cells.push([90 + gx * cw + R(0, cw * 0.25), 60 + gy * ch + R(0, ch * 0.3)]);
       shuffle(cells);
-      const near = (c) => Math.hypot(c[0] - 1180, c[1] - 600);
+      const near = (c) => Math.hypot(c[0] - 2600, c[1] - 1700); // pictures take the cells nearest the middle, so a part-filled wall isn't sparse
       const order = shuffle(list.map((p, k) => k)).sort((a, b) => (list[b].image ? 1 : 0) - (list[a].image ? 1 : 0)); // a fresh order every visit, so nobody keeps the same spot
       const byNear = cells.slice().sort((a, b) => near(a) - near(b));
       const slots = [];
       let pi = 0;
       order.forEach((k) => { slots[k] = list[k].image ? byNear[pi++] : null; });
       const rest = cells.filter((c) => !slots.includes(c));
-      order.forEach((k) => { if (!slots[k]) slots[k] = rest.shift() || [R(100, 2300), R(80, 1500)]; });
+      order.forEach((k) => { if (!slots[k]) slots[k] = rest.shift() || [R(100, 5100), R(80, 3300)]; });
       const SZ = [' sm', '', '', ' big'];
       this._pos = list.map((p, k) => { const sl = slots[k]; return {
         x: Math.round(sl[0]), y: Math.round(sl[1]), r: (p.image ? R(-7, 7) : R(-4, 4)).toFixed(1), z: p.back ? 1 : k + 10, // "keep in the background" ones sit under everyone else
@@ -151,7 +152,7 @@ class Component extends DCLogic {
       down: (e) => { this._drag = { x: e.clientX, y: e.clientY, ox: this._ox, oy: this._oy }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} },
       move: (e) => {
         if (!this._drag) return;
-        const vp = e.currentTarget, W = 2600, H = 1700;
+        const vp = e.currentTarget, W = 5400, H = 3600;
         this._ox = Math.min(0, Math.max(vp.clientWidth - W, this._drag.ox + e.clientX - this._drag.x));
         this._oy = Math.min(0, Math.max(vp.clientHeight - H, this._drag.oy + e.clientY - this._drag.y));
         const w = vp.querySelector('.wall'); if (w) w.style.transform = 'translate(' + this._ox + 'px, ' + this._oy + 'px)';

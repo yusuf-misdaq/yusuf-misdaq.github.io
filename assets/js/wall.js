@@ -1,7 +1,7 @@
 // the inspirations wall: move around and zoom like a map.
 // mouse: drag to move, scroll wheel to move, ctrl/cmd + wheel or the +/- buttons to zoom.
 // trackpad: two fingers to move, pinch to zoom. phone: one finger to move, pinch to zoom, tap a picture for its card.
-const WALL_W = 2600, WALL_H = 1700, MAX = 1.8;
+const WALL_W = 5400, WALL_H = 3600, MAX = 1.8; // big enough for everyone on the list, a little crowded on purpose
 
 export function attachWall(vp) {
   if (!vp) return () => {};
@@ -30,8 +30,8 @@ export function attachWall(vp) {
 
   // start: the middle cluster, a little zoomed out on small screens
   s = Math.min(1, Math.max(minScale(), 0.55, vp.clientWidth / 1300));
-  ox = vp.clientWidth / 2 - 1150 * s;
-  oy = vp.clientHeight / 2 - 560 * s;
+  ox = vp.clientWidth / 2 - (WALL_W / 2) * s;
+  oy = vp.clientHeight / 2 - (WALL_H / 2) * s;
   apply();
 
   // trackpad two-finger scroll / mouse wheel moves; pinch (sent as ctrl + wheel) zooms

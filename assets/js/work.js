@@ -704,6 +704,57 @@ class Timeline extends Component {
   }
 }
 
+// a playlist: one player that plays a set of short recordings one after another, each with its own picture,
+// and a list to jump between them. it pauses the b-side playa when it starts, and stops if the b-side starts.
+const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+class Playlist extends Component {
+  constructor() { super(); this.state = { i: 0, playing: false, t: 0, d: 0 }; }
+  componentDidMount() {
+    this.a = this.base.querySelector('audio');
+    this.bs = () => { try { if (window.BSIDE && window.BSIDE.now().playing && this.state.playing) this.a.pause(); } catch (e) {} };
+    window.addEventListener('bside', this.bs);
+  }
+  componentWillUnmount() { window.removeEventListener('bside', this.bs); if (this.a) this.a.pause(); }
+  items() { return (this.props.b.items || []).filter((x) => x && x.url); }
+  hushBside() { try { if (window.BSIDE && window.BSIDE.now().playing) window.BSIDE.toggle(); } catch (e) {} }
+  go(i, play) {
+    const n = this.items().length; if (!n) return;
+    i = (i + n) % n;
+    if (i !== this.state.i) { this.a.src = this.items()[i].url; this.setState({ i, t: 0, d: 0 }); }
+    if (play) { this.hushBside(); const p = this.a.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  toggle() { if (this.a.paused) this.go(this.state.i, true); else this.a.pause(); }
+  seek(e) { const r = e.currentTarget.getBoundingClientRect(), d = this.a.duration; if (d) this.a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * d; }
+  render({ b }, { i, playing, t, d }) {
+    const L = this.items(); if (!L.length) return null;
+    const cur = L[i] || L[0];
+    return html`<section class="w-wide plist">
+      <div class="pl-now">
+        ${cur.image ? html`<img class="pl-art" src=${cur.image} alt="" />` : null}
+        <div class="pl-side">
+          ${b.title ? html`<p class="pl-k">${b.title}</p>` : null}
+          <p class="pl-t"><span>${String(i + 1).padStart(2, '0')}</span> ${cur.title}</p>
+          <div class="pl-ctl">
+            <button type="button" class="pl-play" aria-label=${playing ? 'pause' : 'play'} onClick=${() => this.toggle()}>${playing ? '❚❚' : '▶\uFE0E'}</button>
+            <button type="button" class="pl-next" aria-label="next" onClick=${() => this.go(i + 1, true)}>next →</button>
+          </div>
+          <div class="pl-bar" role="slider" aria-label="position" aria-valuemin="0" aria-valuemax=${Math.round(d)} aria-valuenow=${Math.round(t)} onClick=${(e) => this.seek(e)}><span style=${'width:' + (d ? (100 * t / d).toFixed(2) : 0) + '%'}></span></div>
+          <p class="pl-time">${mmss(t)}${d ? ' / ' + mmss(d) : ''}</p>
+        </div>
+      </div>
+      <ol class="pl-list">
+        ${L.map((x, k) => html`<li><button type="button" class=${k === i ? 'on' : ''} aria-current=${k === i ? 'true' : 'false'} onClick=${() => this.go(k, true)}>
+          ${x.image ? html`<img src=${x.image} alt="" loading="lazy" />` : null}<span class="pl-n">${String(k + 1).padStart(2, '0')}</span><span class="pl-lt">${x.title}</span>
+        </button></li>`)}
+      </ol>
+      <audio preload="metadata" src=${L[0].url}
+        onPlay=${() => this.setState({ playing: true })} onPause=${() => this.setState({ playing: false })}
+        onTimeUpdate=${(e) => this.setState({ t: e.currentTarget.currentTime })} onLoadedMetadata=${(e) => this.setState({ d: e.currentTarget.duration })}
+        onEnded=${() => { if (this.state.i < L.length - 1) this.go(this.state.i + 1, true); else this.setState({ playing: false }); }}></audio>
+    </section>`;
+  }
+}
+
 function Block({ b, i }) {
   const tight = b.tight ? ' tight' : '';
   switch (b.type) {
@@ -776,6 +827,8 @@ function Block({ b, i }) {
         <${Cap} text=${b.caption} />
       </figure>`;
     }
+    case 'playlist':
+      return html`<${Playlist} b=${b} />`;
     case 'timeline':
       return html`<${Timeline} b=${b} />`;
     case 'video':

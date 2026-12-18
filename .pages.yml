@@ -357,6 +357,18 @@ content:
                 type: select
                 options: { values: [wide, text, full] }
               - { name: caption, label: Caption, type: string }
+          - name: playlist
+            label: Playlist (several short recordings in one player)
+            fields:
+              - { name: title, label: Name above the player (optional), type: string }
+              - name: items
+                label: Recordings, in order
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string }
+                  - { name: url, label: "Audio link (e.g. archive.org download link)", type: string }
+                  - { name: image, label: Picture, type: image, options: { path: media/images } }
           - name: audio
             label: Audio track
             fields:

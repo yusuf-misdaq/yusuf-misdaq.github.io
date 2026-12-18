@@ -50,7 +50,7 @@ export class BreathBox extends Component {
     this.size();
     this.ro = window.ResizeObserver ? new ResizeObserver(() => this.size()) : null;
     if (this.ro) this.ro.observe(this.cv);
-    if (still) this.draw(0.4); // reduced motion: the dust rests at the top of its arc
+    if (still) this.draw(RISE); // reduced motion: the dust rests at the top of its arc
     if (still && !this.iv) this.iv = setInterval(() => { if (!document.hidden) add(); }, CYCLE);
     wake();
   }
@@ -62,6 +62,7 @@ export class BreathBox extends Component {
     c.width = Math.round(this.w * r); c.height = Math.round(this.h * r);
     this.ctx = c.getContext('2d'); this.ctx.setTransform(r, 0, 0, r, 0, 0);
     const n = this.base.querySelector('.bb-n'); this.nw = n ? n.offsetWidth : 22;
+    if (still) this.draw(RISE); // resizing wipes a canvas: put the resting dust back (the moving dust redraws itself)
   }
   draw(p) {
     const ctx = this.ctx, w = this.w, h = this.h;

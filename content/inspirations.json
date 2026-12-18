@@ -65,6 +65,7 @@
     },
     {
       "name": "Bob Dylan",
+      "image": "media/images/img-1628.webp",
       "noCut": false,
       "back": false,
       "hidden": false

@@ -1,4 +1,4 @@
-// studio: 25 years of rooms. one photo at a time on a clean white wall, in a fresh random order each visit, with a
+// studio: 25 years of rooms. one photo at a time on a clean white wall, starting on a random room each visit, with a
 // museum-style label beside it. the year sits large at the top right; tap it to jump to any year that has a photo.
 import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
@@ -14,7 +14,9 @@ class Studio extends Component {
   constructor() {
     super();
     this.rooms = (window.CONTENT.studio || []).filter((r) => r && r.image && !r.hidden);
-    this.state = { order: shuffle(this.rooms.length), at: 0, open: false, k: 0 };
+    // the arrows walk through the years in order; each visit starts on a random room, and the shuffle button jumps anywhere
+    const order = this.rooms.map((_, i) => i).sort((a, b) => (+this.rooms[a].year || 0) - (+this.rooms[b].year || 0) || a - b);
+    this.state = { order, at: this.rooms.length ? Math.floor(Math.random() * this.rooms.length) : 0, open: false, k: 0 };
     this.key = (e) => {
       if (e.target.closest && e.target.closest('input,textarea,select')) return;
       if (e.key === 'ArrowRight') this.go(1);
@@ -58,7 +60,7 @@ class Studio extends Component {
           <div class="st-right">
             ${r.year ? html`<div class="st-year">
               <button class="st-y" type="button" aria-haspopup="listbox" aria-expanded=${this.state.open ? 'true' : 'false'} aria-label=${'year ' + r.year + ': choose another year'} onClick=${() => this.setState({ open: !this.state.open })}>${r.year}<i aria-hidden="true">▾</i></button>
-              ${this.state.open ? html`<ul class="st-years" role="listbox" aria-label="years">${list.map((y) => html`<li><button type="button" role="option" aria-current=${String(y) === String(r.year) ? 'true' : 'false'} onClick=${() => this.pick(y)}>${y}${years[y] > 1 ? html`<small>${years[y]} rooms</small>` : null}</button></li>`)}</ul>` : null}
+              ${this.state.open ? html`<ul class="st-years" role="listbox" aria-label="years">${list.map((y) => html`<li><button type="button" role="option" aria-current=${String(y) === String(r.year) ? 'true' : 'false'} onClick=${() => this.pick(y)}>${y}</button></li>`)}</ul>` : null}
             </div>` : null}
             ${n > 1 ? html`<nav class="st-ctl" aria-label="rooms">
               <button type="button" onClick=${() => this.go(-1)} aria-label="previous room">←</button>

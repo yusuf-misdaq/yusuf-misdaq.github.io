@@ -1,8 +1,8 @@
 ---
 title: Yoshi on Tommy Boyd
 form: talk
-year: '2006'
-details: "bbc southern counties radio · 2006"
+year: '2007'
+details: "bbc southern counties radio · may 2007"
 line: "Yoshi’s contribution to the wonderful hour with Tommy Boyd."
 cover: media/images/tommy-boyd-orange-1.jpg
 hideCover: true

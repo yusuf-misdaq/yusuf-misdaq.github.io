@@ -354,7 +354,7 @@ class Component extends DCLogic {
     const all = this.excerpts(), n = all.length;
     if (!n) return ['', '', '', ''];
     const t = new Date(Date.now() - (3 * 60 + 33) * 60000);
-    const START = Date.UTC(2026, 9, 27); // cycle 1 begins oct 27, 2026; move to launch day if wanted
+    const START = Date.UTC(2026, 11, 19); // cycle 1 begins on launch day, dec 19, 2026 (was oct 27 while the site was being built)
     const day = Math.max(0, Math.round((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - START) / 864e5));
     const cycle = Math.floor(day / n), pos = day % n;
     const order = all.map((_, i) => i), rnd = this.rng(0x5EED + cycle * 7919);

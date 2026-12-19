@@ -155,6 +155,8 @@ content:
           - name: text
             label: Text
             fields:
+              - { name: heading, label: "Heading above the writing (optional; centred and underlined on phones)", type: string }
+              - { name: pull, label: "Pull quote between the heading and the writing (optional)", type: text }
               - { name: body, label: Writing, type: rich-text, options: { format: html, path: media/images } }
               - { name: dropcap, label: Large first letter, type: boolean }
               - name: dropcapColour

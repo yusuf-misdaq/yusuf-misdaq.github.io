@@ -3,6 +3,7 @@
 // counts are kept in this browser only.
 import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
+import { Header } from './chrome.js';
 import { breaths, breatheWith, arc, RISE } from './breathbox.js';
 
 // the big backdrop: the menu box's gold dust, many times larger, drifting across the whole page behind the circles
@@ -91,6 +92,7 @@ class Breath extends Component {
     const D = size * 0.38, d = size * 0.2, R = size * 0.38, n = order.length - 1;
     const mid = list.find((x) => x.id === order[0]) || list[0], mc = s[mid.id] || { n: 0, r: 0 };
     return html`<div class="br-page">
+      <${Header} here="breath" />
       <main class="br">
         <div class="br-stage">
         <canvas class="br-dust" aria-hidden="true"></canvas>
@@ -145,5 +147,6 @@ export const files = ['settings', 'breath'];
 export async function mount(el) {
   await loadContent(files);
   render(html`<${Breath} />`, el);
+  if (matchMedia('(max-width: 760px)').matches && !location.hash) setTimeout(() => { const t = el.querySelector('.br-title'); if (t && window.scrollY < 10) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 12); }, 60);
   return () => render(null, el);
 }

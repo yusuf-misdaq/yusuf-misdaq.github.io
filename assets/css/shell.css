@@ -105,7 +105,7 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .breathbox .bb-dust{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 .breathbox .bb-n{position:absolute;right:9px;top:50%;transform:translateY(-50%);z-index:1;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:16px;line-height:1;letter-spacing:-0.03em;color:#E3C47E;font-variant-numeric:tabular-nums}
 .mi.breathbox:hover .mbox,.mi.breathbox:focus-visible .mbox{background:#25336A}
-@media (min-width:1280px){nav.menu{grid-template-columns:repeat(6,150px) 76px;column-gap:6px}.mi.breathbox{width:76px}}
+@media (min-width:1280px){nav.menu{grid-template-columns:repeat(7,128px) 76px;column-gap:6px}nav.menu .mi{width:128px}.mi.breathbox{width:76px}}
 
 /* the b-side playa steps back while it plays: 70%, full again on hover or touch */
 #bside .bside{transition:opacity .25s ease}

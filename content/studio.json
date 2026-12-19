@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "image": "media/images/bside-1998.jpg",
+      "year": 1998,
+      "when": "Summer 1998",
+      "place": "Suleman & Haroon’s basement",
+      "note": "Making early beats, surrounded by cousins.",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "image": "media/images/bside-seen-the-future.jpg",
+      "year": 1999,
+      "when": "1999",
+      "place": "",
+      "note": "With Marc Beatty.",
+      "link": "",
+      "linkLabel": ""
+    },
+    {
+      "image": "media/images/studio-waikiki-2015.webp",
+      "year": 2015,
+      "when": "November 2015",
+      "place": "Waikiki, Honolulu",
+      "note": "",
+      "link": "work.html?w=warm-kingdom",
+      "linkLabel": "Warm Kingdom EP"
+    },
+    {
+      "image": "media/images/bside-manoa-2016.webp",
+      "year": 2016,
+      "when": "2016",
+      "place": "Manoa, Hawai‘i",
+      "note": "",
+      "link": "work.html?w=misted-almond-legacy",
+      "linkLabel": "Misted Almond Legacy"
+    }
+  ]
+}

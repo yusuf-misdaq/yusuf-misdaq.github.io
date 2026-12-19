@@ -34,7 +34,11 @@
       "place": "Manoa, Hawai‘i",
       "link": "work.html?w=misted-almond-legacy",
       "linkLabel": "Misted Almond Legacy",
-      "hidden": false
+      "hidden": false,
+      "more": [
+        "media/images/studio-manoa-2016-2.webp",
+        "media/images/studio-manoa-2016-3.webp"
+      ]
     },
     {
       "image": "media/images/studio-music-building-2013.webp",

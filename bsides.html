@@ -89,6 +89,8 @@ body:has(.bsp-page) #foot{display:none}
 .bsp-story{display:flex;align-items:flex-start;gap:40px;width:100%}
 .bsp-story .bsp-about{flex:1 1 auto}
 .pola-wall{flex:0 1 auto;display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;max-width:420px;padding:8px 0 0 6px}
+/* laptops: the polaroids side by side, the regular print below them, so the tapes stay near the top */
+@media (min-width:761px){.bsp-story .bsp-about{flex:1 1 300px;min-width:280px}.pola-wall{flex:0 0 400px;width:400px;max-width:400px}.snap{margin:14px 0 40px 4px}}
 /* an old polaroid: the white has gone creamy and a little yellowed at the edges, like the 1998 print */
 .pola{margin:0 -14px 6px 0;width:190px;padding:11px 11px 46px;box-sizing:border-box;border-radius:2px;
   background:radial-gradient(ellipse at 45% 40%,#F1E8D0 0%,#EBDFC0 62%,#DDCBA2 100%);

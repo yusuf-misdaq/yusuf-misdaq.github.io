@@ -23,9 +23,12 @@ const tapes = (list) => {
     if (!made.length && kind === 'c90') made.push({ kind, per, sides: [[], []] });
     made.forEach((t) => { const n = out.length; t.name = 'yoshi b-sides mixtape' + (n ? ' vol. ' + (n + 1) : ''); t.colour = kind === 'c90' ? '#F7F3EA' : TAPE[n % TAPE.length]; out.push(t); });
   };
+  // the player's list only carries title + file, so each track's cassette comes from the songs themselves (same order)
+  const raw = (window.CONTENT.songs || []).filter((x) => x.file);
+  const on2 = (i) => String((raw[i] || {}).tape || '1') === '2';
   const all = list.map((s, i) => ({ s, i }));
-  lay(all.filter(({ s }) => String(s.tape || '1') !== '2'), 7, 'c60');
-  lay(all.filter(({ s }) => String(s.tape || '1') === '2'), 9, 'c90');
+  lay(all.filter(({ i }) => !on2(i)), 7, 'c60');
+  lay(all.filter(({ i }) => on2(i)), 9, 'c90');
   return out;
 };
 // each title is written a little differently: a touch of slant, a little high or low, so the hand ignores the ruled lines

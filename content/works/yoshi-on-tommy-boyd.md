@@ -9,7 +9,7 @@ hideCover: true
 hidden: false
 blocks:
   - type: audio
-    title: yoshi on tommy boyd · bbc southern counties radio · 2006
+    title: bbc southern counties radio · may, 2007
     file: media/audio/yoshi-on-tommy-boyd-bbc-2006.mp3
   - type: image
     image: media/images/tommy-boyd-orange-1.jpg

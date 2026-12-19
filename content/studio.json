@@ -6,59 +6,55 @@
       "when": "Summer 1998",
       "place": "Suleman & Haroon’s basement",
       "note": "Making early beats, surrounded by cousins.",
-      "link": "",
-      "linkLabel": "",
-      "more": []
+      "hidden": false
     },
     {
       "image": "media/images/bside-seen-the-future.jpg",
-      "year": 1999,
-      "when": "1999",
-      "place": "",
-      "note": "With Marc Beatty.",
-      "link": "",
-      "linkLabel": "",
-      "more": []
+      "year": 2002,
+      "when": "2002",
+      "place": "Mockin' Bird Studio, Kemptown, Brighton",
+      "note": "With my friend and fellow musician Marc Beatty, a few short years before he mastered my debut LP From a Western Box in this same studio. Love you, man. ",
+      "link": "https://yusufmisdaq.com/work.html?w=from-a-western-box",
+      "linkLabel": "From a Western Box",
+      "hidden": false
     },
     {
       "image": "media/images/studio-waikiki-2015.webp",
       "year": 2015,
       "when": "November 2015",
       "place": "Waikiki, Honolulu",
-      "note": "",
       "link": "work.html?w=warm-kingdom",
       "linkLabel": "Warm Kingdom EP",
-      "more": []
+      "hidden": false
     },
     {
       "image": "media/images/bside-manoa-2016.webp",
       "year": 2016,
       "when": "2016",
       "place": "Manoa, Hawai‘i",
-      "note": "",
       "link": "work.html?w=misted-almond-legacy",
       "linkLabel": "Misted Almond Legacy",
-      "more": []
+      "hidden": false
     },
     {
       "image": "media/images/studio-music-building-2013.webp",
-      "more": [],
       "year": 2013,
       "when": "2013",
       "place": "The Music Building, Times Square, New York City",
       "note": "Impromptu performance of Siamese Connection after giving a workshop in songwriting.",
       "link": "work.html?w=if-you-ask-me-yes",
-      "linkLabel": "If You Ask Me, Yes"
+      "linkLabel": "If You Ask Me, Yes",
+      "hidden": false
     },
     {
       "image": "media/images/485945378-29138716032408377-4151153278296270058-n.jpg",
-      "more": [],
       "year": 2021,
       "when": "2021",
       "place": "Nabi Van – vanlife, from a parking lot somewhere in the U.S.A.",
       "note": "Experiments with a new Korg synth (right side) that didn’t quite make the cut.",
       "link": "work.html?w=nabi-van",
-      "linkLabel": "Nabi Van"
+      "linkLabel": "Nabi Van",
+      "hidden": false
     },
     {
       "image": "media/images/studio-saras-basement-2013-1.webp",
@@ -73,7 +69,8 @@
       "place": "Sara’s basement, Washington D.C.",
       "note": "Listening party on the eve of the release of If You Ask Me, Yes.",
       "link": "work.html?w=if-you-ask-me-yes",
-      "linkLabel": "If You Ask Me, Yes"
+      "linkLabel": "If You Ask Me, Yes",
+      "hidden": false
     },
     {
       "image": "media/images/studio-lombard-st-2012-1.webp",
@@ -88,7 +85,8 @@
       "place": "Lombard St., Baltimore",
       "note": "Where I worked on If You Ask Me, Yes, as well as woodwork and clay objects / experiments.",
       "link": "works.html?cat=sculpture",
-      "linkLabel": "Selected Works"
+      "linkLabel": "Selected Works",
+      "hidden": false
     }
   ]
 }

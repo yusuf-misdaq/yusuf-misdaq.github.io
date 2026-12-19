@@ -732,6 +732,7 @@ content:
             summary: "{fields.year} · {fields.place}"
         fields:
           - { name: image, label: Photo, type: image, options: { path: media/images } }
+          - { name: more, label: "More photos of the same room (optional; shown one at a time with an arrow)", type: image, list: true, options: { path: media/images } }
           - { name: year, label: "Year (shown large, top right)", type: number }
           - { name: when, label: "Date as written on the label, e.g. Summer 1998 or November 2015", type: string }
           - { name: place, label: "Place, e.g. Waikiki, Honolulu (optional)", type: string }

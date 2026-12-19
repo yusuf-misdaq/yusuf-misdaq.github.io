@@ -14,7 +14,7 @@ class Studio extends Component {
   constructor() {
     super();
     this.rooms = (window.CONTENT.studio || []).filter((r) => r && r.image && !r.hidden);
-    this.state = { order: shuffle(this.rooms.length), at: 0, open: false };
+    this.state = { order: shuffle(this.rooms.length), at: 0, open: false, k: 0 };
     this.key = (e) => {
       if (e.target.closest && e.target.closest('input,textarea,select')) return;
       if (e.key === 'ArrowRight') this.go(1);
@@ -27,19 +27,25 @@ class Studio extends Component {
   componentWillUnmount() { document.removeEventListener('keydown', this.key); document.removeEventListener('pointerdown', this.away); }
   componentDidUpdate() { this.preload(); }
   room(at) { const n = this.rooms.length; return this.rooms[this.state.order[((at % n) + n) % n]]; }
-  preload() { if (this.rooms.length > 1) { const r = this.room(this.state.at + 1); if (r) { const im = new Image(); im.src = r.image; } } }
-  go(d) { const n = this.rooms.length; if (n > 1) this.setState({ at: (((this.state.at + d) % n) + n) % n, open: false }); }
+  preload() {
+    const cur = this.room(this.state.at), p = cur ? this.pics(cur) : [];
+    if (p.length > 1) { const im = new Image(); im.src = p[(this.state.k + 1) % p.length]; }
+    if (this.rooms.length > 1) { const r = this.room(this.state.at + 1); if (r) { const im = new Image(); im.src = r.image; } }
+  }
+  go(d) { const n = this.rooms.length; if (n > 1) this.setState({ at: (((this.state.at + d) % n) + n) % n, open: false, k: 0 }); }
+  lucky() { const n = this.rooms.length; if (n < 2) return; let to = this.state.at; while (to === this.state.at) to = Math.floor(Math.random() * n); this.setState({ at: to, open: false, k: 0 }); }
+  pics(r) { return [r.image].concat((r.more || []).filter(Boolean)); }
   // choosing a year shows a photo from it; choosing the same year again moves on to its next photo, if it has more
   pick(y) {
     const n = this.rooms.length, cur = this.state.at;
     let to = -1;
     for (let k = 1; k <= n; k++) { const at = (cur + (String(this.room(cur).year) === String(y) ? k : k - 1)) % n; if (String(this.room(at).year) === String(y)) { to = at; break; } }
-    this.setState({ at: to < 0 ? cur : to, open: false });
+    this.setState({ at: to < 0 ? cur : to, open: false, k: 0 });
   }
   render() {
     const n = this.rooms.length;
     if (!n) return html`<div class="st-page"><${Header} here="studio" /><main class="st"><p class="st-note">rooms coming soon.</p></main></div>`;
-    const r = this.room(this.state.at);
+    const r = this.room(this.state.at), p = this.pics(r), k = Math.min(this.state.k, p.length - 1);
     const years = {};
     this.rooms.forEach((x) => { if (x.year) years[x.year] = (years[x.year] || 0) + 1; });
     const list = Object.keys(years).sort((a, b) => a - b);
@@ -49,15 +55,25 @@ class Studio extends Component {
       <main class="st">
         <div class="st-top">
           <h1 class="st-h">studio<span>25 years of rooms</span></h1>
-          ${r.year ? html`<div class="st-year">
-            <button class="st-y" type="button" aria-haspopup="listbox" aria-expanded=${this.state.open ? 'true' : 'false'} aria-label=${'year ' + r.year + ': choose another year'} onClick=${() => this.setState({ open: !this.state.open })}>${r.year}<i aria-hidden="true">▾</i></button>
-            ${this.state.open ? html`<ul class="st-years" role="listbox" aria-label="years">${list.map((y) => html`<li><button type="button" role="option" aria-current=${String(y) === String(r.year) ? 'true' : 'false'} onClick=${() => this.pick(y)}>${y}${years[y] > 1 ? html`<small>${years[y]} rooms</small>` : null}</button></li>`)}</ul>` : null}
-          </div>` : null}
+          <div class="st-right">
+            ${r.year ? html`<div class="st-year">
+              <button class="st-y" type="button" aria-haspopup="listbox" aria-expanded=${this.state.open ? 'true' : 'false'} aria-label=${'year ' + r.year + ': choose another year'} onClick=${() => this.setState({ open: !this.state.open })}>${r.year}<i aria-hidden="true">▾</i></button>
+              ${this.state.open ? html`<ul class="st-years" role="listbox" aria-label="years">${list.map((y) => html`<li><button type="button" role="option" aria-current=${String(y) === String(r.year) ? 'true' : 'false'} onClick=${() => this.pick(y)}>${y}${years[y] > 1 ? html`<small>${years[y]} rooms</small>` : null}</button></li>`)}</ul>` : null}
+            </div>` : null}
+            ${n > 1 ? html`<nav class="st-ctl" aria-label="rooms">
+              <button type="button" onClick=${() => this.go(-1)} aria-label="previous room">←</button>
+              <button type="button" onClick=${() => this.go(1)} aria-label="next room">→</button>
+              <button type="button" class="st-rnd" onClick=${() => this.lucky()} aria-label="a random room"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 7h3.5c2.2 0 3.6 1 4.8 2.9l2.4 4.2c1.2 1.9 2.6 2.9 4.8 2.9H21M3 17h3.5c1.4 0 2.5-.4 3.4-1.2M14.1 8.2c.9-.8 2-1.2 3.4-1.2H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </nav>` : null}
+          </div>
         </div>
         <figure class="st-room" key=${r.image}
           onTouchStart=${(e) => { sx = e.touches[0].clientX; }}
           onTouchEnd=${(e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) this.go(dx < 0 ? 1 : -1); }}>
-          <button class="st-img" type="button" aria-label="next room" onClick=${() => this.go(1)}><img src=${r.image} alt=${[r.when, r.place, r.note].filter(Boolean).join(', ')} /></button>
+          <div class="st-shot">
+            <div class="st-img"><img key=${p[k]} src=${p[k]} alt=${[r.when, r.place, r.note].filter(Boolean).join(', ') + (p.length > 1 ? ' (' + (k + 1) + ' of ' + p.length + ')' : '')} /></div>
+            ${p.length > 1 ? html`<div class="st-more"><button type="button" aria-label="next photo of this room" onClick=${() => this.setState({ k: (k + 1) % p.length })}>→</button><span>${k + 1} / ${p.length}</span></div>` : null}
+          </div>
           <figcaption class="st-label">
             ${r.when ? html`<p class="st-when">${r.when}</p>` : null}
             ${r.place ? html`<p class="st-place">${r.place}</p>` : null}
@@ -65,7 +81,6 @@ class Studio extends Component {
             ${r.link ? html`<a class="st-link" href=${r.link}>→ ${r.linkLabel || 'the work made here'}</a>` : null}
           </figcaption>
         </figure>
-        ${n > 1 ? html`<nav class="st-nav" aria-label="rooms"><button type="button" onClick=${() => this.go(-1)} aria-label="previous room">←</button><span>${this.state.at + 1} / ${n}</span><button type="button" onClick=${() => this.go(1)} aria-label="next room">→</button></nav>` : null}
       </main>
     </div>`;
   }

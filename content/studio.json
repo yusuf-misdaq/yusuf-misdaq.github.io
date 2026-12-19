@@ -2,7 +2,7 @@
   "items": [
     {
       "image": "media/images/bside-1998.jpg",
-      "year": 1998,
+      "year": "1998",
       "when": "Summer 1998",
       "place": "Suleman & Haroon’s basement",
       "note": "Making early beats, surrounded by cousins.",
@@ -10,7 +10,7 @@
     },
     {
       "image": "media/images/bside-seen-the-future.jpg",
-      "year": 2002,
+      "year": "2002",
       "when": "2002",
       "place": "Mockin' Bird Studio, Kemptown, Brighton",
       "note": "With my friend and fellow musician Marc Beatty, a few short years before he mastered my debut LP From a Western Box in this same studio. Love you, man. ",
@@ -20,7 +20,7 @@
     },
     {
       "image": "media/images/studio-waikiki-2015.webp",
-      "year": 2015,
+      "year": "2015",
       "when": "November 2015",
       "place": "Waikiki, Honolulu",
       "link": "work.html?w=warm-kingdom",
@@ -29,7 +29,7 @@
     },
     {
       "image": "media/images/bside-manoa-2016.webp",
-      "year": 2016,
+      "year": "2016",
       "when": "2016",
       "place": "Manoa, Hawai‘i",
       "link": "work.html?w=misted-almond-legacy",
@@ -38,7 +38,7 @@
     },
     {
       "image": "media/images/studio-music-building-2013.webp",
-      "year": 2013,
+      "year": "2013",
       "when": "2013",
       "place": "The Music Building, Times Square, New York City",
       "note": "Impromptu performance of Siamese Connection after giving a workshop in songwriting.",
@@ -48,7 +48,7 @@
     },
     {
       "image": "media/images/485945378-29138716032408377-4151153278296270058-n.jpg",
-      "year": 2021,
+      "year": "2021",
       "when": "2021",
       "place": "Nabi Van – vanlife, from a parking lot somewhere in the U.S.A.",
       "note": "Experiments with a new Korg synth (right side) that didn’t quite make the cut.",
@@ -64,7 +64,7 @@
         "media/images/studio-saras-basement-2013-4.webp",
         "media/images/studio-saras-basement-2013-5.webp"
       ],
-      "year": 2013,
+      "year": "2013",
       "when": "2013",
       "place": "Sara’s basement, Washington D.C.",
       "note": "Listening party on the eve of the release of If You Ask Me, Yes.",
@@ -80,7 +80,7 @@
         "media/images/studio-lombard-st-2012-4.webp",
         "media/images/studio-lombard-st-2012-5.webp"
       ],
-      "year": 2012,
+      "year": "2012",
       "when": "2012",
       "place": "Lombard St., Baltimore",
       "note": "Where I worked on If You Ask Me, Yes, as well as woodwork and clay objects / experiments.",
@@ -90,7 +90,7 @@
     },
     {
       "image": "media/images/pict0395.jpg",
-      "year": 2006,
+      "year": "2006",
       "when": "2006",
       "place": "Home, Brighton, U.K.",
       "note": "The empty room which I later recorded many of the acoustic songs on Maghreb Isha & Space (read the story on the project page for more context)",
@@ -100,7 +100,7 @@
     },
     {
       "image": "media/images/645289281-34433183132961614-7836560568065223007-n.jpg",
-      "year": 2005,
+      "year": "2005",
       "when": "2005",
       "place": "Home, Brighton, U.K.",
       "note": "My bedroom studio and the first music studio I ever made, recording tracks for my second LP Flowers & Trees ",

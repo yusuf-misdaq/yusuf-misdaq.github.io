@@ -4,6 +4,8 @@ import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
 import { Header } from './chrome.js';
 
+// a year can be written as a span (2000s, 2001–08, c. 2004): it sorts by the first year in it
+const yr = (y) => { const m = String(y == null ? '' : y).match(/\d{4}/); return m ? +m[0] : 0; };
 const shuffle = (n) => {
   const a = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -15,7 +17,7 @@ class Studio extends Component {
     super();
     this.rooms = (window.CONTENT.studio || []).filter((r) => r && r.image && !r.hidden);
     // the arrows walk through the years in order; each visit starts on a random room, and the shuffle button jumps anywhere
-    const order = this.rooms.map((_, i) => i).sort((a, b) => (+this.rooms[a].year || 0) - (+this.rooms[b].year || 0) || a - b);
+    const order = this.rooms.map((_, i) => i).sort((a, b) => yr(this.rooms[a].year) - yr(this.rooms[b].year) || a - b);
     this.state = { order, at: this.rooms.length ? Math.floor(Math.random() * this.rooms.length) : 0, open: false, k: 0 };
     this.key = (e) => {
       if (e.target.closest && e.target.closest('input,textarea,select')) return;
@@ -50,7 +52,7 @@ class Studio extends Component {
     const r = this.room(this.state.at), p = this.pics(r), k = Math.min(this.state.k, p.length - 1);
     const years = {};
     this.rooms.forEach((x) => { if (x.year) years[x.year] = (years[x.year] || 0) + 1; });
-    const list = Object.keys(years).sort((a, b) => a - b);
+    const list = Object.keys(years).sort((a, b) => yr(a) - yr(b) || (a < b ? -1 : 1));
     let sx = null;
     return html`<div class="st-page">
       <${Header} here="studio" />

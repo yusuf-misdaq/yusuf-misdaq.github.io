@@ -69,7 +69,7 @@ class BSides extends Component {
           ${tapes(list).map((tape, v) => html`<section class="tape" style=${'--tape:' + TAPE[v % TAPE.length]} aria-label=${tape.name}>
             ${[0, 1].map((side) => html`${side === 1 ? html`<div class="spine" aria-hidden="true"><span>${tape.name}</span></div>` : null}
               <div class="side">
-                <p class="side-h">side ${side ? 'b' : 'a'}</p>
+                <p class="side-h"><span class="sd">side</span><b class="sl">${side ? 'b' : 'a'}</b><i class="st" aria-hidden="true"></i></p>
                 <ol class="side-l">
                   ${tape.sides[side].map(({ s, i }, n) => {
                     const on = i === now.i && (now.playing || now.t > 0);

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Vazirmatn:wght@700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/shell.css">
 <style id="page-css">
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
 body{margin:0;background:#F4EBD6}
 a{color:#1E2B55}a:hover{color:#2E4A8C}
 .namebox{display:flex;align-items:center;justify-content:center;width:178px;height:64px;box-sizing:border-box;background:#D6B25E;color:#1E2B55;text-decoration:none;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:23px;line-height:.9;letter-spacing:-0.045em;border-radius:2px;text-align:center;text-transform:lowercase}
@@ -103,7 +104,11 @@ body:has(.bsp-page) #foot{display:none}
 .side-l li{flex:1 1 auto;display:flex;align-items:center;border-bottom:1.5px solid rgba(30,43,85,.18)}
 .side-l li.blank{min-height:22px}
 .side-l{flex:1 1 auto}
-.side-h{margin:0 0 6px;font-size:22px;line-height:1;letter-spacing:.02em}
+/* side a / side b printed like an 80s tape label: wide sans, the letter in a slanted block, a few thin stripes */
+.side-h{display:flex;align-items:center;gap:9px;margin:0 0 8px;line-height:1}
+.side-h .sd{font-family:Michroma,'Arial Black',sans-serif;font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transform:skewX(-12deg)}
+.side-h .sl{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;background:#1E2B55;color:var(--tape);font-family:Michroma,'Arial Black',sans-serif;font-weight:400;font-size:19px;text-transform:uppercase;border-radius:2px;transform:skewX(-12deg)}
+.side-h .st{flex:1 1 auto;height:11px;background:repeating-linear-gradient(to bottom,#1E2B55 0 2px,transparent 2px 4.5px);transform:skewX(-12deg);opacity:.85}
 .side-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .spine{display:flex;align-items:center;justify-content:center;background:rgba(30,43,85,.1);border-left:2px solid rgba(30,43,85,.55);border-right:2px solid rgba(30,43,85,.55)}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:32px;line-height:1;letter-spacing:.04em;white-space:nowrap}

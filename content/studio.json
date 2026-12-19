@@ -87,6 +87,16 @@
       "link": "works.html?cat=sculpture",
       "linkLabel": "Selected Works",
       "hidden": false
+    },
+    {
+      "image": "media/images/pict0395.jpg",
+      "year": 2006,
+      "when": "2006",
+      "place": "Home, Brighton, U.K.",
+      "note": "The empty room which I later recorded many of the acoustic songs on Maghreb Isha & Space (read the story on the project page for more context)",
+      "link": "https://yusufmisdaq.com/work.html?w=maghreb-isha-space",
+      "linkLabel": "Maghreb Isha & Space",
+      "hidden": false
     }
   ]
 }

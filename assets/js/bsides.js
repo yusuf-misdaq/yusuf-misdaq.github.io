@@ -21,7 +21,7 @@ const tapes = (list) => {
       made[v].sides[side].push({ s, i });
     });
     if (!made.length && kind === 'c90') made.push({ kind, per, sides: [[], []] });
-    made.forEach((t) => { const n = out.length; t.name = 'yoshi b-sides mixtape' + (n ? ' vol. ' + (n + 1) : ''); t.colour = kind === 'c90' ? '#161514' : TAPE[n % TAPE.length]; out.push(t); });
+    made.forEach((t) => { const n = out.length; t.name = 'yoshi b-sides mixtape' + (n ? ' vol. ' + (n + 1) : ''); t.colour = kind === 'c90' ? '#F7F3EA' : TAPE[n % TAPE.length]; out.push(t); });
   };
   const all = list.map((s, i) => ({ s, i }));
   lay(all.filter(({ s }) => String(s.tape || '1') !== '2'), 7, 'c60');

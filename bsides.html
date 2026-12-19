@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Vazirmatn:wght@700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/shell.css">
 <style id="page-css">
-@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Caveat:wght@500&display=swap');
 body{margin:0;background:#F4EBD6}
 a{color:#1E2B55}a:hover{color:#2E4A8C}
 .namebox{display:flex;align-items:center;justify-content:center;width:178px;height:64px;box-sizing:border-box;background:#D6B25E;color:#1E2B55;text-decoration:none;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:23px;line-height:.9;letter-spacing:-0.045em;border-radius:2px;text-align:center;text-transform:lowercase}
@@ -121,22 +121,20 @@ body:has(.bsp-page) #foot{display:none}
 .bsp-t{flex:1 1 auto;text-transform:lowercase;min-width:0}
 .bsp-tm{flex:0 0 auto;font-size:13px}
 /* tape 2: a white 90-minute tape with its own label: the letter in a ring, 'side' after it, three colour bands */
-/* tape 2 is black with cream writing */
-.tape.c90{color:#F4EBD6}
-.tape.c90 .side-l{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1.5px),rgba(244,235,214,.2) calc(var(--rule) - 1.5px) var(--rule))}
-.tape.c90 .side-l button{color:#F4EBD6}
-.tape.c90 .side-l button:hover{background:rgba(244,235,214,.12)}
-.tape.c90 .side-l button:focus-visible{outline-color:#F4EBD6}
-.tape.c90 .side-l li.on button{background:#F4EBD6;color:#161514}
-.tape.c90 .spine{background:rgba(244,235,214,.07);border-color:rgba(244,235,214,.45)}
-.tape.c90 .h90 .sl{border-color:#F4EBD6;color:#F4EBD6}
+/* tape 2: white card, titles in black in a thinner pen hand */
+.tape.c90{color:#111111}
+.tape.c90 .side-l button{color:#111111;font-family:Caveat,'Permanent Marker',cursive;font-weight:500;font-size:24px;line-height:1.1}
+.tape.c90 .side-l li.on button{background:#111111;color:#F7F3EA}
+.tape.c90 .spine{background:rgba(17,17,17,.06);border-color:rgba(17,17,17,.5)}
+.tape.c90 .h90 .sl{border-color:#111111;color:#111111}
+@media (max-width:760px){.tape.c90 .side-l button{font-size:22px}}
 .h90 .sl{width:34px;height:34px;background:none;border:2.5px solid #1E2B55;border-radius:50%;color:#1E2B55;font-size:17px;transform:none}
 .h90 .sd{transform:none;letter-spacing:.32em;font-size:12px}
 .h90 .st{display:flex;flex-direction:column;gap:3px;height:auto;background:none;transform:none;opacity:1}
 .h90 .st u{display:block;height:4px;border-radius:1px}
 .h90 .st u:nth-child(1){background:#B8361F}.h90 .st u:nth-child(2){background:#D9822B}.h90 .st u:nth-child(3){background:#D6B25E}
 .c90 .spine{flex-direction:column}.c90 .spine span{font-size:25px}
-b.c90{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F4EBD6;color:#161514;border-radius:4px;padding:6px 7px 5px;font-family:Michroma,'Arial Black',sans-serif;font-weight:400;line-height:1}
+b.c90{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111111;color:#F7F3EA;border-radius:4px;padding:6px 7px 5px;font-family:Michroma,'Arial Black',sans-serif;font-weight:400;line-height:1}
 b.c90 i{font-style:normal;font-size:24px;letter-spacing:-.02em;transform:skewX(-10deg)}
 b.c90 small{font-size:8px;letter-spacing:.25em;margin-top:3px;text-transform:uppercase}
 @media (max-width:760px){.tape{grid-template-columns:minmax(0,1fr);aspect-ratio:auto}.spine{padding:8px 0;border:0;border-top:2px solid rgba(30,43,85,.55);border-bottom:2px solid rgba(30,43,85,.55)}.spine span{writing-mode:horizontal-tb;transform:none;font-size:17px}.side{padding:16px 14px}.side-l button{font-size:17px}.c90 .spine{flex-direction:row}}

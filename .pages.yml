@@ -709,11 +709,13 @@ content:
         format: json
         fields:
           - name: items
-            label: Photos (shown as polaroids beside the intro words)
+            label: Photos (shown as polaroids, or regular photos, beside the intro words)
             type: object
             list: true
             fields:
               - { name: image, label: "Photo (square works best)", type: image, options: { path: media/images } }
+              - { name: plain, label: "A regular photo instead of a polaroid (keeps its own shape)", type: boolean }
+              - { name: note, label: "Post-it under the photo, in handwriting (optional)", type: string }
 
   - name: press
     label: Press

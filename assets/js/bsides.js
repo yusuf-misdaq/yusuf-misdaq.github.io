@@ -72,7 +72,9 @@ class BSides extends Component {
           </div>
           <div class="bsp-story">
             <p class="bsp-about">nothing official here - these are Yusuf’s b-sides, unreleased tracks, demos, sketches, half-finished songs, some live versions & collabs that close to no-one ever heard b4 - and no-one was meant to hear either, until right now. Enjoy the granular offerings / sonic scatterings and welcome to the alternative Yu-niverse where all timelines become one in sincere sound.</p>
-            ${photos.length ? html`<div class="pola-wall" aria-label="old photos">${photos.map((ph, n) => html`<figure class="pola" style=${'--r:' + TILT[n % TILT.length] + 'deg;--y:' + LIFT[n % LIFT.length] + 'px'}><img src=${ph.image} alt=${ph.alt || ''} loading="lazy" /></figure>`)}</div>` : null}
+            ${photos.length ? html`<div class="pola-wall" aria-label="old photos">${photos.map((ph, n) => ph.plain
+              ? html`<figure class="snap" style=${'--r:' + TILT[n % TILT.length] * 0.5 + 'deg'}><img src=${ph.image} alt=${ph.alt || ph.note || ''} loading="lazy" />${ph.note ? html`<figcaption class="postit">${ph.note}</figcaption>` : null}</figure>`
+              : html`<figure class="pola" style=${'--r:' + TILT[n % TILT.length] + 'deg;--y:' + LIFT[n % LIFT.length] + 'px'}><img src=${ph.image} alt=${ph.alt || ''} loading="lazy" /></figure>`)}</div>` : null}
           </div>
         </section>
         <div class="tapes">

@@ -2,55 +2,68 @@
   "items": [
     {
       "title": "Yusuf Misdaq - Bed of Truth (demo)",
-      "file": "media/audio/bed-of-truth-demo.mp3"
+      "file": "media/audio/bed-of-truth-demo.mp3",
+      "tape": "1"
     },
     {
-      "title": "Yusuf Misdaq - I Saw Ur Eyes (demo)",
-      "file": "media/audio/i-saw-ur-eyes-demo.mp3"
+      "title": "Yusuf Misdaq - I Saw Ur Eyes (sketch)",
+      "file": "media/audio/i-saw-ur-eyes-demo.mp3",
+      "tape": "1"
     },
     {
       "title": "Yusuf Misdaq - There’s a Great Power (Serocell Remix)",
-      "file": "media/audio/theres-a-great-power-serocell-remix.mp3"
+      "file": "media/audio/theres-a-great-power-serocell-remix.mp3",
+      "tape": "1"
     },
     {
       "title": "Y. Misdaq aka Yoshi - Take a Train Demo, 2006 (futureboots mix)",
-      "file": "media/audio/take-a-train-demo-2006.mp3"
+      "file": "media/audio/take-a-train-demo-2006.mp3",
+      "tape": "1"
     },
     {
       "title": "Y. Misdaq aka Yoshi - Rock with You (feat. Mikrosopht)",
-      "file": "media/audio/rock-with-you-feat-mikrosopht.mp3"
+      "file": "media/audio/rock-with-you-feat-mikrosopht.mp3",
+      "tape": "1"
     },
     {
       "title": "Y. Misdaq aka Yoshi - Harmonium solo / Open",
-      "file": "media/audio/harmonium-solo-open.mp3"
+      "file": "media/audio/harmonium-solo-open.mp3",
+      "tape": "1"
     },
     {
       "title": "Yoshi - Spinning Sufi Around the World (Victor Ramos production, unreleased)",
-      "file": "media/audio/spinning-sufi-around-the-world.mp3"
+      "file": "media/audio/spinning-sufi-around-the-world.mp3",
+      "tape": "1"
     },
     {
       "title": "Yoshi - Inside Sound (Victor Ramos production, unreleased)",
-      "file": "media/audio/inside-sound.mp3"
+      "file": "media/audio/inside-sound.mp3",
+      "tape": "1"
     },
     {
       "title": "Yusuf Misdaq - YOU (Live @ Mandragoras gallery, NYC)",
-      "file": "media/audio/you-live-mandragoras-gallery-nyc.mp3"
+      "file": "media/audio/you-live-mandragoras-gallery-nyc.mp3",
+      "tape": "1"
     },
     {
       "title": "Yoshi - Vaya Con Dios (Go with God), 2005 (Victor Ramos production)",
-      "file": "media/audio/vaya-con-dios-go-with-god-2005.mp3"
+      "file": "media/audio/vaya-con-dios-go-with-god-2005.mp3",
+      "tape": "1"
     },
     {
       "title": "Yusuf Misdaq - Life of Excitement (feat. Nistha Raj) (Live @ Bloombars, Washington DC, 10/23/10)",
-      "file": "media/audio/life-of-excitement-live-bloombars-2010.mp3"
+      "file": "media/audio/life-of-excitement-live-bloombars-2010.mp3",
+      "tape": "1"
     },
     {
       "title": "Yusuf Misdaq - All My Lovin’ (Live @ Bloombars, Washington DC, 10/23/10)",
-      "file": "media/audio/all-my-lovin-live-bloombars-2010.mp3"
+      "file": "media/audio/all-my-lovin-live-bloombars-2010.mp3",
+      "tape": "1"
     },
     {
       "title": "Yusuf Misdaq - Munafiqun (B-Side, 2020)",
-      "file": "media/audio/munafiqun-2020.mp3"
+      "file": "media/audio/munafiqun-2020.mp3",
+      "tape": "1"
     }
   ]
 }

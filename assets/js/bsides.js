@@ -5,21 +5,31 @@ import { loadContent } from './site.js';
 import { Header, Flecks, cachedFlecks } from './chrome.js';
 import { discArt, runTitle } from './bside.js';
 
-// the playlist as cassette j-cards: 7 tracks a side, 14 a tape. a new tape starts when one is full,
-// each in its own colour: pink, then pastel green, gold, creme, then more pastels
+// the playlist as cassette j-cards. tape 1 (pink, 7 a side) holds the first b-sides; everything marked tape 2 goes on
+// the white 90-minute tape (9 a side). a tape that fills up carries on onto another of its kind
 // the polaroids beside the intro: each one set at its own angle and height, so a few together sprout like a little wall
 const TILT = [4, -5, 2.5, -2, 6, -3.5, 1.5];
 const LIFT = [0, 18, -10, 12, -4, 22, 6];
 const TAPE = ['#DDA0B4', '#B9D9B5', '#E3C47E', '#F4EBD6', '#BFD3EA', '#D2C1E6', '#F3C9A6'];
 const tapes = (list) => {
   const out = [];
-  list.forEach((s, i) => {
-    const v = Math.floor(i / 14), side = Math.floor((i % 14) / 7);
-    if (!out[v]) out[v] = { name: 'yoshi b-sides mixtape' + (v ? ' vol. ' + (v + 1) : ''), sides: [[], []] };
-    out[v].sides[side].push({ s, i });
-  });
+  const lay = (items, per, kind, first) => {
+    const made = [];
+    items.forEach(({ s, i }, k) => {
+      const v = Math.floor(k / (per * 2)), side = Math.floor((k % (per * 2)) / per);
+      if (!made[v]) made[v] = { kind, per, sides: [[], []] };
+      made[v].sides[side].push({ s, i });
+    });
+    if (!made.length && kind === 'c90') made.push({ kind, per, sides: [[], []] });
+    made.forEach((t) => { const n = out.length; t.name = 'yoshi b-sides mixtape' + (n ? ' vol. ' + (n + 1) : ''); t.colour = kind === 'c90' ? '#F7F3EA' : TAPE[n % TAPE.length]; out.push(t); });
+  };
+  const all = list.map((s, i) => ({ s, i }));
+  lay(all.filter(({ s }) => String(s.tape || '1') !== '2'), 7, 'c60');
+  lay(all.filter(({ s }) => String(s.tape || '1') === '2'), 9, 'c90');
   return out;
 };
+// each title is written a little differently: a touch of slant, a little high or low, so the hand ignores the ruled lines
+const hand = (i) => '--hr:' + (((i * 37) % 7) - 3) * 0.4 + 'deg;--hy:' + (((i * 53) % 9) - 4) + 'px;--hx:' + ((i * 29) % 5) * 2 + 'px';
 
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
@@ -66,20 +76,19 @@ class BSides extends Component {
           </div>
         </section>
         <div class="tapes">
-          ${tapes(list).map((tape, v) => html`<section class="tape" style=${'--tape:' + TAPE[v % TAPE.length]} aria-label=${tape.name}>
-            ${[0, 1].map((side) => html`${side === 1 ? html`<div class="spine" aria-hidden="true"><span>${tape.name}</span></div>` : null}
+          ${tapes(list).map((tape) => html`<section class=${'tape ' + tape.kind} style=${'--tape:' + tape.colour} aria-label=${tape.name}>
+            ${[0, 1].map((side) => html`${side === 1 ? html`<div class="spine" aria-hidden="true">${tape.kind === 'c90' ? html`<b class="c90"><i>90</i><small>min</small></b>` : null}<span>${tape.name}</span></div>` : null}
               <div class="side">
-                <p class="side-h"><span class="sd">side</span><b class="sl">${side ? 'b' : 'a'}</b><i class="st" aria-hidden="true"></i></p>
+                ${tape.kind === 'c90' ? html`<p class="side-h h90"><b class="sl">${side ? 'b' : 'a'}</b><span class="sd">side</span><i class="st" aria-hidden="true"><u></u><u></u><u></u></i></p>` : html`<p class="side-h"><span class="sd">side</span><b class="sl">${side ? 'b' : 'a'}</b><i class="st" aria-hidden="true"></i></p>`}
                 <ol class="side-l">
                   ${tape.sides[side].map(({ s, i }, n) => {
                     const on = i === now.i && (now.playing || now.t > 0);
-                    return html`<li class=${on ? 'on' : ''}>
+                    return html`<li class=${on ? 'on' : ''} style=${hand(i)}>
                       <button type="button" onClick=${() => { if (!P) return; on ? P.toggle() : P.playAt(i); }} aria-label=${(on && now.playing ? 'pause ' : 'play ') + s.title}>
-                        <span class="bsp-n">${side * 7 + n + 1})</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
+                        <span class="bsp-n">${side * tape.per + n + 1})</span><span class="bsp-t">${s.title}</span><span class="bsp-tm">${on ? (now.playing ? '♪ ' : '') + fmt(now.t) : ''}</span>
                       </button>
                     </li>`;
                   })}
-                  ${Array.from({ length: 7 - tape.sides[side].length }, () => html`<li class="blank" aria-hidden="true"></li>`)}
                 </ol>
               </div>`)}
           </section>`)}

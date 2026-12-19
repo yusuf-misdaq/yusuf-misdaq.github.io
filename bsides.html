@@ -98,11 +98,11 @@ body:has(.bsp-page) #foot{display:none}
 @media (max-width:760px){.bsp-story{flex-direction:column;gap:22px}.pola-wall{max-width:100%;padding-left:10px}.pola{width:150px;padding:9px 9px 36px}}
 .tapes{display:flex;flex-direction:column;gap:40px;margin:40px auto 0;max-width:980px}
 /* one tape: side a | spine | side b, in a cassette's proportions */
-.tape{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);aspect-ratio:1.59;background:var(--tape);color:#1E2B55;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden;transform:rotate(-.6deg)}
+.tape{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);aspect-ratio:1.59;background:var(--tape);color:#1E2B55;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.35);transform:rotate(-.6deg)}
 .tape:nth-child(even){transform:rotate(.5deg)}
 .side{display:flex;flex-direction:column;padding:20px 22px 18px;min-width:0}
 /* ruled like a real j-card: thin lines at handwriting spacing; a long title simply runs on over the next line */
-.side-l li{flex:0 0 auto;display:flex}
+.side-l li{flex:0 0 auto;display:flex;margin:0 0 12px}
 .side-l li.blank{min-height:var(--rule)}
 .side-l{flex:1 1 auto}
 /* side a / side b printed like an 80s tape label: wide sans, the letter in a slanted block, a few thin stripes */
@@ -110,17 +110,28 @@ body:has(.bsp-page) #foot{display:none}
 .side-h .sd{font-family:Michroma,'Arial Black',sans-serif;font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transform:skewX(-12deg)}
 .side-h .sl{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;background:#1E2B55;color:var(--tape);font-family:Michroma,'Arial Black',sans-serif;font-weight:400;font-size:19px;text-transform:uppercase;border-radius:2px;transform:skewX(-12deg)}
 .side-h .st{flex:1 1 auto;height:11px;background:repeating-linear-gradient(to bottom,#1E2B55 0 2px,transparent 2px 4.5px);transform:skewX(-12deg);opacity:.85}
-.side-l{--rule:26px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1.5px),rgba(30,43,85,.22) calc(var(--rule) - 1.5px) var(--rule));background-position:0 -3px}
-.spine{display:flex;align-items:center;justify-content:center;background:rgba(30,43,85,.1);border-left:2px solid rgba(30,43,85,.55);border-right:2px solid rgba(30,43,85,.55)}
+.side-l{--rule:27px;min-height:calc(var(--rule) * 5);padding-bottom:calc(var(--rule) * 2);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule) - 1.5px),rgba(30,43,85,.22) calc(var(--rule) - 1.5px) var(--rule));background-position:0 -3px}
+.spine{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(30,43,85,.1);border-left:2px solid rgba(30,43,85,.55);border-right:2px solid rgba(30,43,85,.55)}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:32px;line-height:1;letter-spacing:.04em;white-space:nowrap}
-.side-l button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:var(--rule);padding:0 6px;border:0;border-radius:3px;background:none;color:#1E2B55;text-align:left;cursor:pointer;font-family:'Permanent Marker',cursive;font-size:15px;line-height:var(--rule);letter-spacing:.01em}
+.side-l button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:0;padding:3px 6px;transform:translate(var(--hx,0),var(--hy,0)) rotate(var(--hr,0));border:0;border-radius:3px;background:none;color:#1E2B55;text-align:left;cursor:pointer;font-family:'Permanent Marker',cursive;font-size:19px;line-height:1.2;letter-spacing:.01em}
 .side-l button:hover{background:rgba(30,43,85,.1)}
 .side-l button:focus-visible{outline:2px solid #1E2B55;outline-offset:1px}
 .side-l li.on button{background:#1E2B55;color:var(--tape)}
 .bsp-n{flex:0 0 1.7em;opacity:.75}
 .bsp-t{flex:1 1 auto;text-transform:lowercase;min-width:0}
 .bsp-tm{flex:0 0 auto;font-size:13px}
-@media (max-width:760px){.tape{grid-template-columns:minmax(0,1fr);aspect-ratio:auto}.spine{padding:8px 0;border:0;border-top:2px solid rgba(30,43,85,.55);border-bottom:2px solid rgba(30,43,85,.55)}.spine span{writing-mode:horizontal-tb;transform:none;font-size:17px}.side{padding:16px 14px}.side-l button{font-size:15px}}
+/* tape 2: a white 90-minute tape with its own label: the letter in a ring, 'side' after it, three colour bands */
+.tape.c90 .side-l li.on button{background:#1E2B55;color:#F7F3EA}
+.h90 .sl{width:34px;height:34px;background:none;border:2.5px solid #1E2B55;border-radius:50%;color:#1E2B55;font-size:17px;transform:none}
+.h90 .sd{transform:none;letter-spacing:.32em;font-size:12px}
+.h90 .st{display:flex;flex-direction:column;gap:3px;height:auto;background:none;transform:none;opacity:1}
+.h90 .st u{display:block;height:4px;border-radius:1px}
+.h90 .st u:nth-child(1){background:#B8361F}.h90 .st u:nth-child(2){background:#D9822B}.h90 .st u:nth-child(3){background:#D6B25E}
+.c90 .spine{flex-direction:column}.c90 .spine span{font-size:25px}
+b.c90{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E2B55;color:#F7F3EA;border-radius:4px;padding:6px 7px 5px;font-family:Michroma,'Arial Black',sans-serif;font-weight:400;line-height:1}
+b.c90 i{font-style:normal;font-size:24px;letter-spacing:-.02em;transform:skewX(-10deg)}
+b.c90 small{font-size:8px;letter-spacing:.25em;margin-top:3px;text-transform:uppercase}
+@media (max-width:760px){.tape{grid-template-columns:minmax(0,1fr);aspect-ratio:auto}.spine{padding:8px 0;border:0;border-top:2px solid rgba(30,43,85,.55);border-bottom:2px solid rgba(30,43,85,.55)}.spine span{writing-mode:horizontal-tb;transform:none;font-size:17px}.side{padding:16px 14px}.side-l button{font-size:17px}.c90 .spine{flex-direction:row}}
 .bsp-big{margin:56px auto 0;max-width:760px;text-align:center;font-size:clamp(40px,7vw,64px);line-height:1;color:#F4EBD6;text-transform:lowercase}
 @media (max-width:560px){.bsp-top{padding:30px 22px 26px}.bsp-player{margin-top:36px}.bsp-about{font-size:17px}}
 </style>

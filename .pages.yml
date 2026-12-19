@@ -682,6 +682,7 @@ content:
             fields:
               - { name: title, label: "Title as shown in the player, e.g. song · album", type: string }
               - { name: file, label: "Audio file (mp3, about 3–6 MB)", type: file, options: { path: media/audio, extensions: [mp3, m4a, ogg] } }
+              - { name: tape, label: "Which cassette on the b-side playa page", type: select, default: '2', options: { values: [ { value: '1', label: 'tape 1 (pink)' }, { value: '2', label: 'tape 2 (white, 90 min)' } ] } }
       - name: breath
         label: Breath page (dhikr counters)
         type: file

@@ -923,6 +923,14 @@ function Block({ b, i }) {
       return html`<${Verses} b=${b} />`;
     case 'crate':
       return html`<${Crate} b=${b} />`;
+    case 'mixcloud': {
+      // a Mixcloud player: paste the show's Mixcloud address; only mixcloud.com shows are shown
+      const m = String(b.url || '').match(/https:\/\/(?:www\.|m\.)?mixcloud\.com(\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/?)/);
+      if (!m) return null;
+      const feed = m[1].endsWith('/') ? m[1] : m[1] + '/';
+      const src = 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=' + encodeURIComponent(feed);
+      return html`<div class=${'w-text mcloud' + tight}>${b.title ? html`<p class="sc-t">${b.title}</p>` : null}<iframe src=${src} title=${b.title || 'Mixcloud player'} loading="lazy" allow="autoplay"></iframe></div>`;
+    }
     case 'soundcloud': {
       // a SoundCloud player: paste the track's address (or its share link); only soundcloud.com tracks are shown
       const m = String(b.url || '').match(/https:\/\/(?:www\.|m\.)?soundcloud\.com\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+/);

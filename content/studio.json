@@ -23,23 +23,24 @@
       "year": "2015",
       "when": "November 2015",
       "place": "Waikiki, Honolulu",
+      "note": "I took this joyful selfie the same day I got a synth in November 2015. It had been about 7 months since I arrived and found my way to this bright beautiful studio apartment. I had no musical instruments of any kind with me in all that time, it was self-imposed, and the longest I had ever gone without having musical instruments around me. It didn't last long, even before I got this synth, I found ways to make music.",
       "link": "work.html?w=warm-kingdom",
       "linkLabel": "Warm Kingdom EP",
       "hidden": false
     },
     {
       "image": "media/images/bside-manoa-2016.webp",
+      "more": [
+        "media/images/studio-manoa-2016-2.webp",
+        "media/images/studio-manoa-2016-3.webp",
+        "media/images/studio-manoa-2016-4.webp"
+      ],
       "year": "2016",
       "when": "2016",
       "place": "Manoa, Hawai‘i",
       "link": "work.html?w=misted-almond-legacy",
       "linkLabel": "Misted Almond Legacy",
-      "hidden": false,
-      "more": [
-        "media/images/studio-manoa-2016-2.webp",
-        "media/images/studio-manoa-2016-3.webp",
-        "media/images/studio-manoa-2016-4.webp"
-      ]
+      "hidden": false
     },
     {
       "image": "media/images/studio-music-building-2013.webp",
@@ -95,16 +96,16 @@
     },
     {
       "image": "media/images/pict0395.jpg",
+      "more": [
+        "media/images/studio-brighton-home-2006-2.webp"
+      ],
       "year": "2006",
       "when": "2006",
       "place": "Home, Brighton, U.K.",
       "note": "During a house renovation period, I began working in different empty rooms because their open, neutral quality inspired me. I recorded many of the acoustic songs on Maghreb Isha & Space here (read the story on the project page for more context), and did some of my early paintings here too.",
       "link": "work.html?w=maghreb-isha-space",
       "linkLabel": "Maghreb Isha & Space",
-      "hidden": false,
-      "more": [
-        "media/images/studio-brighton-home-2006-2.webp"
-      ]
+      "hidden": false
     },
     {
       "image": "media/images/645289281-34433183132961614-7836560568065223007-n.jpg",
@@ -124,17 +125,18 @@
       "place": "Various video editing workspaces",
       "note": "These rooms helped me to create Ocean of Safety, my genre-defying 2014 feature film. It all began while I was working as a video editor and producer for the Afghan television channel TOLO TV, from Washington D.C. One day, while assembling the boring, news-like footage, it dawned on me that I could create an entire narrative film in this same way – without the need for a camera or film crew, entirely in the edit and sound design.",
       "link": "work.html?w=ocean-of-safety",
-      "linkLabel": "Ocean of Safety"
+      "linkLabel": "Ocean of Safety",
+      "hidden": false
     },
     {
       "image": "media/images/studio-lilongwe-2011-12.webp",
-      "more": [],
       "year": "’11–’12",
       "when": "2011–2012",
       "place": "Area 9, Lilongwe, Malawi",
       "note": "Where I went to edit my third novel, The Steep Ascent. In ‘the warm heart of Africa’ I ended up living for four months during a nationwide fuel shortage, more or less bound to the apartment, where I had some of my most profound meditation and painting experiences.",
       "link": "work.html?w=lilongwe-after-visitation",
-      "linkLabel": "Lilongwe (After Visitation)"
+      "linkLabel": "Lilongwe (After Visitation)",
+      "hidden": false
     },
     {
       "image": "media/images/studio-simi-valley-2022-1.webp",
@@ -146,7 +148,8 @@
       "place": "Simi Valley studio, the “bird box in the sky”",
       "note": "A wood-cabin-style studio above a garage in the suburbs, where I lived for some months to complete Ziyara.",
       "link": "work.html?w=ziara-ep",
-      "linkLabel": "Ziyara EP"
+      "linkLabel": "Ziyara EP",
+      "hidden": false
     },
     {
       "image": "media/images/studio-kentlands-2017-21-1.webp",
@@ -165,7 +168,8 @@
       "place": "Kentlands, Maryland",
       "note": "The home studio / apartment where I lived for a very fruitful period, spanning the creation of Dust of Time, SHEDARK / MIROSA, and short stories like Together and The Ballad of Poo-poo McGee. The BEYDAR project was also born here, and I left it to move into my van and travel to California.",
       "link": "work.html?w=dust-of-time",
-      "linkLabel": "Dust of Time"
+      "linkLabel": "Dust of Time",
+      "hidden": false
     },
     {
       "image": "media/images/studio-oos-screenings-2014-1.webp",
@@ -184,7 +188,8 @@
       "place": "Ocean of Safety screenings",
       "note": "I converted many different rooms into screening spaces for my film Ocean of Safety. This was a tour across several cities in the USA, as well as academic institutions like SOAS University of London and The New School in New York City.",
       "link": "work.html?w=ocean-of-safety",
-      "linkLabel": "Ocean of Safety"
+      "linkLabel": "Ocean of Safety",
+      "hidden": false
     },
     {
       "image": "media/images/studio-astralab-2024-26-0.webp",
@@ -205,7 +210,8 @@
       "place": "Astralab, Los Angeles",
       "note": "I co-founded, named, curated and hosted Astralab for two years near downtown Los Angeles. It was one of the hottest event spaces in Los Angeles, and I intended it as an alcohol-free space for the resurrection of traditional spirituality in the city. Music and poetry nights, social evenings and an anti-war ethos, all with an emphasis on diaspora communities and businesses, sat alongside meditation and traditional Sufi circles of dhikr.",
       "link": "work.html?w=astralab",
-      "linkLabel": "Astralab"
+      "linkLabel": "Astralab",
+      "hidden": false
     }
   ]
 }

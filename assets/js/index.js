@@ -41,6 +41,7 @@ ${(v.fk2 || []).map((f) => html`
 </div>
 </a>
 </div>
+<p class="eod-note">everyone sees this · resets at 3:33am every day</p>
 </div>
 
 

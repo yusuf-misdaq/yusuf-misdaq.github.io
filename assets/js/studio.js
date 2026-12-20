@@ -53,7 +53,7 @@ class Studio extends Component {
     const years = {};
     this.rooms.forEach((x) => { if (x.year) years[x.year] = (years[x.year] || 0) + 1; });
     const list = Object.keys(years).sort((a, b) => yr(a) - yr(b) || (a < b ? -1 : 1));
-    let sx = null;
+    let sx = null, sy = 0; // only a clear sideways swipe changes room; scrolling up and down never does
     return html`<div class="st-page">
       <${Header} here="studio" />
       <main class="st">
@@ -72,8 +72,8 @@ class Studio extends Component {
           </div>
         </div>
         <figure class=${'st-room' + (p.length > 1 ? ' multi' : '')} key=${r.image}
-          onTouchStart=${(e) => { sx = e.touches[0].clientX; }}
-          onTouchEnd=${(e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) this.go(dx < 0 ? 1 : -1); }}>
+          onTouchStart=${(e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }}
+          onTouchEnd=${(e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2.5) this.go(dx < 0 ? 1 : -1); }}>
           <div class="st-shot">
             <div class="st-img" onClick=${p.length > 1 ? () => this.setState({ k: (k + 1) % p.length }) : null}><img key=${p[k]} src=${p[k]} alt=${[r.when, r.place, r.note].filter(Boolean).join(', ') + (p.length > 1 ? ' (' + (k + 1) + ' of ' + p.length + ')' : '')} /></div>
             ${p.length > 1 ? html`<div class="st-more"><button type="button" aria-label="next photo of this room" onClick=${() => this.setState({ k: (k + 1) % p.length })}>→</button><span>${k + 1} / ${p.length}</span></div>` : null}

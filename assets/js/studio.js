@@ -4,8 +4,8 @@ import { html, render, Component } from './vendor/preact-htm.js';
 import { loadContent } from './site.js';
 import { Header } from './chrome.js';
 
-// a year can be written as a span (2000s, 2001–08, c. 2004): it sorts by the first year in it
-const yr = (y) => { const m = String(y == null ? '' : y).match(/\d{4}/); return m ? +m[0] : 0; };
+// a year can be written as a span (2000s, 2001–08, ’09–’13, c. 2004): it sorts by the first year in it
+const yr = (y) => { const t = String(y == null ? '' : y), m = t.match(/\d{4}/); if (m) return +m[0]; const s2 = t.match(/['’‘](\d{2})/); return s2 ? (+s2[1] < 50 ? 2000 : 1900) + +s2[1] : 0; }; // also ’09–’13
 const shuffle = (n) => {
   const a = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }

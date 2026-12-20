@@ -18,7 +18,7 @@ blocks:
     url: https://archive.org/download/Unitarian-church-Sufi-Meditation/King%20St%20copy.m4a
     transcript: media/transcripts/sufi-meditation-unitarian-church.srt
     chapters:
-      - { time: '0:00', label: welcome }
+      - { time: '0:00', label: 'Leeza’s intro' }
       - { time: '1:07', label: Yusuf begins }
       - { time: '4:24', label: 'sohbat: the gathering' }
       - { time: '24:20', label: 'muhasaba: self-auditing' }

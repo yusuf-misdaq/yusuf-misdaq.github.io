@@ -102,6 +102,11 @@ body:has(.bsp-page) #foot{display:none}
 .snap img{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 8px 22px rgba(0,0,0,.4);filter:saturate(.95)}
 .postit{position:absolute;right:12px;bottom:-34px;max-width:240px;padding:12px 14px 14px;background:#F6E27A;color:#1E2B55;font-family:Caveat,'Permanent Marker',cursive;font-weight:500;font-size:21px;line-height:1.05;text-align:left;box-shadow:0 6px 12px rgba(0,0,0,.3);transform:rotate(-4deg)}
 .postit::before{content:'';position:absolute;top:0;left:0;right:0;height:14px;background:rgba(0,0,0,.05)}
+/* a polaroid can sit beside the words on laptops but between the two tapes on phones */
+.pola.phone-only{display:none}
+.pola-wall{overflow:visible}
+@media (min-width:761px){.pola-wall{flex-wrap:nowrap}}
+@media (max-width:760px){.pola.laptop-only{display:none}.pola.phone-only{display:block;margin:0 auto}}
 @media (max-width:760px){.bsp-story{flex-direction:column;gap:22px}.pola-wall{max-width:100%;padding-left:10px}.pola{width:150px;padding:9px 9px 36px}}
 .tapes{display:flex;flex-direction:column;gap:40px;margin:40px auto 0;max-width:980px}
 /* one tape: side a | spine | side b, in a cassette's proportions */

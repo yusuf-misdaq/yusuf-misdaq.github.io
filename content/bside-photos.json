@@ -5,6 +5,10 @@
     },
     {
       "image": "media/images/bside-seen-the-future.jpg"
+    },
+    {
+      "image": "media/images/bside-bandana.jpg",
+      "phoneBetweenTapes": true
     }
   ]
 }

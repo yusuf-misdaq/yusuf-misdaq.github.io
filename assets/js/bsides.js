@@ -77,11 +77,11 @@ class BSides extends Component {
             <p class="bsp-about">nothing official here - these are Yusuf’s b-sides, unreleased tracks, demos, sketches, half-finished songs, some live versions & collabs that close to no-one ever heard b4 - and no-one was meant to hear either, until right now. Enjoy the granular offerings / sonic scatterings and welcome to the alternative Yu-niverse where all timelines become one in sincere sound.</p>
             ${photos.length ? html`<div class="pola-wall" aria-label="old photos">${photos.map((ph, n) => ph.plain
               ? html`<figure class="snap" style=${'--r:' + TILT[n % TILT.length] * 0.5 + 'deg'}><img src=${ph.image} alt=${ph.alt || ph.note || ''} loading="lazy" />${ph.note ? html`<figcaption class="postit">${ph.note}</figcaption>` : null}</figure>`
-              : html`<figure class="pola" style=${'--r:' + TILT[n % TILT.length] + 'deg;--y:' + LIFT[n % LIFT.length] + 'px'}><img src=${ph.image} alt=${ph.alt || ''} loading="lazy" /></figure>`)}</div>` : null}
+              : html`<figure class=${'pola' + (ph.phoneBetweenTapes ? ' laptop-only' : '')} style=${'--r:' + TILT[n % TILT.length] + 'deg;--y:' + LIFT[n % LIFT.length] + 'px'}><img src=${ph.image} alt=${ph.alt || ''} loading="lazy" /></figure>`)}</div>` : null}
           </div>
         </section>
         <div class="tapes">
-          ${tapes(list).map((tape) => html`<section class=${'tape ' + tape.kind} style=${'--tape:' + tape.colour} aria-label=${tape.name}>
+          ${tapes(list).map((tape, ti) => html`${ti === 1 ? photos.filter((ph) => ph.phoneBetweenTapes && !ph.plain).map((ph, j) => html`<figure class="pola phone-only between" style=${'--r:' + TILT[(j + 2) % TILT.length] + 'deg;--y:0px'}><img src=${ph.image} alt=${ph.alt || ''} loading="lazy" /></figure>`) : null}<section class=${'tape ' + tape.kind} style=${'--tape:' + tape.colour} aria-label=${tape.name}>
             ${[0, 1].map((side) => html`${side === 1 ? html`<div class="spine" aria-hidden="true">${tape.kind === 'c90' ? html`<b class="c90"><i>90</i><small>min</small></b>` : null}<span>${tape.name}</span></div>` : null}
               <div class="side">
                 ${tape.kind === 'c90' ? html`<p class="side-h h90"><b class="sl">${side ? 'b' : 'a'}</b><span class="sd">side</span><i class="st" aria-hidden="true"><u></u><u></u><u></u></i></p>` : html`<p class="side-h"><span class="sd">side</span><b class="sl">${side ? 'b' : 'a'}</b><i class="st" aria-hidden="true"></i></p>`}

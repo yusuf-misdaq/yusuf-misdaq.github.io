@@ -716,6 +716,7 @@ content:
               - { name: image, label: "Photo (square works best)", type: image, options: { path: media/images } }
               - { name: plain, label: "A regular photo instead of a polaroid (keeps its own shape)", type: boolean }
               - { name: note, label: "Post-it under the photo, in handwriting (optional)", type: string }
+              - { name: phoneBetweenTapes, label: "On phones, show this one between the tapes instead of beside the words", type: boolean }
 
   - name: studio
     label: Studio (25 years of rooms)

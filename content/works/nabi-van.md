@@ -45,7 +45,8 @@ blocks:
       - media/images/nabi-van-route.jpg
       - media/images/nabi-van-light.jpg
       - media/images/485945378-29138716032408377-4151153278296270058-n.jpg
-    style: triptych
+      - media/images/nabi-van-inside.webp
+    style: strip
     type: gallery
 tags: []
 ---

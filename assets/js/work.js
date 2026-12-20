@@ -95,6 +95,12 @@ class Video extends Component {
   }
 }
 
+// a strip of photos can be pulled sideways with a mouse as well as swiped (touch screens scroll it natively)
+const dragStrip = {
+  onPointerDown: (e) => { if (e.pointerType !== 'mouse') return; const el = e.currentTarget; el._d = { x: e.clientX, s: el.scrollLeft, moved: false }; el.style.scrollSnapType = 'none'; el.style.cursor = 'grabbing'; el.setPointerCapture(e.pointerId); },
+  onPointerMove: (e) => { const el = e.currentTarget, d = el._d; if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 3) d.moved = true; el.scrollLeft = d.s - dx; },
+  onPointerUp: (e) => { const el = e.currentTarget; if (!el._d) return; el._d = null; el.style.cursor = ''; el.style.scrollSnapType = ''; },
+};
 // a deck of plates you flip through: tap or drag the top one, arrows, or the keyboard. loops round.
 class Deck extends Component {
   constructor(p) {
@@ -823,7 +829,7 @@ function Block({ b, i }) {
         </figure>`;
       }
       return html`<figure class=${(b.style === 'grid' ? 'w-wide' : 'w-full') + tight}>
-        <div class=${b.style === 'grid' ? 'grid' : 'strip'} tabindex="0" aria-label="gallery">${imgs.map((src) => html`<img src=${src} alt="" loading="lazy" />`)}</div>
+        <div class=${b.style === 'grid' ? 'grid' : 'strip'} tabindex="0" aria-label="gallery" ...${b.style === 'grid' ? {} : dragStrip}>${imgs.map((src) => html`<img src=${src} alt="" loading="lazy" draggable="false" />`)}</div>
         <${Cap} text=${b.caption} />
       </figure>`;
     }

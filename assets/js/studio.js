@@ -71,11 +71,11 @@ class Studio extends Component {
             </nav>` : null}
           </div>
         </div>
-        <figure class="st-room" key=${r.image}
+        <figure class=${'st-room' + (p.length > 1 ? ' multi' : '')} key=${r.image}
           onTouchStart=${(e) => { sx = e.touches[0].clientX; }}
           onTouchEnd=${(e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) this.go(dx < 0 ? 1 : -1); }}>
           <div class="st-shot">
-            <div class="st-img"><img key=${p[k]} src=${p[k]} alt=${[r.when, r.place, r.note].filter(Boolean).join(', ') + (p.length > 1 ? ' (' + (k + 1) + ' of ' + p.length + ')' : '')} /></div>
+            <div class="st-img" onClick=${p.length > 1 ? () => this.setState({ k: (k + 1) % p.length }) : null}><img key=${p[k]} src=${p[k]} alt=${[r.when, r.place, r.note].filter(Boolean).join(', ') + (p.length > 1 ? ' (' + (k + 1) + ' of ' + p.length + ')' : '')} /></div>
             ${p.length > 1 ? html`<div class="st-more"><button type="button" aria-label="next photo of this room" onClick=${() => this.setState({ k: (k + 1) % p.length })}>→</button><span>${k + 1} / ${p.length}</span></div>` : null}
           </div>
           <figcaption class="st-label">

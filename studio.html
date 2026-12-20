@@ -83,6 +83,7 @@ body:has(.st-page),body:has(.st-page) #shell{background:#FAFAF7}
 .st-shot{display:flex;align-items:center;justify-content:center;gap:18px;min-width:0}
 .st-img{flex:0 1 auto;display:flex;justify-content:center;align-items:center;min-width:0;min-height:min(58vh,600px)}
 .st-img img{animation:st-in .35s ease both}
+.st-room.multi .st-img{cursor:pointer}
 .st-more{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:#8A8A84}
 .st-more button{width:40px;height:40px;border:1px solid #CFCEC7;border-radius:50%;background:#FFFFFF;cursor:pointer;font-size:16px;color:#111}
 .st-more button:hover{border-color:#111}
@@ -110,7 +111,13 @@ body:has(.st-page),body:has(.st-page) #shell{background:#FAFAF7}
   .st-img img{max-height:62vh}
   .st-y{font-size:54px}
   .st-shot{gap:10px}
-  .st-more button{width:34px;height:34px}
+  /* rooms with several photos: full width on phones; tap the photo, or the white arrow on it, for the next one */
+  .st-room.multi .st-shot{position:relative;display:block;margin:0 -18px}
+  .st-room.multi .st-img{display:block;cursor:pointer}
+  .st-room.multi .st-img img{width:100%;max-height:none;box-shadow:none}
+  .st-room.multi .st-more{position:absolute;right:12px;top:50%;transform:translateY(-50%);gap:6px}
+  .st-room.multi .st-more button{width:40px;height:40px;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .st-room.multi .st-more span{padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.85);color:#111}
   .st-nav{justify-content:space-between}
 }
 @media (prefers-reduced-motion: reduce){.st-room{animation:none}}

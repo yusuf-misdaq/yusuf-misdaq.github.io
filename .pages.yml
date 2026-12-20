@@ -580,6 +580,7 @@ content:
     path: content/grants.json
     format: json
     fields:
+      - { name: guide, label: "Read me: how this list is kept up to date, and where to find grants yourself (notes only, not shown on the site)", type: text }
       - name: items
         label: Grants
         type: object

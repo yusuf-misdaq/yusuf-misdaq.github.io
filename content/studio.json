@@ -115,9 +115,9 @@
       "hidden": false
     },
     {
-      "image": "media/images/studio-editing-2009-13-1.webp",
+      "image": "media/images/studio-editing-2009-13-2.webp",
       "more": [
-        "media/images/studio-editing-2009-13-2.webp"
+        "media/images/studio-editing-2009-13-1.webp"
       ],
       "year": "’09–’13",
       "when": "2009–2013",
@@ -185,6 +185,26 @@
       "note": "I converted many different rooms into screening spaces for my film Ocean of Safety. This was a tour across several cities in the USA, as well as academic institutions like SOAS University of London and The New School in New York City.",
       "link": "work.html?w=ocean-of-safety",
       "linkLabel": "Ocean of Safety"
+    },
+    {
+      "image": "media/images/studio-astralab-2024-26-1.webp",
+      "more": [
+        "media/images/studio-astralab-2024-26-2.webp",
+        "media/images/studio-astralab-2024-26-3.webp",
+        "media/images/studio-astralab-2024-26-4.webp",
+        "media/images/studio-astralab-2024-26-5.webp",
+        "media/images/studio-astralab-2024-26-6.webp",
+        "media/images/studio-astralab-2024-26-7.webp",
+        "media/images/studio-astralab-2024-26-8.webp",
+        "media/images/studio-astralab-2024-26-9.webp",
+        "media/images/studio-astralab-2024-26-10.webp"
+      ],
+      "year": "’24–’26",
+      "when": "2024–2026",
+      "place": "Astralab, Los Angeles",
+      "note": "I co-founded, named, curated and hosted Astralab for two years near downtown Los Angeles. It was one of the hottest event spaces in Los Angeles, and I intended it as an alcohol-free space for the resurrection of traditional spirituality in the city. Music and poetry nights, social evenings and an anti-war ethos, all with an emphasis on diaspora communities and businesses, sat alongside meditation and traditional Sufi circles of dhikr.",
+      "link": "work.html?w=astralab",
+      "linkLabel": "Astralab"
     }
   ]
 }

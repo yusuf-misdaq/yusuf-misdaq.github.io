@@ -2,6 +2,7 @@
 import { html, render, Component as PreactComponent } from './vendor/preact-htm.js';
 import { loadContent, pageProps } from './site.js';
 import { BreathBox } from './breathbox.js';
+import { PayForward } from './payforward.js';
 
 class DCLogic extends PreactComponent {
   constructor(p) { super(p); this.state = {}; }
@@ -54,6 +55,7 @@ ${g.who ? html`<span class="gr-who">${g.who}</span>` : null}
 </a></li>`)}</ul>
 </div>`)}
 </section>` : null}
+${v.grants ? html`<${PayForward} />` : null}
 ${v.grantsNote ? html`<p class="gr-note">${v.grantsNote.split(/(\S*[\u0600-\u06FF][\u0600-\u06FF\s.،]*)/).map((t, i) => i % 2 ? html`<span lang="fa" dir="rtl">${t.trim()}</span> ` : t.replace(/(\w)-(?=\w)/g, '$1\u2011'))}</p>` : null}
 </main>
 </div>

@@ -12,7 +12,8 @@ const GROUPS = [
   { key: 'film', label: 'film', forms: ['film'], subs: [{ key: 'films', label: 'film' }, { key: 'music video', label: 'music video' }] },
   { key: 'writing', label: 'writing', forms: ['novel', 'short story', 'poetry'], subs: [{ key: 'novel', label: 'novel' }, { key: 'short story', label: 'short-story' }, { key: 'poetry', label: 'poetry' }] },
   { key: 'visual art', label: 'visual art', forms: ['painting', 'sculpture'], subs: [{ key: 'painting', label: 'painting' }, { key: 'sculpture', label: 'sculpture' }] },
-  { key: 'space', label: 'space', forms: ['space'] },
+  // aether: the fifth element, both space and scent (ākāśa; 'ätherische Öle'): spaces and perfumes / hydrosols
+  { key: 'aether', label: 'aether', forms: ['space', 'scent'], subs: [{ key: 'space', label: 'spaces' }, { key: 'scent', label: 'scents' }] },
   { key: 'talk', label: 'talk', forms: ['talk'] }
 ];
 function inGroup(w, key) {
@@ -267,6 +268,7 @@ class Component extends DCLogic {
       painting: ['canvas', 'frame'],
       sculpture: ['clay', 'vessel'],
       space: ['rug', 'cushion'],
+      scent: ['vessel'],
       talk: ['notebook']
     };
     const T = ['#A9583A', '#7A3E3E', '#5F6B4E', '#8E6B2E', '#2E4A8C', '#6B5A3A', '#9B5A55', '#3E5560'];
@@ -393,9 +395,9 @@ class Component extends DCLogic {
       else { this._base = this.makeBase(); KEEP.base = this._base; KEEP.seed = this._seed; }
     }
     const s = this.state || {};
-    // filters come in groups (music, film, writing, visual art, space, talk), each with an optional smaller sub-row.
+    // filters come in groups (music, film, writing, visual art, aether, talk), each with an optional smaller sub-row.
     // s.cat holds a group's key or one of its sub-filters (older links such as ?cat=poetry still land in the right place)
-    const pickedCat = s.cat === 'spaces' ? 'space' : (s.cat || 'all');
+    const pickedCat = s.cat === 'spaces' ? 'space' : s.cat === 'scents' ? 'scent' : (s.cat || 'all');
     const group = GROUPS.find((g) => g.key === pickedCat) || GROUPS.find((g) => (g.subs || []).some((x) => x.key === pickedCat)) || GROUPS[0];
     const sub = group.key === pickedCat ? null : pickedCat;
     const cat = sub || group.key;
@@ -434,7 +436,7 @@ class Component extends DCLogic {
       pressed: g.key === group.key ? 'true' : 'false',
       pick: () => this.setState({ cat: g.key, sort: undefined, layout: 'scatter' })
     }));
-    const subs = (group.subs || []).map((x) => ({
+    const subs = (group.subs || []).filter((x) => this._base.some((w) => inGroup(w, group.key) && inSub(w, x.key))).map((x) => ({
       label: x.label,
       on: x.key === sub ? 'sx-on' : '',
       pressed: x.key === sub ? 'true' : 'false',

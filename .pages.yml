@@ -830,7 +830,7 @@ content:
     format: json
     fields:
       - { name: grantsOnSite, label: "Show the grants list on the opportunities page (the monthly refresh keeps it up to date either way)", type: boolean }
-      - { name: grantsNote, label: "Words shown in place of the grants list while it's hidden", type: text }
+      - { name: grantsNote, label: "Closing words at the bottom of the opportunities page", type: text }
       - name: links
         label: Footer links
         type: object

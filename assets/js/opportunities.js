@@ -40,7 +40,6 @@ ${v.pick === o.t ? html`<a class="op-take" href=${'contact.html?opp=' + encodeUR
 </div>
 `)}
 </div>
-${v.grantsNote ? html`<p class="gr-note">${v.grantsNote.split(/(\S*[\u0600-\u06FF][\u0600-\u06FF\s.،]*)/).map((t, i) => i % 2 ? html`<span lang="fa" dir="rtl">${t.trim()}</span> ` : t.replace(/(\w)-(?=\w)/g, '$1\u2011'))}</p>` : null}
 ${v.grants ? html`<section class="gr" aria-labelledby="gr-h">
 <h2 class="oph gr-h" id="gr-h">grants</h2>
 ${v.grants.intro ? html`<p class="gr-intro">${v.grants.intro}</p>` : null}
@@ -54,8 +53,8 @@ ${g.who ? html`<span class="gr-who">${g.who}</span>` : null}
 <span class="gr-d">${g.when}</span>
 </a></li>`)}</ul>
 </div>`)}
-<p class="gr-more">find more: ${v.grants.more.map((m, i) => html`${i ? ' · ' : ''}<a href=${m.url} target="_blank" rel="noopener">${m.label}</a>`)}</p>
 </section>` : null}
+${v.grantsNote ? html`<p class="gr-note">${v.grantsNote.split(/(\S*[\u0600-\u06FF][\u0600-\u06FF\s.،]*)/).map((t, i) => i % 2 ? html`<span lang="fa" dir="rtl">${t.trim()}</span> ` : t.replace(/(\w)-(?=\w)/g, '$1\u2011'))}</p>` : null}
 </main>
 </div>
 `;
@@ -175,12 +174,12 @@ class Component extends DCLogic {
       const raw = (CONTENT.opportunities || []).filter((o) => o.open && o.title).map((o) => ({ t: o.title, where: o.where || '', d: o.description || '', pay: o.payment || '', n: Math.max(0, parseInt(o.applied, 10) || 0) }));
       this._ops = raw.map((o, k) => Object.assign({}, o, { rot: ((Math.random() - 0.5) * 2.4).toFixed(2), fk: this.flecks(this._seed + 900 + k * 13, 0.55) }));
     }
-    // the grants list can be hidden from site settings (it keeps updating in the background); a short note shows in its place
+    // the grants list can be hidden from site settings (it keeps updating in the background); the note from settings closes the page
     const S = CONTENT.settings || {}, grantsOff = S.grantsOnSite === false;
     if (this._grants === undefined) this._grants = this.grantVals();
     return {
       grants: grantsOff ? null : this._grants,
-      grantsNote: grantsOff ? (S.grantsNote || '') : '',
+      grantsNote: S.grantsNote || '',
       fkFoot: this._fkFoot || (this._fkFoot = this.flecks(Math.floor(Math.random() * 1e9), 1.6)),
       ops: this._ops,
       menu: menu,

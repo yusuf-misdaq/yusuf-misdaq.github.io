@@ -2,7 +2,7 @@
 title: Divine Dance Party
 form: talk
 year: '2023'
-details: "ohm radio · may 3, 2023"
+details: "ohm radio 96.3 fm · may 3, 2023"
 line: "a spirited conversation with cathryn the grateful on faith, creativity, god and more."
 hidden: false
 blocks:

@@ -12,7 +12,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Vazirmatn:wght@700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/shell.css">
 <style id="page-css">
-@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap");
 body{margin:0;background:#F4EBD6}
 a{color:#1E2B55}a:hover{color:#2E4A8C}
 .namebox{display:flex;align-items:center;justify-content:center;width:178px;height:64px;box-sizing:border-box;background:#D6B25E;color:#1E2B55;text-decoration:none;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:23px;line-height:.9;letter-spacing:-0.045em;border-radius:2px;text-align:center;text-transform:lowercase}
@@ -61,74 +60,73 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .mi:hover .real,.mi:focus-visible .real{opacity:1}
 }
 @media (hover: none){.real{display:none}}
-/* ---- guestbook: an open illuminated book. parchment pages in a leather binding, lapis-and-gold frames, a gold medallion
-   in the outer margin of every written page, a verse-marker number at the top. two facing pages on laptops, one on phones. */
+/* ---- guestbook: an open illuminated book after an Afghan Qur'an (British Library): name cartouches in a lapis-and-gold
+   border of lobed medallions, blue runners fading off towards the edge, on old paper. all drawn in assets/js/guestbook.js */
+@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(assets/fonts/aref-ruqaa-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(assets/fonts/aref-ruqaa-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(assets/fonts/aref-ruqaa-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(assets/fonts/amiri-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(assets/fonts/amiri-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(assets/fonts/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Amiri';font-weight:400;font-style:italic;font-display:swap;src:url(assets/fonts/amiri-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(assets/fonts/amiri-latin-700-normal.woff2) format('woff2')}
 :root{--ink:#1E2B55;--ground:#F4EBD6;--gold:#D6B25E;--gold2:#E3C47E}
-.gb-pagewrap{--ink:#1E2B55;padding:0 32px;overflow-x:clip}
-@media (max-width:560px){.gb-pagewrap{padding:0 14px}}
-.gb-wrap{max-width:1180px;margin:0 auto 70px}
-.gb-book{position:relative;display:grid;gap:0;padding:16px;border-radius:7px;background:#4E1C17;box-shadow:0 22px 50px -24px rgba(30,20,10,.55),inset 0 0 0 2px #6E2A20,inset 0 0 0 5px #4E1C17,inset 0 0 0 6px #B98C3E}
+/* the room the book sits in: old paper instead of the usual cream */
+body{background:#E3D1AA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gb-pagewrap{--ink:#1E2B55;padding:0 32px;overflow-x:clip;background:radial-gradient(ellipse at 50% 30%,rgba(255,246,222,.45),rgba(120,80,30,.0) 60%)}
+@media (max-width:560px){.gb-pagewrap{padding:0 12px}}
+.gb-defs{position:absolute;width:0;height:0;overflow:hidden}
+.gb-wrap{max-width:1240px;margin:0 auto 70px}
+/* the binding: brown leather with a tooled gold line, and the edges of the pages showing */
+.gb-book{position:relative;display:grid;padding:14px 18px;border-radius:8px;background:#5A2A17;background-image:radial-gradient(ellipse at 40% 30%,rgba(140,70,35,.55),transparent 70%);box-shadow:0 26px 60px -28px rgba(40,20,5,.7),inset 0 0 0 2px #7A3B20,inset 0 0 0 6px #5A2A17,inset 0 0 0 7px #B88A3C}
 .gb-book.spread{grid-template-columns:1fr 1fr}
-.gb-book.single{grid-template-columns:1fr;padding:10px}
-.gb-page{position:relative;min-height:680px;background:#F4E8CD;color:#2B1D12;font-family:Amiri,Georgia,'Times New Roman',serif;overflow:hidden}
-.gb-page::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,250,235,.55),transparent 70%)}
-.gb-page.left{border-radius:4px 0 0 4px;background-image:linear-gradient(to left,rgba(110,70,25,.22),rgba(110,70,25,0) 9%)}
-.gb-page.right{border-radius:0 4px 4px 0;background-image:linear-gradient(to right,rgba(110,70,25,.22),rgba(110,70,25,0) 9%)}
-.gb-page.single{border-radius:4px;min-height:74vh}
-/* the frame: gold, lapis, gold, with a medallion at each corner */
-.gb-frame{position:absolute;top:26px;bottom:26px;left:26px;right:26px;border:2px solid #C9A24A;box-shadow:inset 0 0 0 4px #F4E8CD,inset 0 0 0 9px #26478F,inset 0 0 0 11px #D6B25E,inset 0 0 0 14px #F4E8CD,inset 0 0 0 15px #C9A24A;pointer-events:none}
-.gb-page.left.is-entry .gb-frame{left:58px}.gb-page.right.is-entry .gb-frame{right:58px}
-.gb-page.single.is-entry .gb-frame{right:52px}
-.gb-c{position:absolute;width:30px;height:30px;line-height:0}
-.gb-c.tl{top:-16px;left:-16px}.gb-c.tr{top:-16px;right:-16px}.gb-c.bl{bottom:-16px;left:-16px}.gb-c.br{bottom:-16px;right:-16px}
-.gb-margin{position:absolute;top:50%;transform:translateY(-50%);line-height:0}
-.gb-page.left .gb-margin{left:13px}.gb-page.right .gb-margin,.gb-page.single .gb-margin{right:10px}
-.gb-folio{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:15px;color:#8A6420}
-.gb-in{position:relative;box-sizing:border-box;height:100%;padding:70px 64px 74px;display:flex;flex-direction:column}
-.gb-page.left.is-entry .gb-in{padding-left:96px}.gb-page.right.is-entry .gb-in{padding-right:96px}
-.gb-page.single .gb-in{padding:58px 40px 62px}.gb-page.single.is-entry .gb-in{padding-right:72px}
-/* the title page */
-.gb-front{align-items:center;justify-content:center;text-align:center;gap:26px}
-.gb-cart{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 46px 16px;background:#26478F;color:#F0D893;border-radius:60px;box-shadow:0 0 0 3px #F4E8CD,0 0 0 5px #C9A24A,inset 0 0 0 2px #D6B25E}
-.gb-cart-fa{font-family:'Aref Ruqaa',Amiri,serif;font-size:34px;line-height:1.3}
-.gb-cart-en{font-family:Amiri,serif;font-size:19px;letter-spacing:.24em;text-transform:lowercase}
-.gb-lead{margin:0;font-size:22px;line-height:1.55;font-style:italic}
-.gb-count{margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.04em;color:#8A6420;text-transform:lowercase}
-.gb-mid{display:block}
-.gb-faint{opacity:.35}
-.gb-blank{align-items:center;justify-content:center}
-/* the writing page */
-.gb-h{margin:0 0 18px;font-weight:400;font-size:30px;text-align:center;color:#26478F}
-.gb-form label{display:flex;flex-direction:column;gap:4px;margin-bottom:14px;font-size:16px;color:#6B4A1A}
-.gb-form label i{font-style:italic;opacity:.8}
-.gb-form input,.gb-form textarea,.gb-editing input,.gb-editing textarea{font:inherit;font-family:Amiri,Georgia,serif;font-size:19px;color:#2B1D12;background:transparent;border:0;border-bottom:1.5px solid #C9A24A;border-radius:0;padding:4px 2px;outline:none}
-.gb-form textarea,.gb-editing textarea{resize:vertical;line-height:34px;background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(201,162,74,.55) 33px 34px);border-bottom:0;padding-top:2px}
-.gb-form input:focus,.gb-form textarea:focus,.gb-editing input:focus,.gb-editing textarea:focus{border-color:#26478F}
-.gb-form textarea:focus,.gb-editing textarea:focus{box-shadow:inset 3px 0 0 #26478F}
-.gb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.gb-btn{align-self:center;margin-top:6px;padding:11px 26px;font-family:Amiri,serif;font-size:19px;color:#F0D893;background:#26478F;border:0;border-radius:40px;box-shadow:0 0 0 2px #F4E8CD,0 0 0 4px #C9A24A;cursor:pointer}
-.gb-btn:hover{background:#1E3A78}.gb-btn:disabled{opacity:.55;cursor:default}
-.gb-err{margin:10px 0 0;text-align:center;color:#9A2E1E;font-size:16px}
-.gb-fine{margin:auto 0 0;padding-top:16px;font-size:14px;line-height:1.5;font-style:italic;color:#7A5A2A;text-align:center}
-/* a written page */
-.gb-entry{align-items:stretch}
-.gb-mark{position:relative;align-self:center;width:46px;height:46px;margin-bottom:22px}
-.gb-mark svg{position:absolute;inset:0}
-.gb-mark b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Amiri,serif;font-weight:700;font-size:19px;color:#26478F;padding-top:3px}
-.gb-words-out{margin:0;font-size:23px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;flex:1 1 auto}
-.gb-sig{margin:26px 0 0;font-size:21px;font-style:italic;text-align:right}
+.gb-book.single{grid-template-columns:1fr;padding:9px}
+.gb-page{position:relative;aspect-ratio:600/860;overflow:hidden;box-shadow:0 0 0 1px rgba(90,58,20,.35)}
+.gb-page.tall{aspect-ratio:600/900}
+.gb-page.taller{aspect-ratio:600/1180}
+.gb-page.left{border-radius:3px 0 0 3px;box-shadow:-3px 0 0 #EADCBA,-5px 0 0 #C9B48A,-7px 0 0 #E6D6B2,-8px 0 0 #B79E70}
+.gb-page.right{border-radius:0 3px 3px 0;box-shadow:3px 0 0 #EADCBA,5px 0 0 #C9B48A,7px 0 0 #E6D6B2,8px 0 0 #B79E70}
+.gb-page.single{border-radius:3px}
+.gb-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gb-gold text{font-family:'Aref Ruqaa',Amiri,Georgia,serif;font-weight:700}
+.gb-names{z-index:1}
+.gb-cart{cursor:pointer;outline:none}
+.gb-cart:hover .gb-gold,.gb-cart:focus-visible .gb-gold{filter:drop-shadow(0 0 4px rgba(255,236,170,.95))}
+.gb-cart:focus-visible path{stroke:#FFF3C4;stroke-width:2}
+.gb-folio{position:absolute;bottom:1.2%;left:0;right:0;text-align:center;font-family:Amiri,serif;font-size:15px;color:#7A5A2A}
+/* the words on a written page, and the writing form */
+.gb-text{position:absolute;z-index:2;display:flex;flex-direction:column;overflow:auto;font-family:Amiri,Georgia,serif;color:#2B1D12}
+.gb-words.big{font-size:26px;line-height:1.55}.gb-words.small{font-size:18px}
+.gb-words{margin:0;font-size:21px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;flex:1 0 auto}
+.gb-sig{margin:20px 0 0;font-size:20px;font-style:italic;text-align:right}
 .gb-sig span{font-style:normal;color:#6B4A1A}
-.gb-date{margin:4px 0 0;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-0.04em;color:#8A6420}
-.gb-editing{display:flex;flex-direction:column;gap:10px;flex:1 1 auto}
-.gb-wet{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:20px;padding-top:12px;border-top:1px dashed #C9A24A}
-.gb-wet-l{font-style:italic;color:#26478F;font-size:16px}
-.gb-wet button{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.04em;text-transform:lowercase;color:#26478F;background:none;border:0;border-bottom:1px solid currentColor;padding:2px 0;cursor:pointer}
-.gb-wet button:hover{color:#9A2E1E}
+.gb-date{margin:2px 0 0;text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-0.04em;color:#8A6420}
+.gb-remind{margin:18px 0 0;padding-top:10px;border-top:1px solid rgba(201,154,58,.6);text-align:center;font-size:16px;font-style:italic;color:#6B4A1A}
+.gb-remind button,.gb-wet button{font-family:'IBM Plex Mono',ui-monospace,monospace;font-style:normal;font-size:12px;letter-spacing:-0.04em;text-transform:lowercase;color:#1C347F;background:none;border:0;border-bottom:1px solid currentColor;padding:2px 0;margin-left:6px;cursor:pointer}
+.gb-remind button:hover,.gb-wet button:hover{color:#9A2E1E}
+.gb-wet{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin-top:16px;padding-top:10px;border-top:1px dashed #C99A3A}
+.gb-wet-l{font-style:italic;color:#1C347F;font-size:16px}
+.gb-form label{display:flex;flex-direction:column;gap:3px;margin-bottom:12px;font-size:16px;color:#6B4A1A}
+.gb-form label i{font-style:italic;opacity:.8}
+.gb-form .gb-grow{flex:1 1 auto;min-height:150px}
+.gb-form input,.gb-form textarea,.gb-editing input,.gb-editing textarea{font:inherit;font-family:Amiri,Georgia,serif;font-size:18px;line-height:1.5;color:#2B1D12;background:rgba(255,250,235,.55);border:1px solid #C99A3A;border-radius:2px;padding:6px 9px;outline:none;box-sizing:border-box;width:100%}
+.gb-form textarea{flex:1 1 auto;resize:none;min-height:130px}
+.gb-editing{display:flex;flex-direction:column;gap:8px;flex:1 1 auto}
+.gb-editing textarea{flex:1 1 auto;resize:none;min-height:140px}
+.gb-form input:focus,.gb-form textarea:focus,.gb-editing input:focus,.gb-editing textarea:focus{border-color:#1C347F;box-shadow:0 0 0 1px #1C347F}
+.gb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gb-btn{padding:10px 26px;font-family:'Aref Ruqaa',Amiri,serif;font-weight:700;font-size:19px;color:#F6DC8A;background:#1C347F;border:0;border-radius:40px;box-shadow:0 0 0 2px #EADCBA,0 0 0 4px #C99A3A;cursor:pointer}
+.gb-btn:hover{background:#233F94;color:#FFF3C4}.gb-btn:disabled{opacity:.55;cursor:default}
+.gb-form .gb-btn{align-self:center;margin-top:4px}
+.gb-err{margin:10px 0 0;text-align:center;color:#9A2E1E;font-size:16px}
+.gb-fine{margin:12px 0 0;font-size:14px;line-height:1.45;font-style:italic;color:#7A5A2A;text-align:center}
 /* turning the pages */
-.gb-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase;color:#1E2B55}
-.gb-nav button{font:inherit;color:#1E2B55;background:none;border:0;border-bottom:1px solid currentColor;padding:4px 0;cursor:pointer}
-.gb-nav button:disabled{opacity:.3;cursor:default}
-@media (max-width:560px){.gb-words-out{font-size:21px}.gb-lead{font-size:20px}.gb-cart{padding:14px 30px 12px}.gb-cart-fa{font-size:28px}.gb-frame{top:18px;bottom:18px;left:18px;right:18px}.gb-page.single.is-entry .gb-frame{right:46px}}
+.gb-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:18px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;text-transform:lowercase;color:#3A260C}
+.gb-nav .gb-turn{justify-self:start;font:inherit;color:#3A260C;background:none;border:0;border-bottom:1px solid currentColor;padding:4px 0;cursor:pointer}
+.gb-nav .gb-turn:last-child{justify-self:end}
+.gb-nav .gb-turn:disabled{opacity:.3;cursor:default}
+.gb-sign{margin:22px 0 0;text-align:center}
+@media (max-width:560px){.gb-words,.gb-words.small{font-size:18px}.gb-words.big{font-size:21px}.gb-form textarea{min-height:90px}.gb-form .gb-grow{min-height:110px}.gb-sig{font-size:17px}.gb-form label{font-size:14px;margin-bottom:8px}.gb-form input,.gb-form textarea{font-size:16px}.gb-fine{font-size:12.5px}.gb-folio{font-size:12px}.gb-nav{font-size:12px}}
 </style>
 </head>
 <body>

@@ -2,11 +2,10 @@
 //   GET    /entries          every visible page, newest first
 //   POST   /entries          write a page: { name, place, message } -> { entry, token }
 //   PATCH  /entries/:id      change your page while the ink is wet: { token, name, place, message }
-//   DELETE /entries/:id      tear your page out while the ink is wet: { token }
 // the token is only given to the person who wrote the page (their browser keeps it); only its hash is stored.
 
 const ORIGINS = ['https://yusufmisdaq.com', 'https://www.yusufmisdaq.com', 'https://yusuf-misdaq.github.io', 'http://localhost:8765'];
-const WET = 5 * 60 * 1000; // how long a page can be changed or torn out after it is written
+const WET = 5 * 60 * 1000; // how long a page can be changed after it is written (pages can't be deleted by visitors)
 const LIMITS = { name: 60, place: 60, message: 1500 };
 const PER_HOUR = 4; // pages one visitor can write in an hour
 const PER_DAY = 150; // pages the whole book takes in a day (a guard against floods)
@@ -19,7 +18,7 @@ function cors(req) {
   const o = req.headers.get('Origin') || '';
   return {
     'Access-Control-Allow-Origin': ORIGINS.includes(o) ? o : ORIGINS[0],
-    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
@@ -76,14 +75,6 @@ export default {
       const name = clean(b.name, LIMITS.name) || row.name, place = clean(b.place, LIMITS.place).replace(/\n/g, ' '), message = clean(b.message, LIMITS.message) || row.message;
       const r = await env.DB.prepare('UPDATE entries SET name = ?, place = ?, message = ?, edited = ? WHERE id = ? RETURNING *').bind(name, place, message, Date.now(), id).first();
       return json(req, { entry: pub(r) });
-    }
-
-    if (req.method === 'DELETE' && id) {
-      const b = await body(req);
-      const { err, status } = await owned(env, id, b.token);
-      if (err) return json(req, { error: err }, status);
-      await env.DB.prepare('DELETE FROM entries WHERE id = ?').bind(id).run();
-      return json(req, { ok: true });
     }
 
     return json(req, { error: 'not here' }, 405);

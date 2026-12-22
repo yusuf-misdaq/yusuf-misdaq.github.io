@@ -189,23 +189,16 @@ function leaf(g, colour) {
   ];
 }
 
-// the shamsa: a gold-and-lapis sunburst, for the page facing the one being written
-function shamsa(g) {
-  const out = [], cx = (g.x0 + g.x1) / 2, cy = (g.y0 + g.y1) / 2, R = (g.x1 - g.x0) * 0.4;
-  out.push(html`<rect x=${g.x0} y=${g.y0} width=${g.x1 - g.x0} height=${g.y1 - g.y0} fill="#EFE2C2" />`);
-  out.push(html`<rect x=${g.x0} y=${g.y0} width=${g.x1 - g.x0} height=${g.y1 - g.y0} filter="url(#gbGrain)" />`);
-  for (let i = 0; i < 40; i++) {
-    const a = (i / 40) * Math.PI * 2, a1 = a - 0.06, a2 = a + 0.06, rr = R * (i % 2 ? 1.12 : 1.34);
-    out.push(html`<path d=${`M${cx + Math.cos(a1) * R * 0.8} ${cy + Math.sin(a1) * R * 0.8}L${cx + Math.cos(a) * rr} ${cy + Math.sin(a) * rr}L${cx + Math.cos(a2) * R * 0.8} ${cy + Math.sin(a2) * R * 0.8}Z`} fill=${i % 2 ? '#2D4C9C' : 'url(#gbGoldB)'} />`);
-  }
-  out.push(html`<circle cx=${cx} cy=${cy} r=${R * 0.86} fill="url(#gbGoldB)" stroke="#4A300A" stroke-width=".8" />`);
-  out.push(html`<circle cx=${cx} cy=${cy} r=${R * 0.78} fill=${LAPIS} />`);
-  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; out.push(html`<circle cx=${cx + Math.cos(a) * R * 0.82} cy=${cy + Math.sin(a) * R * 0.82} r="1.8" fill="#F7EFDC" />`); }
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, s = R * 0.42; out.push(html`<use href="#gbQuat" x=${cx + Math.cos(a) * R * 0.5 - s / 2} y=${cy + Math.sin(a) * R * 0.5 - s / 2} width=${s} height=${s} />`); }
-  out.push(html`<circle cx=${cx} cy=${cy} r=${R * 0.3} fill="#DDA8C4" stroke="#C99A3A" stroke-width="2.4" />`);
-  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2, s = 9; out.push(html`<use href="#gbFlor" x=${cx + Math.cos(a) * R * 0.17 - s / 2} y=${cy + Math.sin(a) * R * 0.17 - s / 2} width=${s} height=${s} fill="#B66F95" />`); }
-  out.push(html`<circle cx=${cx} cy=${cy} r="5" fill="url(#gbGoldB)" />`);
-  return out;
+// yusuf's old taweez, aged into the paper: the blessing on the page facing the one being written
+function taweez(g) {
+  const w = g.x1 - g.x0, h = g.y1 - g.y0, s = Math.min(w, h) * 0.9, cx = (g.x0 + g.x1) / 2, cy = (g.y0 + g.y1) / 2;
+  return [
+    html`<rect x=${g.x0} y=${g.y0} width=${w} height=${h} fill="#EADBB4" />`,
+    html`<rect x=${g.x0} y=${g.y0} width=${w} height=${h} filter="url(#gbMottle)" />`,
+    html`<rect x=${g.x0} y=${g.y0} width=${w} height=${h} filter="url(#gbGrain)" />`,
+    html`<ellipse cx=${cx + w * 0.18} cy=${cy - h * 0.22} rx=${w * 0.16} ry=${h * 0.08} fill="#8A5A22" opacity=".06" />`,
+    html`<image href="media/images/guestbook-taweez.webp" x=${cx - s / 2} y=${cy - s / 2} width=${s} height=${s} opacity=".92" />`,
+  ];
 }
 
 // a name in gold, sized to fit its cartouche
@@ -368,9 +361,9 @@ class Guestbook extends Component {
     </section>`;
   }
 
-  // a page with only the sunburst, facing the page being written (or the last page)
+  // a page with only the taweez, facing the page being written (or after the last page)
   ornamentPage(side) {
-    return html`<section class=${'gb-page tall ' + side}><${Deco} k=${'orn' + side} g=${RD} side=${side} seed=${901} rows=${() => shamsa(RD)} /></section>`;
+    return html`<section class=${'gb-page tall ' + side}><${Deco} k=${'orn' + side} g=${RD} side=${side} seed=${901} rows=${() => taweez(RD)} /></section>`;
   }
 
   // the page for writing

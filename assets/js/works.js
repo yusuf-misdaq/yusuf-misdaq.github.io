@@ -11,7 +11,7 @@ const GROUPS = [
   { key: 'music', label: 'music', forms: ['music'], subs: [{ key: 'album', label: 'album' }, { key: 'ep', label: 'ep' }, { key: 'dj mix', label: 'dj mix' }, { key: 'b-sides', label: 'b-sides' }] },
   { key: 'film', label: 'film', forms: ['film'], subs: [{ key: 'films', label: 'film' }, { key: 'music video', label: 'music video' }] },
   { key: 'writing', label: 'writing', forms: ['novel', 'short story', 'poetry'], subs: [{ key: 'novel', label: 'novel' }, { key: 'short story', label: 'short-story' }, { key: 'poetry', label: 'poetry' }] },
-  { key: 'visual art', label: 'visual art', forms: ['painting', 'sculpture'], subs: [{ key: 'painting', label: 'painting' }, { key: 'sculpture', label: 'sculpture' }] },
+  { key: 'visual art', label: 'visual art', short: 'visual', forms: ['painting', 'sculpture'], subs: [{ key: 'painting', label: 'painting' }, { key: 'sculpture', label: 'sculpture' }] },
   // aether: the fifth element, both space and scent (ākāśa; 'ätherische Öle'): spaces and perfumes / hydrosols
   { key: 'aether', label: 'aether', forms: ['space', 'scent'], subs: [{ key: 'space', label: 'spaces' }, { key: 'scent', label: 'scents' }] },
   { key: 'talk', label: 'talk', forms: ['talk'] }
@@ -70,7 +70,7 @@ ${(v.fk1 || []).map((f) => html`
 <div class="fwrap">
 <nav class="flt cats" aria-label="filter by form">
 ${(v.cats || []).map((c) => html`
-<button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>
+<button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.short ? html`<span class="lbl-full">${c.label}</span><span class="lbl-short">${c.short}</span>` : c.label}</button>
 `)}
 </nav>
 ${v.hasSubs ? html`<nav class="flt subs" aria-label="narrow it down" ref=${v.subsRef}>${v.subs.map((c) => html`<button class="sb ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.label}</button>`)}</nav>` : null}
@@ -432,6 +432,7 @@ class Component extends DCLogic {
     const shown = (c) => { const x = [].concat(...GROUPS.map((g) => g.subs || [])).find((x) => x.key === c); return x ? x.label : c; }; // how a filter's name is written on screen
     const cats = GROUPS.map((g) => ({
       label: g.label,
+      short: g.short || '',
       on: g.key === group.key ? 'tx-on' : '',
       pressed: g.key === group.key ? 'true' : 'false',
       pick: () => this.setState({ cat: g.key, sort: undefined, layout: 'scatter' })

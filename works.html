@@ -97,6 +97,9 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 @media (prefers-reduced-motion:reduce){.flt.subs{animation:none}}
 @media (max-width:640px){.flt.subs{font-size:12.75px;gap:0 12px}}
 /* phones: a small round red dot in the gap between the top filters (takes no extra space) */
+/* phones say 'visual' for 'visual art', to give the filter row room */
+.lbl-short{display:none}
+@media (max-width:640px){.lbl-full{display:none}.lbl-short{display:inline}}
 /* laptops: the same red dots, with a little more room between the filters */
 @media (min-width:641px){.cats{gap:0 34px}.cats .tx{position:relative}.cats .tx + .tx::before{content:'';position:absolute;left:-19.5px;top:50%;width:5px;height:5px;margin-top:-1px;border-radius:50%;background:#C9472F;pointer-events:none}}
 @media (max-width:640px){.cats .tx{position:relative}.cats .tx + .tx::before{content:'';position:absolute;left:calc(min(16px,2.2vw) / -2 - 2px);top:50%;width:4px;height:4px;margin-top:-1px;border-radius:50%;background:#C9472F;pointer-events:none}}

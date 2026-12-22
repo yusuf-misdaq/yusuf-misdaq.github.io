@@ -51,6 +51,7 @@ ${v.grants.sections.map((sec) => html`<div class="gr-sec">
 <span class="gr-by">${g.by}</span>
 ${g.amount ? html`<span class="gr-a">${g.amount}</span>` : null}
 ${g.who ? html`<span class="gr-who">${g.who}</span>` : null}
+${g.note ? html`<span class="gr-own">“${g.note}”</span>` : null}
 <span class="gr-d">${g.when}</span>
 </a></li>`)}</ul>
 </div>`)}

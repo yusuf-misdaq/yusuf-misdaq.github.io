@@ -602,8 +602,10 @@ content:
           - { name: deadline, label: "Deadline (it hides itself the day after)", type: date }
           - { name: when, label: "Or a note, e.g. rolling / opens february 2027", type: string }
           - { name: who, label: Who can apply, type: string }
+          - { name: note, label: "Your own note (shown in italics with its capitals, in quotes)", type: text }
           - { name: link, label: Link to the funder's page, type: string, required: true }
           - { name: show, label: Show on the site, type: boolean, default: true }
+          - { name: keep, label: "Keep (Yusuf's own pick: the monthly refresh never removes it)", type: boolean }
 
   - name: deck
     label: Eternal Poetry deck (the prompt card)

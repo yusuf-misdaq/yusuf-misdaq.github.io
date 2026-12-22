@@ -10,6 +10,9 @@ blocks:
 - type: text
   dropcap: true
   body: <p>The Astralab moment was a special one. Building on from the physical BEYDAR space I had conjured in downtown LA, this project (which I co-founded with christina wilson) was larger in scope and intention, and made a huge impact. During its relatively short run, Astralab was the biggest event space in Los Angeles, attended by thousands, hosting hundreds of events and becoming an exemplar business that kept its integrity, stood up and spoke out against war at a time when most of the diaspora-owned businesses in LA were too fearful to (a decision which ended up being costly). While creative differences (to put it kindly) forced me to prematurely leave my role, its almost two-year run in Koreatown lives on in legend… Below are some of the key moments that I’ve chosen to highlight.</p>
+- type: image
+  image: media/images/astralab-courtyard-above.webp
+  size: wide
 - type: timeline
   entries:
   - when: mon 20xx

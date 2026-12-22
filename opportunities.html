@@ -60,7 +60,9 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .gr{width:min(760px,100%);margin-top:40px}
 /* pay it forward: a small recommendation form under the grants */
 .pf{width:min(640px,100%);margin:0 auto}
-.pf-intro{margin:0 auto 22px;max-width:540px;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;line-height:1.55;color:#1E2B55;text-transform:lowercase}
+.pf-intro .pf-flow{display:block;margin-top:10px}
+@media (max-width:700px){.pf-intro .pf-flow{display:inline;margin:0}}
+.pf-intro{margin:0 auto 22px;max-width:620px;text-wrap:balance;text-align:center;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:-0.05em;line-height:1.55;color:#1E2B55;text-transform:lowercase}
 .pf-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:22px 22px 20px;border:2px solid #1E2B55;border-radius:3px;background:#F4EBD6}
 .pf-f{display:flex;flex-direction:column;gap:6px;min-width:0}
 .pf-wide{grid-column:1 / -1}

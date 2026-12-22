@@ -38,7 +38,7 @@ export class PayForward extends Component {
     const { who, sending, sent, error } = this.state;
     return html`<section class="pf" aria-labelledby="pf-h">
       <h2 class="oph pf-h" id="pf-h">pay it forward</h2>
-      <p class="pf-intro">did you have a good experience with an organisation you’d recommend to others? or do you know of a specific grant that fellow artists could benefit from? as D’Angelo said, “send it on”: pay it forward, be part of this positive flow.</p>
+      <p class="pf-intro">did you have a good experience with an organisation you’d recommend to others? or do you know of a specific grant that fellow artists could benefit from? <span class="pf-flow">as D’Angelo said, “send it on”: pay it forward, be part of this positive flow.</span></p>
       ${sent ? html`<p class="pf-done">thank you. it goes to yusuf first, and he’ll add it to the list.</p>` : html`<form class="pf-form" onSubmit=${(e) => this.send(e)}>
         <label class="pf-f pf-wide"><span>the organisation or grant</span><input name="what" required maxlength="160" placeholder="e.g. a residency, a foundation, a fund" /></label>
         <label class="pf-f pf-wide"><span>a link, if you have one</span><input name="link" type="url" maxlength="300" placeholder="https://" /></label>

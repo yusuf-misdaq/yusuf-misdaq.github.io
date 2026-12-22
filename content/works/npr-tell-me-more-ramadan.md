@@ -3,11 +3,11 @@ title: Muslims Use Cultural Immersion to Mark Ramadan
 form: talk
 year: '2009'
 details: npr · tell me more with michel martin · september 18, 2009
-line: a new poem, song or painting every day of Ramadan, on NPR’s Tell Me More.
+line: a new poem, song or painting every day of Ramadan, on ‘Tell Me More’
 hidden: false
 blocks:
 - type: text
-  body: <p>During Ramadan 2009, Yusuf made one new work of art every day (music, paintings, poetry) and posted it to a blog. Towards the end of the month, NPR’s Tell Me More spoke with him about it, alongside Aman Ali, who with Bassam Tariq was visiting a different mosque every night of the month.</p>
+  body: <p>During Ramadan 2009, Yusuf made one new work of art every day (music, paintings, poetry) and posted it anonymously to his ‘Palace Prayers’ blog. Towards the end of the month, NPR’s ‘Tell Me More’ with Michel Martin spoke with him about it (also featured is Aman Ali, who, with Bassam Tariq, was visiting a different mosque every night of the month).</p>
 - type: audio
   title: npr · tell me more · september 18, 2009
   url: https://archive.org/download/20090918-tmm-02/20090918_tmm_02.mp3

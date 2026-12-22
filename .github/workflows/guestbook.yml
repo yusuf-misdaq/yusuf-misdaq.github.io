@@ -1,0 +1,64 @@
+# builds the guestbook's little server on Cloudflare (a Worker + a D1 database) whenever guestbook-worker/ changes,
+# or when run by hand from the Actions tab. needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# the first run creates the database and writes the server's address into content/guestbook.json for the site.
+name: Guestbook server
+on:
+  push:
+    branches: [main]
+    paths: ['guestbook-worker/**', '.github/workflows/guestbook.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: guestbook
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: guestbook-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: check the secrets are there
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings → Secrets and variables → Actions, then run this again."
+            exit 1
+          fi
+      - run: npm install -g wrangler@3
+      - name: find (or make) the database
+        run: |
+          find_id() { wrangler d1 list --json | jq -r '.[] | select(.name=="yusufmisdaq-guestbook") | .uuid' | head -1; }
+          id=$(find_id)
+          if [ -z "$id" ]; then wrangler d1 create yusufmisdaq-guestbook; id=$(find_id); fi
+          [ -n "$id" ] || { echo "::error::could not find or create the database"; exit 1; }
+          sed -i "s/__DB_ID__/$id/" wrangler.toml
+      - name: set up the tables (safe to repeat)
+        run: wrangler d1 execute yusufmisdaq-guestbook --remote --file=schema.sql
+      - name: publish the server
+        id: pub
+        run: |
+          out=$(wrangler deploy 2>&1) || { echo "$out"; exit 1; }
+          echo "$out"
+          url=$(echo "$out" | grep -o 'https://[a-zA-Z0-9.-]*\.workers\.dev' | head -1)
+          [ -n "$url" ] || { echo "::error::published, but no workers.dev address was printed"; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: tell the site where the server is
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '{\n  "api": "%s"\n}\n' "${{ steps.pub.outputs.url }}" > content/guestbook.json
+          if ! git diff --quiet -- content/guestbook.json || ! git ls-files --error-unmatch content/guestbook.json >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/guestbook.json && git commit -m "Guestbook: server address" && git pull --rebase -q origin main && git push origin HEAD:main
+            gh workflow run deploy.yml --ref main
+          fi

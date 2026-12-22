@@ -101,5 +101,6 @@ export function Footer() {
   return html`<footer class="foot lapis"><${Flecks} list=${cachedFlecks('foot', 1.6)} />
     <p class="above fcall">.you are here for a reason.</p>
     <nav class="above flinks" aria-label="elsewhere" style="justify-content: center"><a href=${L.bandcamp || '#'}>bandcamp</a><a href=${L.instagram || '#'}>instagram</a><a href=${L.contact || '#'}>contact</a></nav>
+    <a class="above gbook" href="guestbook.html" aria-label="the guestbook: write a page" title="the guestbook"><svg width="40" height="30" viewBox="0 0 40 30" fill="none" aria-hidden="true"><path d="M20 6.5C15.5 3.2 9.5 2.6 3 3.6v21.2c6.5-1 12.5-.4 17 2.9 4.5-3.3 10.5-3.9 17-2.9V3.6C30.5 2.6 24.5 3.2 20 6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 6.5v21.2" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 9.5c3-.4 6-.1 8.5 1M7.5 13.5c3-.4 6-.1 8.5 1M7.5 17.5c3-.4 6-.1 8.5 1M24 10.5c2.5-1.1 5.5-1.4 8.5-1M24 14.5c2.5-1.1 5.5-1.4 8.5-1M24 18.5c2.5-1.1 5.5-1.4 8.5-1" stroke="currentColor" stroke-width="1" opacity=".75"/></svg><span>guestbook</span></a>
   </footer>`;
 }

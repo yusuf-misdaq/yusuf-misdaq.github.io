@@ -17,6 +17,9 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .fcall{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:27px;letter-spacing:-0.03em;color:#D6B25E;text-transform:lowercase;text-align:center;margin:0}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.07em;text-transform:lowercase}
 .flinks a{color:#E3C47E;text-underline-offset:4px}.flinks a:hover{color:#F4EBD6}
+/* the guestbook: an open book under the footer links */
+.gbook{display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;margin:22px auto 0;color:#E3C47E;text-decoration:none;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-0.06em;text-transform:lowercase}
+.gbook:hover{color:#F4EBD6}.gbook span{opacity:.8}
 
 /* the strip: fixed along the bottom on computers */
 #strip .strip{position:fixed;left:0;right:0;bottom:0;z-index:50;height:44px;display:flex;align-items:center;background:var(--sbg);color:var(--sfg);box-shadow:0 -1px 0 var(--sline)}

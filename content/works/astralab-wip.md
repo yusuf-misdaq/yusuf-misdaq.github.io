@@ -146,6 +146,15 @@ blocks:
       text: There is no material equivalent for the cultural value Astralab has cultivated.
       by: Shireen, change.org
       size: large
+  - when: apr 2026
+    title: the notice to vacate
+    text: 'Astralab receives a 60-day notice to vacate its building. The LA Local reports.'
+    cards:
+    - kind: poster
+      text: 'This LA third space is a haven for SWANA diaspora. But the landlord wants them out.'
+      by: Hanna Kang, The LA Local · April 10, 2026
+      link: https://thelalocal.org/neighborhoods/westlake/landlord-eviction-southwest-asia-north-africa-third-space/
+      linkText: read the article
 coverVideo: media/video/astralab-arch-window.mp4
 coverPoster: media/images/astralab-arch-window.jpg
 draft: true

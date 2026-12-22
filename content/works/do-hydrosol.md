@@ -23,11 +23,11 @@ blocks:
       with joyful permission. The bouncy, leafy greenery was dotted with crimson
       bottlebrush, which tempered the sweet, fresh fragrance and lent some
       earthy and fruity tones.</p><p>Given the abundance, I took as many as I
-      could and placed them on a tray which I randomly had in my car that day
-      (alignment), and made the hydrosol the next day. I wanted to call it
-      Thousand Oaks Parking Lot, but somehow was talked out of this, and for
-      reasons I can’t remember I simplified it to ۲, denoting the fact that it
-      was my second hydrosol.”</p></blockquote><p>These were picked and the
+      could and placed them on a tray which I randomly happened to have in my
+      car that day (alignment), and made the hydrosol the next day. I wanted to
+      call it Thousand Oaks Parking Lot, but somehow was talked out of this, and
+      for reasons I can’t remember I simplified it to ۲, denoting the fact that
+      it was my second hydrosol.”</p></blockquote><p>These were picked and the
       hydrosol created in May 2025, and subsequently available in limited
       quantity exclusively at Astralab before we closed our doors in April
       2026.</p><p>sold out</p>

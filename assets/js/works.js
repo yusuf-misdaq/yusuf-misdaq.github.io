@@ -69,7 +69,7 @@ ${(v.fk1 || []).map((f) => html`
 <div class="fbar">
 <div class="fwrap">
 <nav class="flt cats" aria-label="filter by form">
-${(v.cats || []).map((c) => html`
+${(v.cats || []).map((c, i) => html`${i ? html`<span class="cdot" aria-hidden="true"></span>` : null}
 <button class="tx ${c.on}" onClick=${c.pick} aria-pressed=${c.pressed}>${c.short ? html`<span class="lbl-full">${c.label}</span><span class="lbl-short">${c.short}</span>` : c.label}</button>
 `)}
 </nav>

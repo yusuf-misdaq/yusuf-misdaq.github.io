@@ -101,9 +101,11 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .lbl-short{display:none}
 @media (max-width:640px){.lbl-full{display:none}.lbl-short{display:inline}}
 /* laptops: the same red dots, with a little more room between the filters */
-@media (min-width:641px){.cats{gap:0 34px}.cats .tx{position:relative}.cats .tx + .tx::before{content:'';position:absolute;left:-19.5px;top:50%;width:5px;height:5px;margin-top:-1px;border-radius:50%;background:#C9472F;pointer-events:none}}
-@media (max-width:640px){.cats .tx{position:relative}.cats .tx + .tx::before{content:'';position:absolute;left:calc(min(16px,2.2vw) / -2 - 2px);top:50%;width:4px;height:4px;margin-top:-1px;border-radius:50%;background:#C9472F;pointer-events:none}}
-@media (max-width:640px){.fbar{flex-direction:column;align-items:stretch;gap:4px}.srt{align-self:flex-end}.cats{font-size:min(17px,3.8vw);gap:0 min(16px,2.2vw)}.srt{margin-top:6px}.sx{padding:6px 10px}}
+@media (min-width:641px){.cats{gap:0 34px}.cats .tx{position:relative}.cats .tx ~ .tx::before{content:'';position:absolute;left:-19.5px;top:50%;width:5px;height:5px;margin-top:-1px;border-radius:50%;background:#C9472F;pointer-events:none}}
+/* phones: the filters spread edge to edge on one line, a small round red dot sitting evenly in each gap */
+.cdot{display:none}
+@media (max-width:640px){.cats{flex-wrap:nowrap;justify-content:space-between;align-items:center}.cats .cdot{display:block;flex:0 0 4px;width:4px;height:4px;margin:0 2px;border-radius:50%;background:#C9472F}}
+@media (max-width:640px){.fbar{flex-direction:column;align-items:stretch;gap:4px}.srt{align-self:flex-end}.cats{font-size:min(17px,3.9vw);gap:0}.srt{margin-top:6px}.sx{padding:6px 10px}}
 
 /* the totem */
 .totem{position:relative;padding:56px 0 40px}

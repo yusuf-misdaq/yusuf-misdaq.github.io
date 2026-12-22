@@ -12,7 +12,7 @@ blocks:
   - type: gallery
     style: strip
     images:
-      - media/images/do-hydrosol-bottles.webp
       - media/images/do-hydrosol-marigolds.webp
+      - media/images/do-hydrosol-bottles.webp
       - media/images/do-hydrosol-bottlebrush.webp
 ---

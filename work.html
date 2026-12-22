@@ -279,6 +279,8 @@ a.half:hover .go{opacity:1}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 figure > .strip{cursor:grab;user-select:none}
 .strip img{height:min(440px,60vw);width:auto;flex:0 0 auto;scroll-snap-align:center;display:block}
+/* a strip shorter than the screen sits in the centre; a longer one still scrolls from its first photo */
+.strip > :first-child{margin-left:auto}.strip > :last-child{margin-right:auto}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 @media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}

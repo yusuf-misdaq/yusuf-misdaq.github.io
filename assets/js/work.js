@@ -959,7 +959,7 @@ class Work extends Component {
     if (!work) {
       return html`<div class="page"><${Header} here="selected works" /><main class="wk"><p class="wk-missing">this work isn't here. <a href="works.html">back to selected works</a></p></main></div>`;
     }
-    const hasCover = !!work.cover && !work.hideCover && work.form !== 'talk' && work.form !== 'painting'; // talks and paintings keep a text-only header (a painting is shown in full below)
+    const hasCover = !!work.cover && !work.hideCover && ((work.form !== 'talk' && work.form !== 'painting') || work.coverOnTop); // talks and paintings keep a text-only header (a painting is shown in full below), unless the cover is asked for on top (e.g. a podcast's own artwork)
     return html`<div class=${'page' + (work.page && work.page !== 'cream' ? ' pg-' + work.page : '')}>
       ${work.motif && work.motif !== 'none' && motifWanted() ? html`<${Motif} key=${work.motif} kind=${work.motif} />` : null}
       <${Header} here="selected works" />

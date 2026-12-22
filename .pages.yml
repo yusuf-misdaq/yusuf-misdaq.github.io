@@ -135,6 +135,7 @@ content:
       - { name: coverVideo, label: "Looping silent clip in place of the cover on the project page (mp4, small; the cover image still shows on its card)", type: file, options: { path: media/video, extensions: [mp4, webm] } }
       - { name: coverPoster, label: "Still from that clip, shown for the split second before it plays (optional)", type: image, options: { path: media/images } }
       - { name: hideCover, label: "Keep the top of the project page text only (the cover still shows on the tile)", type: boolean }
+      - { name: coverOnTop, label: "Talks and paintings: show the cover large at the top of the page too (e.g. a podcast's own artwork)", type: boolean }
       - name: page
         label: Page colour
         type: select

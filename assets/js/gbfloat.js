@@ -5,7 +5,7 @@
 //   · once it appears it stays put for that page (no flickering in and out);
 //   · after it has appeared, it rests for at least 2 minutes and 2 more pages before it can appear again, and appears
 //     at most 3 times in one visit;
-//   · the little × puts it away for the rest of the visit; anyone who has signed the guestbook never sees it again.
+//   · it goes away when they move to another page; anyone who has signed the guestbook never sees it again.
 // add ?gbfloat to any address to see it straight away.
 
 // the pages it can appear on (others can be added here)
@@ -15,7 +15,7 @@ const DWELL = 40000;
 const REST = 2 * 60 * 1000;
 const REST_PAGES = 2;
 const MAX = 3;
-const S = 'ym-gbfloat'; // per visit: { n: times shown, at: last time, pages: pages since, off: dismissed }
+const S = 'ym-gbfloat'; // per visit: { n: times shown, at: last time, pages: pages since }
 
 const CSS = `
 .gbf{position:fixed;z-index:58;left:16px;top:50%;width:112px;transform:translate(-24px,-50%);opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.3,.7,.2,1);text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -23,10 +23,6 @@ const CSS = `
 .gbf img{display:block;width:100%;height:auto;transition:filter .35s ease}
 .gbf:hover img,.gbf:focus-visible img{filter:drop-shadow(0 0 10px rgba(214,178,94,.55))}
 .gbf:focus-visible{outline:none}
-.gbf-x{position:absolute;top:-6px;right:-8px;width:22px;height:22px;border-radius:50%;border:0;padding:0;background:#1E2B55;color:#F4EBD6;font:600 13px/22px 'IBM Plex Mono',ui-monospace,monospace;text-align:center;cursor:pointer;opacity:0;transition:opacity .25s}
-.gbf:hover .gbf-x,.gbf:focus-within .gbf-x{opacity:1}
-@media (hover:none){.gbf-x{opacity:.85}}
-@media (max-width:760px){.gbf{left:8px;width:76px}@media print{.gbf{display:none}}
 `;
 
 let el = null, timer = null, onScroll = null, style = null;
@@ -51,8 +47,7 @@ function appear() {
   el.className = 'gbf';
   el.href = 'guestbook.html';
   el.setAttribute('aria-label', 'sign the guestbook');
-  el.innerHTML = '<img src="media/images/guestbook-float.webp" alt="" width="360" height="292" /><button type="button" class="gbf-x" aria-label="not now">×</button>';
-  el.querySelector('.gbf-x').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); save({ ...visit(), off: true }); el.classList.remove('in'); setTimeout(clear, 600); });
+  el.innerHTML = '<img src="media/images/guestbook-float.webp" alt="" width="360" height="292" />';
   document.body.appendChild(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el && el.classList.add('in')));
 }

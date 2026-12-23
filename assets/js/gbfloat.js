@@ -9,7 +9,7 @@
 // add ?gbfloat to any address to see it straight away.
 
 // the pages it can appear on (others can be added here)
-const PAGES = ['contact.html', 'breath.html', 'bsides.html'];
+const PAGES = ['contact.html', 'breath.html', 'bsides.html', 'work.html'];
 const DEPTH = 0.75;
 const DWELL = 40000;
 const REST = 2 * 60 * 1000;

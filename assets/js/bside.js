@@ -106,7 +106,24 @@ class BSide extends Component {
     const a = this.audio(), s = this.list()[this.idx()];
     if (!s) return;
     if (!a.src) a.src = s.src;
+    if (!this._clicked) return this.withClick(a);
     a.play().catch(() => {});
+  }
+  // the very first song of a visit is preceded by the sound of a tape deck's play key going down
+  // (a CC0 recording by submergent on freesound). the song is quietly started and paused inside the tap,
+  // so phones still let it play once the click has finished.
+  withClick(a) {
+    this._clicked = true;
+    const c = new Audio('media/audio/tape-click.mp3');
+    let go = false;
+    const start = () => { if (go) return; go = true; a.muted = false; a.play().catch(() => {}); };
+    a.muted = true;
+    this._sw = true;
+    a.play().then(() => { if (!go) { this._sw = true; a.pause(); a.currentTime = 0; } }).catch(() => {});
+    c.addEventListener('ended', start);
+    c.addEventListener('error', start);
+    c.play().catch(start);
+    setTimeout(start, 1600);
   }
   toggle() { const a = this.audio(); a.paused ? this.play() : a.pause(); }
   playAt(i) {
@@ -116,7 +133,8 @@ class BSide extends Component {
     this._sw = true; // switching tracks: the pause this causes is not a stop
     this.setState({ t: 0, d: 0 });
     a.src = s.src;
-    a.play().catch(() => {});
+    if (!this._clicked) this.withClick(a);
+    else a.play().catch(() => {});
     this.tell();
   }
   next() {

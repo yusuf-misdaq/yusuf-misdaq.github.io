@@ -395,7 +395,7 @@ class Guestbook extends Component {
       label = wide ? `pages ${at + 1}${at + 1 < n ? '–' + (at + 2) : ''} of ${n}` : `page ${at + 1} of ${n}`;
     } else {
       pages = wide ? [this.namesPage(at, 'left'), this.namesPage(at + 1, 'right')] : [this.namesPage(at, 'single')];
-      label = entries == null ? 'opening the book…' : failed ? 'the book is being bound; back very soon.' : n === 0 ? 'no names yet. yours could be the first.' : n === 1 ? 'one name so far' : n + ' names so far';
+      label = entries == null ? 'opening the book…' : failed ? 'the book is being bound; back very soon.' : n === 0 ? 'No names yet. After you 🫱' : n === 1 ? 'one name so far' : n + ' names so far';
     }
     const canBack = view !== 'write' && at > 0, canFwd = view !== 'write' && at + this.step() < total;
     return html`<div class="gb-pagewrap">

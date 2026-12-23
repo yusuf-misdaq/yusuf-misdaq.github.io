@@ -76,7 +76,7 @@ class BSide extends Component {
       now: () => ({ i: this.idx(), playing: this.state.playing, t: this.state.t, d: this.state.d }),
       playAt: (i) => this.playAt(i),
       toggle: () => this.toggle(),
-      next: () => this.next()
+      next: () => this.skip()
     };
   }
   list() {
@@ -137,6 +137,26 @@ class BSide extends Component {
     else a.play().catch(() => {});
     this.tell();
   }
+  // pressing "next" sounds like a tape deck: one of six short clicks and clunks cut from a recording of a deck
+  // rewinding (freesound, lukacafuka), picked at random and never the same twice running; the next song starts
+  // as soon as the sound has finished. (a song ending on its own moves on silently.)
+  skip() {
+    if (!this._clicked) return this.next();
+    if (this._skipping) return;
+    this._skipping = true;
+    let k;
+    do { k = 1 + Math.floor(Math.random() * 6); } while (k === this._lastSkip);
+    this._lastSkip = k;
+    const a = this.audio();
+    if (!a.paused) { this._sw = true; a.pause(); } // the song stops as the key goes down, like a real deck
+    const c = new Audio('media/audio/tape-next-' + k + '.mp3');
+    let go = false;
+    const on = () => { if (go) return; go = true; this._skipping = false; this.next(); };
+    c.addEventListener('ended', on);
+    c.addEventListener('error', on);
+    c.play().catch(on);
+    setTimeout(on, 700);
+  }
   next() {
     const n = this.list().length;
     let k = this.idx();
@@ -176,7 +196,7 @@ class BSide extends Component {
           ${playing ? html`<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.8" height="10" rx=".6" fill="currentColor" /><rect x="8.2" y="2" width="2.8" height="10" rx=".6" fill="currentColor" /></svg>`
             : html`<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2 L12 7 L4 12 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round" /></svg>`}
         </button>
-        <button class="bs-f bs-f2" type="button" aria-label="next track" onClick=${() => this.next()}>
+        <button class="bs-f bs-f2" type="button" aria-label="next track" onClick=${() => this.skip()}>
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5 L8.5 7 L2.5 11.5 Z" fill="currentColor" /><rect x="9.4" y="2.5" width="2.1" height="9" rx=".5" fill="currentColor" /></svg>
         </button>
         <a class="bs-f bs-f3" href="bsides.html" aria-label="open the b-side player page" onClick=${go}>i</a>

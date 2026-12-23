@@ -44,6 +44,9 @@ blocks:
     text: Yoshi is a real one-man DIY operation, thankfully without ever compromising quality... Marrying DJ Shadow's aural patchwork approach with Danger Mouse's disregard for sample chiefing, Yoshi is patently enjoying complete freedom of sound... Beautiful.
   - by: The Source
     text: Undoubtedly creative and colorfully experimental with his liberal and left-field sampling, abrupt disorienting shifts in musical style, and well-picked collaborations (Rahma Ali and The Pipettes contribute)... A very welcome breeze through the overtly self-conscious hip-hop scene.
+- type: text
+  heading: Flowers & Trees live gigs
+  body: '<ul class="gigs"><li><span class="g-d">05 Aug 2005</span><span class="g-v">The Enigma, Brighton</span></li><li><span class="g-d">03 Aug 2005</span><span class="g-v">The Engine Rooms, Brighton</span></li><li><span class="g-d">16 Jul 2005</span><span class="g-v">The Volks, Brighton</span></li><li><span class="g-d">06 Jul 2005</span><span class="g-v">Royal Pavilion Tavern (‘Pav Tav’), Brighton</span></li><li><span class="g-d">05 Jul 2005</span><span class="g-v">Ritzy Cinema, London</span></li><li><span class="g-d">15 Jun 2005</span><span class="g-v">Richmond Chamber of Commerce, London</span></li><li><span class="g-d">08 Jun 2005</span><span class="g-v">Royal Pavilion Tavern (‘Pav Tav’), Brighton</span></li><li><span class="g-d">28 May 2005</span><span class="g-v">Logan Hall, University of London</span></li><li><span class="g-d">17 May 2005</span><span class="g-v">Catch Bar, Shoreditch, London</span></li><li><span class="g-d">05 Apr 2005</span><span class="g-v">Slipjam: B, The Freebutt, Brighton</span></li></ul>'
 - type: poster
   text: 'I''m just a little kid lost in the flowers & trees,
 

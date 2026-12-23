@@ -162,7 +162,13 @@ figure{margin-top:0;margin-bottom:0}
 .prose .players u{text-decoration-thickness:1.5px;text-underline-offset:3px}
 .prose > :last-child{margin-bottom:0}
 .prose h2,.prose h3{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:-0.03em;text-transform:lowercase;text-wrap:balance;line-height:1.05;margin:1.4em 0 .5em}
-.prose h2{font-size:34px}.prose h3{font-size:24px}
+.prose h2{font-size:34px}
+/* a list of dates (e.g. live gigs): date on the left in the mono font, place on the right */
+.prose ul.gigs{list-style:none;padding:0;margin:0}
+.prose ul.gigs li{display:grid;grid-template-columns:8.5em 1fr;gap:14px;padding:7px 0;border-bottom:1px solid rgba(30,43,85,.15);margin:0}
+.prose ul.gigs li:last-child{border-bottom:0}
+.prose ul.gigs .g-d{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;letter-spacing:-0.03em;color:inherit;opacity:.72;padding-top:3px;text-transform:lowercase}
+@media (max-width:560px){.prose ul.gigs li{grid-template-columns:1fr;gap:0}}.prose h3{font-size:24px}
 /* a price line: the old price struck through, a red note beside it (e.g. sold out) */
 .prose .sale{margin-top:1.6em;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:15px;letter-spacing:-0.03em;color:#1E2B55}
 .prose .sale s{opacity:.75;margin-right:16px}

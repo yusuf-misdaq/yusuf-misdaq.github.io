@@ -1,0 +1,44 @@
+# look after the guestbook's pages by hand, from the Actions tab: "Guestbook pages" → Run workflow.
+#   list   – shows every page (number, name, place, date, hidden or not) in the run's log
+#   hide   – takes the numbered pages out of the book but keeps them (ids: e.g. 3 or 3,7)
+#   show   – puts hidden pages back
+#   delete – removes the numbered pages for good
+name: Guestbook pages
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'list, hide, show or delete'
+        required: true
+        default: list
+        type: choice
+        options: [list, hide, show, delete]
+      ids:
+        description: 'page numbers for hide/show/delete, separated by commas (e.g. 1,2)'
+        required: false
+        default: ''
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g wrangler@3
+      - name: do it
+        env:
+          TASK: ${{ inputs.task }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          db=yusufmisdaq-guestbook
+          ids=$(echo "$IDS" | tr -cd '0-9,' | sed 's/^,*//;s/,*$//;s/,,*/,/g')
+          if [ "$TASK" != "list" ] && [ -z "$ids" ]; then echo "::error::give the page numbers"; exit 1; fi
+          case "$TASK" in
+            hide)   wrangler d1 execute $db --remote --command "UPDATE entries SET hidden = 1 WHERE id IN ($ids)";;
+            show)   wrangler d1 execute $db --remote --command "UPDATE entries SET hidden = 0 WHERE id IN ($ids)";;
+            delete) wrangler d1 execute $db --remote --command "DELETE FROM entries WHERE id IN ($ids)";;
+          esac
+          wrangler d1 execute $db --remote --command "SELECT id, name, place, substr(message, 1, 60) AS start, datetime(created/1000, 'unixepoch') AS written_utc, hidden FROM entries ORDER BY id"

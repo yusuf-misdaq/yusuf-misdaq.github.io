@@ -71,7 +71,7 @@ class BSides extends Component {
           <button class="bsp-disc" type="button" aria-label=${(now.playing ? 'pause ' : 'play ') + cur.title} onClick=${() => P && P.toggle()}>${discArt('bsp', cur.title, now.playing)}</button>
           <div class="bsp-ctl">
             <span class="bsp-time">${fmt(now.t)} / ${now.d ? fmt(now.d) : '–:––'}</span>
-            <button class="bsp-next" type="button" aria-label="next track" onClick=${() => P && P.next()}>next →</button>
+            <button class="bsp-next" type="button" aria-label="next track" onClick=${() => P && P.next()}><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8.5 11.5C14.5 3.5 31 1.8 45.5 4.6 56.8 6.8 62.4 14.2 60.6 25.4 59 35.6 51.6 44.2 37.2 44.6 22.6 45.1 8.2 42.6 4.3 32.4 1.6 25.2 3.4 18.2 8.5 11.5Z" /></svg><span>${'>>'}</span></button>
           </div>
           <div class="bsp-story">
             <p class="bsp-about">nothing official here - these are Yusuf’s b-sides, unreleased tracks, demos, sketches, half-finished songs, some live versions & collabs that close to no-one ever heard b4 - and no-one was meant to hear either, until right now. Enjoy the granular offerings / sonic scatterings and welcome to the alternative Yu-niverse where all timelines become one in sincere sound.</p>

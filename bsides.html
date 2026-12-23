@@ -81,8 +81,11 @@ body:has(.bsp-page) #foot{display:none}
 .bsp-disc .bs-b{font-size:12.5px;letter-spacing:.03em}
 .bsp-ctl{display:flex;align-items:center;gap:16px;padding-left:6px}
 .bsp-time{font-size:17px;letter-spacing:.02em;color:#E3C47E}
-.bsp-next{font-family:'Permanent Marker',cursive;font-size:17px;color:#F4EBD6;background:none;border:1.5px solid rgba(244,235,214,.6);border-radius:20px;padding:4px 14px;cursor:pointer}
-.bsp-next:hover{background:#F4EBD6;color:#1E2B55}
+.bsp-next{position:relative;width:64px;height:48px;padding:0;border:0;background:none;cursor:pointer;transform:rotate(-3deg);transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
+.bsp-next svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.bsp-next path{fill:#DDA0B4;stroke:#F4EBD6;stroke-width:1.2}
+.bsp-next span{position:relative;font-family:'Permanent Marker',cursive;font-size:22px;line-height:48px;color:#1E2B55;letter-spacing:-.06em}
+.bsp-next:hover{transform:rotate(2deg) scale(1.05)}.bsp-next:active{transform:rotate(2deg) scale(.95)}
 .bsp-next:focus-visible{outline:2px solid #E3C47E;outline-offset:2px}
 .bsp-about{margin:4px 0 0;max-width:40ch;font-size:19px;line-height:1.45;letter-spacing:.01em}
 /* the intro words with the polaroid wall beside them (below them on phones) */
@@ -151,7 +154,7 @@ b.c90 i{font-style:normal;font-size:24px;letter-spacing:-.02em;transform:skewX(-
 b.c90 small{font-size:8px;letter-spacing:.25em;margin-top:3px;text-transform:uppercase}
 @media (max-width:760px){.tape{grid-template-columns:minmax(0,1fr);aspect-ratio:auto}.spine{padding:8px 0;border:0;border-top:2px solid rgba(30,43,85,.55);border-bottom:2px solid rgba(30,43,85,.55)}.spine span{writing-mode:horizontal-tb;transform:none;font-size:17px}.side{padding:16px 14px}.side-l button{font-size:17px}.c90 .spine{flex-direction:row}}
 .bsp-big{margin:56px auto 0;max-width:760px;text-align:center;font-size:clamp(40px,7vw,64px);line-height:1;color:#F4EBD6;text-transform:lowercase}
-@media (max-width:560px){.bsp-top{padding:30px 22px 26px}.bsp-player{margin-top:36px}.bsp-about{font-size:17px}}
+@media (max-width:560px){.bsp-top{padding:30px 22px 26px}.bsp-player{margin-top:36px;align-items:center}.bsp-ctl{padding-left:0;justify-content:center}.bsp-about{font-size:17px}}
 </style>
 </head>
 <body>

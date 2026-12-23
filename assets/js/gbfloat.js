@@ -4,7 +4,7 @@
 //     don't scroll, until they've stayed 40 seconds;
 //   · once it appears it stays put for that page (no flickering in and out);
 //   · after it has appeared, it rests for at least 2 minutes and 2 more pages before it can appear again, and appears
-//     at most 3 times in one visit;
+//     at most twice in one visit;
 //   · it goes away when they move to another page; anyone who has signed the guestbook never sees it again.
 // add ?gbfloat to any address to see it straight away.
 
@@ -14,7 +14,7 @@ const DEPTH = 0.75;
 const DWELL = 40000;
 const REST = 2 * 60 * 1000;
 const REST_PAGES = 2;
-const MAX = 3;
+const MAX = 2;
 const S = 'ym-gbfloat'; // per visit: { n: times shown, at: last time, pages: pages since }
 
 const CSS = `

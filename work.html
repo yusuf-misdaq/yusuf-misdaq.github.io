@@ -111,6 +111,11 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:44px;align-items:center;width:100%;max-width:980px;margin:0 auto}
 .duo > *{width:auto;max-width:none;margin:0}
 .duo.fix-r{grid-template-columns:minmax(0,1fr) auto;max-width:1100px}
+/* two photos side by side, pushed out to either edge of the wide column */
+.duo.spread{grid-template-columns:auto auto;justify-content:space-between;max-width:var(--wide,1040px)}
+.duo.spread > figure.img{width:min(440px,40vw)}
+.duo.spread > figure.img img{width:100% !important;height:auto !important;max-height:none !important}
+@media (max-width:760px){.duo.spread{grid-template-columns:1fr;gap:22px}.duo.spread > figure.img{width:100%}}
 .duo > figure.img{width:min(380px,38vw)}
 .duo > figure.img img{width:100%;max-height:none}
 /* a looping clip beside words: tall and generous on laptops */

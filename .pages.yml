@@ -210,6 +210,7 @@ content:
               - { name: capCentre, label: Centre the caption, type: boolean }
               - { name: zoom, label: Click to see it full size, type: boolean }
               - { name: beside, label: "Sit to the right of the block above (laptops)", type: boolean }
+              - { name: spread, label: "With the photo above, push the two out to either edge (laptops)", type: boolean }
               - { name: tight, label: Sit tight to the block above, type: boolean }
           - name: wrap
             label: Image with text wrapped around it

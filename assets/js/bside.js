@@ -186,9 +186,10 @@ class BSide extends Component {
     // the "i" is an ordinary link to the player page, so the site's page changer opens it in this same window
     const go = () => this.setState({ open: false });
     // while music plays the player softens to 70% so it sits in the background; a hover (or, on phones, a touch, for a few
-    // seconds) brings it back to full
-    return html`<div class=${'bside' + (open ? ' open' : '') + (playing ? ' on' : '') + (this.state.awake ? ' awake' : '')} onPointerDown=${(e) => { if (e.pointerType !== 'mouse') { clearTimeout(this._aw); this.setState({ awake: true }); this._aw = setTimeout(() => this.setState({ awake: false }), 3500); } }}>
-      <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (playing ? ', pause' : ', play')} onClick=${() => { if (playing) this.toggle(); else { this.play(); this.setState({ open: true }); } }}>
+    // seconds) brings it back to full. on phones the first tap on a faded, playing disc only wakes it (the pause sign pulses
+    // once); a second tap while it's awake pauses
+    return html`<div class=${'bside' + (open ? ' open' : '') + (playing ? ' on' : '') + (this.state.awake ? ' awake' : '') + (this.state.pulse ? ' pulse' : '')} onPointerDown=${(e) => { if (e.pointerType !== 'mouse') { this._touch = true; this._wasAwake = !!this.state.awake; clearTimeout(this._aw); this.setState({ awake: true }); this._aw = setTimeout(() => this.setState({ awake: false }), 4000); } else this._touch = false; }}>
+      <button class="bs-disc" type="button" aria-expanded=${open ? 'true' : 'false'} aria-label=${'b-side playa' + (playing ? ', playing ' + s.title : '') + (playing ? ', pause' : ', play')} onClick=${() => { if (playing && this._touch && !this._wasAwake) { this._wasAwake = true; this.setState({ pulse: true }); clearTimeout(this._pl); this._pl = setTimeout(() => this.setState({ pulse: false }), 500); return; } if (playing) this.toggle(); else { this.play(); this.setState({ open: true }); } }}>
         ${discArt('bs', s.title, playing)}
       </button>
       ${open ? html`<div class="bs-float">

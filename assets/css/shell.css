@@ -114,3 +114,6 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 #bside .bside{transition:opacity .25s ease}
 #bside .bside.on{opacity:.7}
 #bside .bside.on:hover,#bside .bside.on.awake,#bside .bside.on:focus-within{opacity:1}
+/* the first tap on a faded, playing disc (phones) wakes it and the pause sign pulses once */
+#bside .bside.pulse .bs-disc .bs-sk{animation:bs-pulse .5s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes bs-pulse{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}

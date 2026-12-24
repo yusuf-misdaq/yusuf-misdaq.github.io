@@ -70,15 +70,15 @@ blocks:
     type: voices
   - heading: Flowers & Trees live gigs
     body: >-
-      <ul><li><p>05 Aug 2005The Enigma, Brighton</p></li><li><p>03 Aug 2005The
-      Engine Rooms, Brighton</p></li><li><p>16 Jul 2005The Volks,
-      Brighton</p></li><li><p>06 Jul 2005Royal Pavilion Tavern (‘Pav Tav’),
-      Brighton</p></li><li><p>05 Jul 2005Ritzy Cinema, Brixton,
-      London</p></li><li><p>15 Jun 2005Richmond Chamber of Commerce,
-      London</p></li><li><p>08 Jun 2005Royal Pavilion Tavern (‘Pav Tav’),
-      Brighton</p></li><li><p>28 May 2005Logan Hall, University of
-      London</p></li><li><p>17 May 2005Catch Bar, Shoreditch,
-      London</p></li><li><p>05 Apr 2005Slipjam: B, The Freebutt,
+      <ul><li><p>05 Aug 2005 ~ The Enigma, Brighton</p></li><li><p>03 Aug 2005 ~
+      The Engine Rooms, Brighton</p></li><li><p>16 Jul 2005 ~ The Volks,
+      Brighton</p></li><li><p>06 Jul 2005 ~ Royal Pavilion Tavern (‘Pav Tav’),
+      Brighton</p></li><li><p>05 Jul 2005 ~ Ritzy, Brixton,
+      London</p></li><li><p>15 Jun 2005 ~ Richmond Chamber of Commerce,
+      London</p></li><li><p>08 Jun 2005 ~ Royal Pavilion Tavern (‘Pav Tav’),
+      Brighton</p></li><li><p>28 May 2005 ~ Logan Hall, University of
+      London</p></li><li><p>17 May 2005 ~ Catch Bar, Shoreditch,
+      London</p></li><li><p>05 Apr 2005 ~ Slipjam: B, The Freebutt,
       Brighton</p></li></ul><p></p>
     dropcap: false
     italic: false

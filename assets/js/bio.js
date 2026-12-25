@@ -12,6 +12,7 @@ class Wheel extends Component {
     super(p);
     this.angle = Math.random() * 360;
     this.hover = false;
+    this.state = { hot: null, turning: false };
   }
   componentDidMount() {
     this.reduce = false;
@@ -38,7 +39,54 @@ class Wheel extends Component {
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); }
   componentDidUpdate(prev) {
-    if (prev.selected !== this.props.selected && this.props.selected != null) this.landOn(this.props.selected, false);
+    if (prev.selected !== this.props.selected && this.props.selected != null) {
+      // a pick made by turning the wheel by hand leaves the wheel where it was let go
+      if (this.stay) { this.stay = false; if (this.props.onLanded) this.props.onLanded(); return; }
+      this.landOn(this.props.selected, false);
+    }
+  }
+  // phones: the wheel can be turned with a finger. the slice under the finger lights up; letting go shows that bio
+  // (the wheel stays where it was left). a plain tap on a name still turns it to the pointer as before.
+  fingerDeg(e) {
+    const r = this.box.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+    return (Math.atan2(y, x) * 180) / Math.PI + 90; // 0 at the top, clockwise
+  }
+  under(deg) {
+    const n = this.props.items.length, seg = 360 / n;
+    return ((Math.round((((deg - this.angle) % 360) + 360) % 360 / seg) % n) + n) % n;
+  }
+  down(e) {
+    if (e.pointerType === 'mouse' || !this.box) return;
+    this.spin = null;
+    this.drag = { id: e.pointerId, start: this.fingerDeg(e), from: this.angle, moved: false };
+  }
+  move(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    const now = this.fingerDeg(e);
+    let delta = ((((now - d.start) % 360) + 540) % 360) - 180;
+    if (!d.moved && Math.abs(delta) < 4) return;
+    if (!d.moved) { d.moved = true; try { this.box.setPointerCapture(e.pointerId); } catch (x) {} }
+    this.angle = d.from + delta;
+    if (Math.abs(delta) > 120) { d.start = now; d.from = this.angle; }
+    this.apply();
+    const k = this.under(now);
+    if (k !== this.state.hot) this.setState({ hot: k, turning: true });
+  }
+  up(e) {
+    const d = this.drag;
+    if (!d || e.pointerId !== d.id) return;
+    this.drag = null;
+    if (!d.moved) return;
+    this.angle = ((this.angle % 360) + 360) % 360;
+    const k = this.state.hot;
+    this.justTurned = true;
+    setTimeout(() => { this.justTurned = false; }, 60);
+    this.setState({ hot: null, turning: false });
+    if (k != null) {
+      if (k === this.props.selected) { if (this.props.onLanded) this.props.onLanded(); }
+      else { this.stay = true; this.props.onPick(k); }
+    }
   }
   apply() {
     if (this.disc) this.disc.style.transform = 'rotate(' + this.angle.toFixed(3) + 'deg)';
@@ -60,16 +108,17 @@ class Wheel extends Component {
     this.labels = [];
     const rad = (d) => (d - 90) * Math.PI / 180;
     const pt = (d, r) => (50 + r * Math.cos(rad(d))).toFixed(3) + ' ' + (50 + r * Math.sin(rad(d))).toFixed(3);
-    return html`<div class="bwheel" onMouseEnter=${() => { this.hover = true; }} onMouseLeave=${() => { this.hover = false; }}>
+    const lit = this.state.hot != null ? this.state.hot : selected;
+    return html`<div class=${'bwheel' + (this.state.turning ? ' turning' : '')} ref=${(el) => { this.box = el; }} onMouseEnter=${() => { this.hover = true; }} onMouseLeave=${() => { this.hover = false; }} onPointerDown=${(e) => this.down(e)} onPointerMove=${(e) => this.move(e)} onPointerUp=${(e) => this.up(e)} onPointerCancel=${(e) => this.up(e)}>
       <span class="bpoint" aria-hidden="true"></span>
       <div class="bdisc lapis" ref=${(el) => { this.disc = el; }}>
         <${Flecks} list=${cachedFlecks('biowheel', 2)} />
         <svg class="bsvg" viewBox="0 0 100 100" aria-hidden="true">
-          ${items.map((it, k) => { const a0 = k * seg - seg / 2, a1 = a0 + seg; return html`<path class=${'bwedge' + (k === selected ? ' on' : '')} d=${'M50 50 L' + pt(a0, 50) + ' A50 50 0 0 1 ' + pt(a1, 50) + ' Z'}></path>`; })}
+          ${items.map((it, k) => { const a0 = k * seg - seg / 2, a1 = a0 + seg; return html`<path class=${'bwedge' + (k === lit ? ' on' : '')} d=${'M50 50 L' + pt(a0, 50) + ' A50 50 0 0 1 ' + pt(a1, 50) + ' Z'}></path>`; })}
           ${items.map((it, k) => html`<line x1="50" y1="50" x2=${pt(k * seg - seg / 2, 50).split(' ')[0]} y2=${pt(k * seg - seg / 2, 50).split(' ')[1]}></line>`)}
         </svg>
         ${items.map((it, k) => html`<span class="bseg" style=${'--a: ' + (k * seg) + 'deg'}>
-          <button type="button" class=${'blab' + (k === selected ? ' on' : '')} ref=${(el) => { this.labels[k] = el; }} aria-pressed=${k === selected ? 'true' : 'false'} onClick=${() => onPick(k)}>${it.name}</button>
+          <button type="button" class=${'blab' + (k === lit ? ' on' : '')} ref=${(el) => { this.labels[k] = el; }} aria-pressed=${k === selected ? 'true' : 'false'} onClick=${() => { if (!this.justTurned) onPick(k); }}>${it.name}</button>
         </span>`)}
       </div>
       <span class="bhub" aria-hidden="true"></span>
@@ -82,7 +131,10 @@ class Bio extends Component {
     super(p);
     const want = slug(decodeURIComponent((location.hash || '').slice(1)));
     const k = p.items.findIndex((b) => slug(b.name) === want);
-    this.state = { sel: k >= 0 ? k : null };
+    let phone = false;
+    try { phone = window.matchMedia('(max-width: 640px)').matches; } catch (e) {}
+    // on phones the page opens with "main" chosen and its text showing
+    this.state = { sel: k >= 0 ? k : phone ? 0 : null };
   }
   pick(k) {
     this.setState({ sel: k });

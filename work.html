@@ -103,6 +103,8 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .scene.top .wk-hero{background:rgba(30,43,85,.72)}
 @media (max-width:760px){.scene.top{padding-top:16px}.scene.top .scene-bg{margin-top:-16px}}
 .blocks > .tight{margin-top:-46px}
+/* a slim player tucked between two paragraphs keeps an even gap above and below on phones too */
+@media (max-width:760px){.blocks > .bcamp.tight,.blocks > .bcamp.tight + .tight{margin-top:-30px}}
 .w-text{width:100%;max-width:var(--text);margin:0 auto}
 .itx .prose p{font-style:italic}
 .itx .prose em{font-style:normal}

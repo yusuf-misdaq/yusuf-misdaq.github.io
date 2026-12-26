@@ -4,33 +4,18 @@
       "key": "yusuf",
       "name": "Yusuf Misdaq",
       "born": "1982",
-      "died": "",
       "father": "dad",
       "mother": "mum",
-      "image": "",
-      "text": "",
       "hidden": false
     },
     {
       "key": "dad",
       "name": "Dr. Nabi Misdaq",
-      "born": "",
-      "died": "",
-      "father": "",
-      "mother": "",
-      "image": "",
-      "text": "",
       "hidden": false
     },
     {
       "key": "mum",
       "name": "Arian Rashid Misdaq",
-      "born": "",
-      "died": "",
-      "father": "",
-      "mother": "",
-      "image": "",
-      "text": "",
       "hidden": false
     }
   ],
@@ -38,378 +23,253 @@
     {
       "number": "1",
       "name": "Prophet Muhammad ﷺ",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "2",
       "name": "Abu Bakr as-Siddiq",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "3",
       "name": "Salman al-Farsi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "4",
       "name": "Qasim ibn Muhammad ibn Abi Bakr",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "5",
       "name": "Ja‘far as-Sadiq",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "6",
       "name": "Tayfur Abu Yazid al-Bistami",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "7",
       "name": "Abul Hasan Ali al-Kharqani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "8",
       "name": "Abu Ali al-Farmadi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "9",
       "name": "Abu Ya‘qub Yusuf al-Hamadani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "10",
       "name": "Abul Abbas al-Khidr",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "11",
       "name": "Abdul Khaliq al-Ghujdawani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "12",
       "name": "Arif ar-Riwgari",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "13",
       "name": "Mahmud al-Anjir al-Faghnawi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "14",
       "name": "Ali ar-Ramitani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "15",
       "name": "Muhammad Baba as-Samasi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "16",
       "name": "Sayyid Amir Kulal",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "17",
       "name": "Muhammad Bahauddin Shah Naqshband",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "18",
       "name": "Alauddin al-Bukhari al-Attar",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "19",
       "name": "Ya‘qub al-Charkhi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "20",
       "name": "Ubaydullah al-Ahrar",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "21",
       "name": "Muhammad az-Zahid",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "22",
       "name": "Darwish Muhammad",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "23",
       "name": "Muhammad Khwaja al-Amkanaki",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "24",
       "name": "Muhammad al-Baqi Billah",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "25",
       "name": "Ahmad al-Faruqi as-Sirhindi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "26",
       "name": "Muhammad al-Ma‘sum",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "27",
       "name": "Muhammad Sayfuddin al-Faruqi al-Mujaddidi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "28",
       "name": "Sayyid Nur Muhammad al-Badawani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "29",
       "name": "Shamsuddin Habibullah (Mirza Mazhar Jan-i-Janan)",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "30",
       "name": "Abdullah ad-Dahlawi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "31",
       "name": "Shaykh Khalid al-Baghdadi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "32",
       "name": "Shaykh Ismail Muhammad ash-Shirwani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "33",
       "name": "Khas Muhammad ash-Shirwani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "34",
       "name": "Shaykh Muhammad Effendi al-Yaraghi",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "35",
       "name": "Sayyid Jamaluddin al-Ghumuqi al-Husayni",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "36",
       "name": "Abu Ahmad as-Sughuri",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "37",
       "name": "Abu Muhammad al-Madani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "38",
       "name": "Shaykh Sharafuddin ad-Daghestani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "39",
       "name": "Shaykh Abdullah al-Fa’iz ad-Daghestani",
-      "note": "",
-      "image": "",
-      "text": "",
       "indent": 0,
       "hidden": false
     },
     {
       "number": "40",
       "name": "Shaykh Muhammad Nazim Adil al-Haqqani",
-      "note": "accompanied 2007–2011",
-      "image": "",
-      "text": "",
+      "note": "accompanied 2009–2011",
       "indent": 0,
       "hidden": false
     },
     {
-      "number": "",
-      "name": "Shaykh Muhammad Hisham Kabbani",
+      "name": "Mawlana Shaykh Muhammad Hisham Kabbani",
       "note": "ijaza from Shaykh Nazim · accompanied 2011–2025",
-      "image": "",
-      "text": "",
       "indent": 1,
       "hidden": false
     },
     {
-      "number": "",
-      "name": "Shaykh Nurjan Mirahmadi",
+      "name": "Mawlana Shaykh Nurjan Mirahmadi",
       "note": "ijaza from Shaykh Nazim · accompanying, 2025–present",
-      "image": "",
-      "text": "",
       "indent": 2,
       "hidden": false
     }

@@ -29,6 +29,7 @@ ${(v.pieces || []).map((p) => p.image
 </div>
 <span class="hint">drag · pinch to zoom</span>
 </div>
+<a class="ins-lineage" href="lineage.html" aria-label="lineage"><img src="media/images/lineage-orb.webp" alt="" width="360" height="360" loading="lazy" /></a>
 </main>
 </div>
 `;

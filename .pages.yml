@@ -752,6 +752,45 @@ content:
           - { name: linkLabel, label: "Link words, e.g. Warm Kingdom EP", type: string }
           - { name: hidden, label: Hide, type: boolean }
 
+  - name: lineage
+    label: Lineage (mortal | eternal)
+    type: file
+    path: content/lineage.json
+    format: json
+    fields:
+      - name: mortal
+        label: "Mortal: the family tree. Yusuf (key 'yusuf') sits at the bottom; each person names their father and mother by key, and the tree draws itself upwards. Only people who are listed are shown, so it never has gaps."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name} ({fields.key})"
+        fields:
+          - { name: key, label: "Key: a short one-word name used to link people, e.g. yusuf, dad, mum, nana-k", type: string }
+          - { name: name, label: Name, type: string }
+          - { name: born, label: "Born (year, e.g. 1982)", type: string }
+          - { name: died, label: "Died (year, if so)", type: string }
+          - { name: father, label: "Father's key (if he's listed)", type: string }
+          - { name: mother, label: "Mother's key (if she's listed)", type: string }
+          - { name: image, label: "Photo (optional)", type: image, options: { path: media/images } }
+          - { name: text, label: "A few words (optional, shown small)", type: text }
+          - { name: hidden, label: Hide, type: boolean }
+      - name: eternal
+        label: "Eternal: the Naqshbandi golden chain, top to bottom"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.number} {fields.name}"
+        fields:
+          - { name: number, label: "Number in the chain (leave empty for none)", type: string }
+          - { name: name, label: Name, type: string }
+          - { name: note, label: "A line under the name, e.g. accompanied 2007–2011 (optional)", type: string }
+          - { name: indent, label: "Indent (0 for the chain; 1, 2… steps in after it)", type: number }
+          - { name: image, label: "Photo (optional)", type: image, options: { path: media/images } }
+          - { name: text, label: "A few words (optional, shown small)", type: text }
+          - { name: hidden, label: Hide, type: boolean }
+
   - name: press
     label: Press
     type: file

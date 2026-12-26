@@ -228,7 +228,12 @@
       "number": "35",
       "name": "Sayyid Jamaluddin al-Ghumuqi al-Husayni",
       "indent": 0,
-      "hidden": false
+      "hidden": false,
+      "images": [
+        "media/images/jamaluddin-ghumuqi-portrait.webp",
+        "media/images/jamaluddin-ghumuqi-grave.webp",
+        "media/images/jamaluddin-ghumuqi-visit.webp"
+      ]
     },
     {
       "number": "36",

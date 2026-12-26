@@ -101,7 +101,7 @@ function Chain({ list }) {
       <div class="lg-body">
         <b class="lg-n">${e.name}</b>
         ${e.note ? html`<span class="lg-d">${e.note}</span>` : null}
-        ${e.image ? html`<img src=${e.image} alt="" loading="lazy" />` : null}
+        ${(() => { const ims = [e.image, ...(e.images || [])].filter(Boolean); return ims.length ? html`<div class="lg-ims">${ims.map((s) => html`<img src=${s} alt="" loading="lazy" />`)}</div>` : null; })()}
         ${e.text ? html`<p class="lg-t">${e.text}</p>` : null}
       </div>
     </li>`)}

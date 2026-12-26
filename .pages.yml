@@ -788,6 +788,7 @@ content:
           - { name: note, label: "A line under the name, e.g. accompanied 2007–2011 (optional)", type: string }
           - { name: indent, label: "Indent (0 for the chain; 1, 2… steps in after it)", type: number }
           - { name: image, label: "Photo (optional)", type: image, options: { path: media/images } }
+          - { name: images, label: "More photos (optional; shown small in a row, in this order, after the photo above)", type: image, list: true, options: { path: media/images } }
           - { name: text, label: "A few words (optional, shown small)", type: text }
           - { name: hidden, label: Hide, type: boolean }
 

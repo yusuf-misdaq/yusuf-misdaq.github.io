@@ -5,6 +5,28 @@
       "name": "Yusuf Misdaq",
       "born": "1982",
       "died": "",
+      "father": "dad",
+      "mother": "mum",
+      "image": "",
+      "text": "",
+      "hidden": false
+    },
+    {
+      "key": "dad",
+      "name": "Dr. Nabi Misdaq",
+      "born": "",
+      "died": "",
+      "father": "",
+      "mother": "",
+      "image": "",
+      "text": "",
+      "hidden": false
+    },
+    {
+      "key": "mum",
+      "name": "Arian Rashid Misdaq",
+      "born": "",
+      "died": "",
       "father": "",
       "mother": "",
       "image": "",
@@ -14,7 +36,7 @@
   ],
   "eternal": [
     {
-      "number": "",
+      "number": "1",
       "name": "Prophet Muhammad ﷺ",
       "note": "",
       "image": "",
@@ -23,7 +45,7 @@
       "hidden": false
     },
     {
-      "number": "1",
+      "number": "2",
       "name": "Abu Bakr as-Siddiq",
       "note": "",
       "image": "",
@@ -32,7 +54,7 @@
       "hidden": false
     },
     {
-      "number": "2",
+      "number": "3",
       "name": "Salman al-Farsi",
       "note": "",
       "image": "",
@@ -41,7 +63,7 @@
       "hidden": false
     },
     {
-      "number": "3",
+      "number": "4",
       "name": "Qasim ibn Muhammad ibn Abi Bakr",
       "note": "",
       "image": "",
@@ -50,7 +72,7 @@
       "hidden": false
     },
     {
-      "number": "4",
+      "number": "5",
       "name": "Ja‘far as-Sadiq",
       "note": "",
       "image": "",
@@ -59,7 +81,7 @@
       "hidden": false
     },
     {
-      "number": "5",
+      "number": "6",
       "name": "Tayfur Abu Yazid al-Bistami",
       "note": "",
       "image": "",
@@ -68,17 +90,8 @@
       "hidden": false
     },
     {
-      "number": "6",
-      "name": "Abul Hasan Ali al-Kharqani",
-      "note": "",
-      "image": "",
-      "text": "",
-      "indent": 0,
-      "hidden": false
-    },
-    {
       "number": "7",
-      "name": "Abul Qasim al-Gurgani",
+      "name": "Abul Hasan Ali al-Kharqani",
       "note": "",
       "image": "",
       "text": "",

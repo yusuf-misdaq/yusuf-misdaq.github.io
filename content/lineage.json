@@ -248,7 +248,10 @@
       "number": "37",
       "name": "Abu Muhammad al-Madani",
       "indent": 0,
-      "hidden": false
+      "hidden": false,
+      "images": [
+        "media/images/abu-muhammad-madani.webp"
+      ]
     },
     {
       "number": "38",

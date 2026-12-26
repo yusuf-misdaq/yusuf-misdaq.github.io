@@ -239,7 +239,10 @@
       "number": "36",
       "name": "Abu Ahmad as-Sughuri",
       "indent": 0,
-      "hidden": false
+      "hidden": false,
+      "images": [
+        "media/images/abu-ahmad-sughuri.webp"
+      ]
     },
     {
       "number": "37",

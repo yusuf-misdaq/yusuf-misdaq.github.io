@@ -116,7 +116,7 @@ class Lineage extends Component {
     return html`<div class="page">
       <${Header} here="lineage" />
       <main class="lg">
-        <img class="lg-orb" src="media/images/lineage-orb.webp" alt="" width="360" height="360" />
+        <h1 class="lg-title" aria-label="lineage"><span aria-hidden="true">line</span><img class="lg-orb" src="media/images/lineage-orb.webp" alt="" width="360" height="360" /><span aria-hidden="true">age</span></h1>
         <nav class="lg-tabs" role="tablist" aria-label="lineage">
           <button type="button" role="tab" aria-selected=${tab === 'mortal'} class=${tab === 'mortal' ? 'on' : ''} onClick=${() => this.go('mortal')}>mortal</button>
           <span aria-hidden="true">|</span>

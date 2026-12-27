@@ -13,7 +13,7 @@ const GROUPS = [
   { key: 'writing', label: 'writing', forms: ['novel', 'short story', 'poetry'], subs: [{ key: 'novel', label: 'novel' }, { key: 'short story', label: 'short-story' }, { key: 'poetry', label: 'poetry' }] },
   { key: 'visual art', label: 'visual art', short: 'visual', forms: ['painting', 'sculpture'], subs: [{ key: 'painting', label: 'painting' }, { key: 'sculpture', label: 'sculpture' }] },
   // aether: the fifth element, both space and scent (ākāśa; 'ätherische Öle'): spaces and perfumes / hydrosols
-  { key: 'aether', label: 'aether', forms: ['space', 'scent'], subs: [{ key: 'space', label: 'spaces' }, { key: 'scent', label: 'scents' }] },
+  { key: 'aether', label: 'æther', forms: ['space', 'scent'], subs: [{ key: 'space', label: 'spaces' }, { key: 'scent', label: 'scents' }] },
   { key: 'talk', label: 'talk', forms: ['talk'] }
 ];
 function inGroup(w, key) {

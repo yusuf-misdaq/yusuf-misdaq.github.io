@@ -31,7 +31,7 @@ blocks:
 - type: bandcamp
   title: When U See the Future, track 2
   code: https://bandcamp.com/EmbeddedPlayer/album=3785062523/size=small/bgcol=ffffff/linkcol=63b2cc/track=1896215816/transparent=true/
-- text: 'Hip-hop flowin'' thru my veins like haemoglobin,
+- text: 'Hip-hop flowin'' thru my veins like hæmoglobin,
 
     Afghan man in a land of xenophobin'''
   beside: false

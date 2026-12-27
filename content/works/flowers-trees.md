@@ -28,22 +28,14 @@ blocks:
   - text: Brighton-based beatnik rapper-producer Yoshi is of Afghan origin and makes opium-scented, idyllic hip-hop that hankers for a new Daisy Age. Flowers & Trees is naive, infantile even, but unabashedly so. The opening track features a series of children discussing ecology issues, samples from gardening programmes and similarly themed soundbytes. But its seguing of musical scenery and ecstatic bursts of citrus, electric energy make it feel like some sort of acid, childhood flashback. Similarly, tracks like "Dream" are saved from lazy, looping trip-hop tropery by their lateral sound leaps and abrupt left-turns. Rapped sentiments like, "Love is the answer to American wars," may make some blanche, but Yoshi's art, as well as his heart, is in the right place.
     by: The Wire
   type: voices
-- text: 'inside my mind i''m a still a baby of peace,
+- type: bandcamp
+  title: When U See the Future, track 2
+  code: https://bandcamp.com/EmbeddedPlayer/album=3785062523/size=small/bgcol=ffffff/linkcol=63b2cc/track=1896215816/transparent=true/
+- text: 'Hip-hop flowin'' thru my veins like haemoglobin,
 
-    walkin'' ''round with my blanket,
-
-    trynna to find a warm place to keep,
-
-    every moment where my soul ran free...
-
-
-    inside my mind i''m still down for the cause,
-
-    speakin'' honest with these bones that move inside my jaws,
-
-    i''m thinking ''love is the answer to american wars'''
+    Afghan man in a land of xenophobin'''
   beside: false
-  by: Dream, track 4
+  by: When U See the Future, track 2
   colour: lapis
   size: medium
   width: wide
@@ -142,6 +134,22 @@ blocks:
     by: Nadia
     where: New Jersey, USA
   type: voices
+- text: 'I got a secret plan to grow older in Granada,
+
+    Spain, where I grow into a white-haired father,
+
+    Readin'' socialist papers, sippin'' tea, never lager,
+
+    I''ll be sad if I have to read about the intifada,
+
+    But I stand by my brothers even if it gets harder,'
+  beside: false
+  by: When U See the Future, track 2
+  colour: lapis
+  size: medium
+  width: wide
+  tight: false
+  type: poster
 - items:
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/flowers-trees-2005

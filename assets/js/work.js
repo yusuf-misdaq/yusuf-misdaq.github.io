@@ -787,8 +787,10 @@ function Block({ b, i }) {
       </figure>`;
     case 'poster': {
       const photo = !!b.image;
+      // long quotes (over ~150 letters) at medium come down a touch so they sit in the box
+      const long = (b.size || 'large') === 'medium' && (b.text || '').replace(/\s+/g, ' ').length > 150 ? ' long' : '';
       return html`<div class=${width(b.width, 'wide') + tight}>
-        <div class=${'poster ' + (b.size || 'large') + ' c-' + (b.colour || 'lapis') + (photo ? ' photo' : '') + (b.colour === 'flash' && motifWanted() ? ' flashing' : '')} style=${photo ? '--pimg: url(' + JSON.stringify(b.image) + ')' : ''}>
+        <div class=${'poster ' + (b.size || 'large') + long + ' c-' + (b.colour || 'lapis') + (photo ? ' photo' : '') + (b.colour === 'flash' && motifWanted() ? ' flashing' : '')} style=${photo ? '--pimg: url(' + JSON.stringify(b.image) + ')' : ''}>
           ${!photo && ['lapis', 'lapispink'].includes(b.colour || 'lapis') ? html`<${Flecks} list=${cachedFlecks('poster' + i, 1)} />` : null}
           ${!photo && b.colour === 'mint' ? html`<${Flecks} list=${cachedFlecks('mint' + i, 2.6)} recolor="#E58FAE" />` : null}
           <p class="pt">${b.text}</p>

@@ -134,15 +134,25 @@ blocks:
     by: Nadia
     where: New Jersey, USA
   type: voices
-- text: 'I got a secret plan to grow older in Granada,
+- text: 'I got a secret plan to
 
-    Spain, where I grow into a white-haired father,
+    grow older in Granada,
 
-    Readin'' socialist papers, sippin'' tea, never lager,
+    Spain, where I grow into a
 
-    I''ll be sad if I have to read about the intifada,
+    white-haired father,
 
-    But I stand by my brothers even if it gets harder,'
+    Readin'' socialist papers,
+
+    sippin'' tea, never lager,
+
+    I''ll be sad if I have to read
+
+    about the intifada,
+
+    But I stand by my brothers
+
+    even if it gets harder,'
   beside: false
   by: When U See the Future, track 2
   colour: lapis

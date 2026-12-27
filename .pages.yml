@@ -410,6 +410,9 @@ content:
                 fields:
                   - { name: label, label: "Words, e.g. bandcamp", type: string }
                   - { name: url, label: Web address, type: string }
+              - { name: doc, label: "Document at the right (e.g. a press release PDF)", type: file, options: { input: media/docs, output: media/docs } }
+              - { name: docImage, label: Preview picture of the document, type: image }
+              - { name: docLabel, label: "Words for the document, e.g. original album press release", type: string }
           - name: divider
             label: Divider
             fields:

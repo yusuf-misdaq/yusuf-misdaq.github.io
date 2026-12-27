@@ -514,6 +514,12 @@ body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-but
 .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .links a{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:2px;background:var(--ink);color:var(--gold2);text-decoration:none;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.03em;text-transform:lowercase}
 .links a:hover{color:var(--ground)}
+.links-doc{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.ldoc{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.ldoc img{display:block;width:84px;height:auto;box-shadow:0 4px 14px rgba(20,25,50,.22);border:1px solid rgba(30,43,85,.15)}
+.ldoc span{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:-0.04em;text-transform:lowercase;text-align:center;white-space:nowrap;line-height:1.35}
+@media (min-width:761px){.links-doc{display:block}.ldoc{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+  .ldoc span{position:absolute;top:100%;right:0;margin-top:8px;text-align:right;opacity:0;transition:opacity .2s}.ldoc:hover span,.ldoc:focus-visible span{opacity:1}}
 
 /* pinned image beside scrolling text */
 .pinned{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}

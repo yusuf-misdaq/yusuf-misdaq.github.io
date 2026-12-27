@@ -21,13 +21,11 @@ a{color:#1E2B55}a:hover{color:#2E4A8C}
 .fdoors{display:flex;justify-content:center;align-items:flex-end;gap:clamp(34px,6vw,72px);margin:26px auto 0}
 .fdoor{all:unset;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fdoor img,.fd-card{display:block;transition:transform .25s ease,filter .25s ease}
-.fd-card{width:44px;aspect-ratio:5/7;box-sizing:border-box;border:3px solid #FBFAF7;border-radius:5px;background:#7a2a22 url(media/images/deck-back.jpg) center/cover;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-4deg)}
-.fd-card span{background:#FBFAF7;color:#16181D;font:600 5.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.35em;padding:2px 2px 2px 4px;border-radius:1px}
+.fd-card{width:44px;aspect-ratio:5/7;object-fit:cover;border-radius:3px;transition:none!important}
 .fd-book{width:74px;height:auto}
 .fd-orb{width:58px;height:58px}
 .fd-l{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:-0.05em;color:#E3C47E;text-transform:lowercase;white-space:nowrap;transition:opacity .2s}
-.fdoor:hover img,.fdoor:focus-visible img,.fdoor:hover .fd-card,.fdoor:focus-visible .fd-card{filter:drop-shadow(0 0 9px rgba(227,196,126,.6))}
-.fdoor:hover .fd-card,.fdoor:focus-visible .fd-card{transform:rotate(0)}
+.fdoor:hover img:not(.fd-card),.fdoor:focus-visible img:not(.fd-card){filter:drop-shadow(0 0 9px rgba(227,196,126,.6))}
 @media (hover:hover){.fd-l{opacity:0}.fdoor:hover .fd-l,.fdoor:focus-visible .fd-l{opacity:1}}
 
 /* the strip: fixed along the bottom on computers */

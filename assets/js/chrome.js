@@ -103,7 +103,7 @@ export function Footer() {
   return html`<footer class="foot lapis"><${Flecks} list=${cachedFlecks('foot', 1.6)} />
     <p class="above fcall">.you are here for a reason.</p>
     <nav class="above fdoors" aria-label="more">
-      <button type="button" class="fdoor" onClick=${() => deckSummon()}><span class="fd-card" aria-hidden="true"><span>DECK</span></span><span class="fd-l">eternal prompt</span></button>
+      <button type="button" class="fdoor" onClick=${() => deckSummon()}><img class="fd-card" src="media/images/deck-back.jpg" alt="" loading="lazy" /><span class="fd-l">eternal prompt</span></button>
       <a class="fdoor" href="guestbook.html"><img class="fd-book" src="media/images/guestbook-float.webp" alt="" width="360" height="292" loading="lazy" /><span class="fd-l">guestbook</span></a>
       <a class="fdoor" href="lineage.html"><img class="fd-orb" src="media/images/lineage-orb.webp" alt="" width="360" height="360" loading="lazy" /><span class="fd-l">lineage</span></a>
     </nav>

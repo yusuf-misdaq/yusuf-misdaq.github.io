@@ -18,6 +18,9 @@ blocks:
 - items:
   - label: listen on bandcamp
     url: https://ymisdaq.bandcamp.com/album/flowers-trees-2005
+  doc: media/docs/flowers-trees-press-release.pdf
+  docImage: media/images/flowers-trees-press-release.webp
+  docLabel: original album press release
   type: links
 - title: The Press
   style: press

@@ -846,8 +846,14 @@ function Block({ b, i }) {
       if (!b.file && !b.url) return null;
       if ((b.chapters && b.chapters.length) || b.transcript || b.cues) return html`<${Listen} b=${b} />`;
       return html`<div class=${'w-text' + tight}><div class="aud"><span>${b.title}</span><audio src=${b.file || b.url} controls preload="none"></audio></div></div>`;
-    case 'links':
-      return html`<nav class=${'w-wide links' + tight} aria-label="links">${(b.items || []).filter((l) => l && l.url).map((l) => html`<a href=${l.url} target=${/^https?:/.test(l.url) ? '_blank' : '_self'} rel="noopener">${l.label || l.url}</a>`)}</nav>`;
+    case 'links': {
+      const btns = (b.items || []).filter((l) => l && l.url).map((l) => html`<a href=${l.url} target=${/^https?:/.test(l.url) ? '_blank' : '_self'} rel="noopener">${l.label || l.url}</a>`);
+      // an optional document (e.g. the original press release): a small preview at the right edge on laptops, below the buttons on phones
+      if (!b.doc) return html`<nav class=${'w-wide links' + tight} aria-label="links">${btns}</nav>`;
+      const name = b.docLabel || 'original document';
+      return html`<div class=${'w-wide links-doc' + tight}><nav class="links" aria-label="links">${btns}</nav>
+        <a class="ldoc" href=${b.doc} target="_blank" rel="noopener" aria-label=${name}>${b.docImage ? html`<img src=${b.docImage} alt="" loading="lazy" />` : null}<span>${name}</span></a></div>`;
+    }
     case 'pinned':
       return html`<div class=${'w-wide pinned ' + (b.side === 'right' ? 'right' : 'left') + tight}>
         <figure class="pin" style="margin: 0">${b.image ? html`<img src=${b.image} alt=${b.alt || ''} loading="lazy" />` : null}<${Cap} text=${b.caption} /></figure>

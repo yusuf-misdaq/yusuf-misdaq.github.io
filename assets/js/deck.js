@@ -136,3 +136,11 @@ export function deckPage() {
   if (!force && (seen() || Math.random() >= CHANCE)) return;
   timer = setTimeout(appear, force ? 1200 : WAIT);
 }
+
+// the small card in the footer brings the deck out on purpose, whatever the odds: it appears and turns over at once
+export async function deckSummon() {
+  if (timer) { clearTimeout(timer); timer = null; }
+  if (el && facing) return;
+  if (!el) { await appear(); if (!el) return; await new Promise((r) => setTimeout(r, 450)); }
+  draw();
+}

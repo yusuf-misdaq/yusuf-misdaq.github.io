@@ -138,7 +138,10 @@
       "number": "20",
       "name": "Ubaydullah al-Ahrar",
       "indent": 0,
-      "hidden": false
+      "hidden": false,
+      "images": [
+        "media/images/ubaydullah-ahrar-samarkand.webp"
+      ]
     },
     {
       "number": "21",

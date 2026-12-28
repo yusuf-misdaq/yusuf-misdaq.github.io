@@ -110,7 +110,7 @@ blocks:
     url: https://soundcloud.com/nefisa-uk/superheroes-heart
     art: media/images/mix-superheros-heart.jpg
     date: december 7, 2020
-    line: “Deeper. Look deeper. Do you believe you are the chosen one? You will find a way. You have become strong and powerful. Do you believe? I can tell you what I believe. I believe you will bring balance. That you will face your demons and save the universe.”
+    line: “Deeper. Look deeper. Do you believe you are the chosen one? You will find another way. You have grown strong and powerful. Do you believe? I can tell you what I believe. I believe you will bring balance. That you will face your demons and save the universe.”
     credit: 'Image: collage by Yusuf Misdaq depicting the evil and good Superman from Superman III, an otherwise pretty terrible film I love. When you hear Prodigy on this mix, you should look at the evil Superman’s face.'
   - title: Autumn Rain Falling in my Mind [11.23.20]
     url: https://soundcloud.com/nefisa-uk/autumn-rain-in-my-mind

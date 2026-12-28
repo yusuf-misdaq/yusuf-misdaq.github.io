@@ -127,8 +127,12 @@ class Breath extends Component {
         <section class="br-top">
           <p class="br-kick">the secret count</p>
           <p class="br-h">you have taken about <b>${b.toLocaleString()}</b> breaths here.</p>
-          <p class="br-how">counted while this site is open on your screen, at the calm pace of a resting breath.</p>
-          <a class="br-cert" href="certificate.html">certificate</a>
+          <span class="br-certw">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="brpix" filterUnits="userSpaceOnUse" x="0" y="0" width="70" height="100"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="1" result="n"><animate attributeName="seed" values="1;5;9;3" dur="0.44s" calcMode="discrete" repeatCount="indefinite" /></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="b" /><feFlood x="3" y="3" width="1" height="1" flood-color="#000" /><feComposite width="7" height="7" /><feTile result="grid" /><feComposite in="b" in2="grid" operator="in" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1" /></feComponentTransfer><feMorphology operator="dilate" radius="3.5" /></filter></defs></svg>
+            <svg class="br-rays br-rays-l" viewBox="0 0 70 100" aria-hidden="true"><line class="br-ray" x1="60" y1="28" x2="18" y2="6" /><line class="br-ray" x1="58" y1="50" x2="8" y2="50" /><line class="br-ray" x1="60" y1="72" x2="18" y2="94" /></svg>
+            <a class="br-cert" href="certificate.html">certificate</a>
+            <svg class="br-rays br-rays-r" viewBox="0 0 70 100" aria-hidden="true"><line class="br-ray" x1="10" y1="28" x2="52" y2="6" /><line class="br-ray" x1="12" y1="50" x2="62" y2="50" /><line class="br-ray" x1="10" y1="72" x2="52" y2="94" /></svg>
+          </span>
         </section>
         <figure class="br-q">
           <p>“This entire spiritual path is about breath. If you keep your breath safe, you’d be successful. If you forget your breath, you fail.”</p>

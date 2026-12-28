@@ -138,6 +138,10 @@ class Breath extends Component {
           <p>“Chant in the Names of the Lord and you’ll be Free!”</p>
           <footer>— <span class="br-nm">George Harrison</span>, <i class="br-nm">Awaiting on You All</i></footer>
         </figure>
+        <figure class="br-q br-q2">
+          <p>“The only fame is the light that comes from God, and the joy you get to say His name.”</p>
+          <footer>— <span class="br-nm">Prince</span></footer>
+        </figure>
       </main>
     </div>`;
   }

@@ -493,12 +493,12 @@ class Crate extends Component {
     this.setState({ sel: i, peek: -1, playing: false, pos: 0, dur: 0, ready: false, fallback: false });
     try { history.replaceState(history.state, '', '#' + mixSlug(m.title)); } catch (e) {}
   }
-  // laptops: the first record plays straight away; once something has played, tapping another only lets you look at it
+  // laptops and phones: while a record is playing, tapping another only lets you look at it
   // (a see-through vinyl appears in its sleeve and its notes show, paused) while the first keeps playing.
   // tap it again, or press play, and it slides out and plays.
   tap(i) {
     const { sel, peek } = this.state;
-    if (this.touch || sel < 0 || !this.started) return this.pick(i, true);
+    if (sel < 0 || !this.started || !this.state.playing) return this.pick(i, true);
     if (i === sel) { if (peek >= 0) this.setState({ peek: -1 }); else this.toggle(); return; }
     if (i === peek) return this.pick(i, true);
     this.setState({ peek: i });

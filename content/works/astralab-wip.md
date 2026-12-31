@@ -23,6 +23,11 @@ blocks:
     title: we open
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: photo
+      image: media/images/astralab-lab-poetry-night.webp
+      size: medium
+      caption: 'L.A.B. Poetry Night was one of our first regular events that really got us on the map, and it really felt local. Pictured: Christian aka SoulStuff, who we did a lot more events with. I hosted this open mic (the name stood for love and beauty, my nod to destroyers) and featured local poets. We eventually had a poetry competition, with one lucky winner getting a hundred bucks. We never had enough time, but somehow every poet got in there.'
+      alt: A poet in a beanie speaking into a microphone to people seated on rugs, at night
     - kind: poster
       text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
       by: Lily @lilyeagla, change.org

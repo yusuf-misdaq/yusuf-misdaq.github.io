@@ -72,6 +72,8 @@ def tidy(path):
     before = os.path.getsize(path)
     raw = open(path, 'rb').read()
     im = Image.open(io.BytesIO(raw))
+    if getattr(im, 'is_animated', False):  # moving pictures (e.g. a looping hero) are left alone: re-saving would freeze them
+        return False
     # a file from the web can be another format in disguise (e.g. JPEG XL named .jpg) that most browsers can't show:
     # re-save it as what its name says
     disguised = (im.format or '').upper() != REAL[ext]

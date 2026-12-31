@@ -79,10 +79,20 @@ blocks:
       size: medium
       caption: Summer Solstice Gathering
       alt: A meditation circle at Astralab
+    - kind: photo
+      image: media/images/astralab-carom-club.webp
+      size: medium
+      caption: Carom Club with Manzil Coffee, summer 2025
+      alt: People playing carom on boards on the floor under pink light
     - kind: poster
       text: Astralab is a space where love greets you from all walks of life.
       by: Monica, change.org
       size: large
+    - kind: photo
+      image: media/images/astralab-samira-idroos.webp
+      size: medium
+      caption: 'Art gallery showcase: Samira Idroos, summer 2025'
+      alt: Samira Idroos smiling with a microphone beneath her painting of a ring of figures
     - kind: note
       text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
       by: Samera, change.org

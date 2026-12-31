@@ -44,6 +44,13 @@ blocks:
     title: placeholder title 2
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: photo
+      image: media/images/astralab-sukuun-lebanon-benefit.webp
+      size: medium
+      caption: 'Diaspora Peoples Marketplace: Sukuun, a Lebanon benefit concert. One of our first larger collabs, with genius and frequent collaborator Soha Yassine (mama of Diaspora Peoples Place and so many other wonderful diaspora community things in LA). Soha was one of Astralab’s biggest fans, and it was mutual. We were so honoured to have her back as many times as we did.'
+      link: https://diasporapeoplesplace.org/nochella
+      linkText: more on her great work
+      alt: 'Seen from above: a singer at a keyboard performing to people on the floor, under a projection reading Diaspora Peoples Place'
     - kind: note
       text: Astralab is a pillar in the community and a beacon for hope in times of confusion and conflict.
       by: Nyla, change.org

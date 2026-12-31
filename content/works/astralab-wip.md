@@ -39,11 +39,6 @@ blocks:
     title: placeholder title 2
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
-    - kind: flyer
-      image: media/images/astralab-flyer-timeless-realm.webp
-      size: medium
-      caption: Timeless Realm was Astralab’s regular Sufi dhikr and sohbat series, given with the permission and blessing of Shaykh Nurjan Mirahmadi. We were so blessed to be able to open the doors of an authentic and living Sufi tradition to LA. These events magnetised some of the most wonderful people, seekers after all…
-      alt: 'Flyer: Astralab presents Timeless Realm ۲ (two)'
     - kind: note
       text: Astralab is a pillar in the community and a beacon for hope in times of confusion and conflict.
       by: Nyla, change.org
@@ -61,6 +56,11 @@ blocks:
       size: medium
       alt: 'Flyer: Blue Lotus, 7/10, Astralab'
       caption: Blue Lotus ceremony with Reena Saasi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Reena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab
+    - kind: flyer
+      image: media/images/astralab-flyer-timeless-realm.webp
+      size: medium
+      caption: Timeless Realm was Astralab’s regular Sufi dhikr and sohbat series, given with the permission and blessing of Shaykh Nurjan Mirahmadi. We were so blessed to be able to open the doors of an authentic and living Sufi tradition to LA. These events magnetised some of the most wonderful people, seekers after all…
+      alt: 'Flyer: Astralab presents Timeless Realm ۲ (two)'
     - kind: poster
       text: 2,261 people signed the petition to keep Astralab open
       by: the petition on change.org

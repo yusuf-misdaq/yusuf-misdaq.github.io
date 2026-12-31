@@ -341,7 +341,7 @@ content:
                       - name: kind
                         label: Kind
                         type: select
-                        options: { values: [note, poster, photo, clip] }
+                        options: { values: [note, poster, photo, clip, flyer] }
                       - name: size
                         label: Size
                         type: select

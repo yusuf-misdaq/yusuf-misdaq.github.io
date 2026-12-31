@@ -19,8 +19,8 @@ blocks:
   alt: Yusuf Misdaq at the marble counter at Astralab
 - type: timeline
   entries:
-  - when: mon 20xx
-    title: placeholder title 1
+  - when: fall 2024
+    title: we open
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
     - kind: poster
@@ -31,16 +31,11 @@ blocks:
     - kind: photo
       image: media/images/astralab-sunset-arch.webp
       size: large
-    - kind: photo
-      image: media/images/astralab-summer-solstice.webp
-      size: medium
-      caption: Summer Solstice Gathering
-      alt: A meditation circle at Astralab
     - kind: poster
       text: Astralab made me feel more welcome in one night than my family of origin has made me feel in an entire lifetime.
       by: david, change.org
       size: medium
-  - when: mon 20xx
+  - when: winter 2024
     title: placeholder title 2
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
@@ -52,7 +47,7 @@ blocks:
       text: The owners, Yusuf and Christina, are some of the kindest and most wholesome people I’ve ever met.
       by: Thasneem Syed, Google review
       size: medium
-  - when: mon 20xx
+  - when: spring 2025
     title: placeholder title 3
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
@@ -70,10 +65,15 @@ blocks:
       image: media/images/astralab-cafe-menu.webp
       size: small
       alt: 'Yusuf holding the Astralab café menu: Afghan Latté, Crystal Chai, Botanic Sharbat'
-  - when: mon 20xx
+  - when: summer 2025
     title: placeholder title 4
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: photo
+      image: media/images/astralab-summer-solstice.webp
+      size: medium
+      caption: Summer Solstice Gathering
+      alt: A meditation circle at Astralab
     - kind: poster
       text: Astralab is a space where love greets you from all walks of life.
       by: Monica, change.org
@@ -82,7 +82,14 @@ blocks:
       text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
       by: Samera, change.org
       size: medium
-  - when: mon 20xx
+    - kind: clip
+      file: media/video/astralab-arch-window.mp4
+      size: medium
+    - kind: poster
+      text: There is no material equivalent for the cultural value Astralab has cultivated.
+      by: Shireen, change.org
+      size: large
+  - when: fall 2025
     title: placeholder title 5
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
@@ -99,7 +106,15 @@ blocks:
       text: Astralab is a cultural oasis, hosting events that foster connection, dialogue, and a shared love of the Middle East.
       by: Daniela, Google review
       size: medium
-  - when: mon 20xx
+    - kind: photo
+      image: media/images/astralab-gong.webp
+      size: small
+      alt: The gong lit in sunset pink under the projected astralab sign
+    - kind: poster
+      text: Astralab is a dream realized… listen to each other’s stories, and affirm each other’s humanity.
+      by: Imaan, change.org
+      size: medium
+  - when: winter 2025
     title: placeholder title 6
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
@@ -111,10 +126,6 @@ blocks:
       text: Astralab is bigger than the building it’s in because it’s a force, an energy, a light and wherever they go the community will follow.
       by: Riri, Google review
       size: small
-  - when: mon 20xx
-    title: placeholder title 7
-    text: 'A line or two about what happened here: who came, what was made, what it meant.'
-    cards:
     - kind: photo
       image: media/images/astralab-talk.webp
       size: medium
@@ -127,33 +138,19 @@ blocks:
       text: Christina and Yusuf walk with so much compassion and humility… They are actively weaving the prayers and embodying the change for the future we all wish to see.
       by: Shadi, change.org
       size: medium
-  - when: mon 20xx
-    title: placeholder title 8
-    text: 'A line or two about what happened here: who came, what was made, what it meant.'
-    cards:
-    - kind: photo
-      image: media/images/astralab-gong.webp
-      size: small
-      alt: The gong lit in sunset pink under the projected astralab sign
-    - kind: poster
-      text: Astralab is a dream realized… listen to each other’s stories, and affirm each other’s humanity.
-      by: Imaan, change.org
-      size: medium
-  - when: mon 20xx
-    title: placeholder title 9
-    text: 'A line or two about what happened here: who came, what was made, what it meant.'
-    cards:
-    - kind: clip
-      file: media/video/astralab-arch-window.mp4
-      size: medium
-    - kind: poster
-      text: There is no material equivalent for the cultural value Astralab has cultivated.
-      by: Shireen, change.org
-      size: large
-  - when: apr 2026
+  - when: spring 2026
     title: the notice to vacate
     text: Astralab receives a 60-day notice to vacate its building. The LA Local reports.
     cards:
+    - kind: flyer
+      image: media/images/astralab-flyer-heart-of-mysticism.webp
+      size: medium
+      alt: 'Flyer: The Heart of Mysticism: Sufism, Resistance & Afghanistan, Thursday April 16th, Astralab'
+    - kind: photo
+      image: media/images/astralab-palestine-36-premiere.webp
+      size: medium
+      caption: Palestine 36 film premiere, March 2026
+      alt: Yusuf at a period desk with a rotary phone, typewriter, globe and fez
     - kind: poster
       text: This LA third space is a haven for SWANA diaspora. But the landlord wants them out.
       by: Hanna Kang, The LA Local · April 10, 2026

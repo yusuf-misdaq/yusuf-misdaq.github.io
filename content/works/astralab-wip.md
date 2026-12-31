@@ -118,6 +118,15 @@ blocks:
     title: placeholder title 6
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: flyer
+      image: media/images/astralab-flyer-a-long-silence.webp
+      size: medium
+      alt: 'Flyer: Astralab presents A Long Silence. You have permission to disappear. Silent book club, January 2026'
+    - kind: photo
+      image: media/images/astralab-laila-courtyard.webp
+      size: medium
+      caption: Laila taking a break outside during an event, January 2026
+      alt: A woman in a white headscarf writing in a notebook in the courtyard under palm leaves
     - kind: poster
       text: Astralab dissolved the red lines of Los Angeles.
       by: Shireen, change.org

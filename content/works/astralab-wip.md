@@ -51,6 +51,10 @@ blocks:
     title: placeholder title 3
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: flyer
+      image: media/images/astralab-flyer-blue-lotus.webp
+      size: medium
+      alt: 'Flyer: Blue Lotus, 7/10, Astralab'
     - kind: poster
       text: 2,261 people signed the petition to keep Astralab open
       by: the petition on change.org
@@ -93,6 +97,11 @@ blocks:
       size: medium
       caption: 'Art gallery showcase: Samira Idroos, summer 2025'
       alt: Samira Idroos smiling with a microphone beneath her painting of a ring of figures
+    - kind: photo
+      image: media/images/astralab-samira-pilgrims-in-mecca.webp
+      size: medium
+      caption: Samira’s largest painting, Pilgrims in Mecca, painted in the emotional aftermath of the Palestinian genocide, dominated our largest wall for a few months
+      alt: A large black, grey and white painting of a crowd of pilgrims hanging on a white wall above a wooden bench
     - kind: note
       text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
       by: Samera, change.org

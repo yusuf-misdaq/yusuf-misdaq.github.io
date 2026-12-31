@@ -243,7 +243,17 @@ const one = ([b, i]) => b.anchor ? html`<div class="anchor" id=${b.anchor}><${Bl
 // once it is on the page and has something to show, and again on the visitor's first touch, scroll or key
 // (iPhones in Low Power Mode allow it then)
 const QUIET = new Set();
-const tryPlay = (el) => { if (el && el.isConnected && el.paused) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } };
+// if the browser refuses to autoplay at all (Safari's low power mode, or autoplay turned off for the site), a muted
+// video would sit there with a play button: swap it for its still picture instead, so there's never a button to press
+const stillFor = (el) => {
+  if (!el.poster || !el.isConnected || el._still) return;
+  el._still = true;
+  const img = document.createElement('img');
+  img.src = el.poster; img.alt = ''; img.className = el.className; img.setAttribute('aria-hidden', 'true');
+  const st = el.getAttribute('style'); if (st) img.setAttribute('style', st);
+  QUIET.delete(el); el.replaceWith(img);
+};
+const tryPlay = (el) => { if (el && el.isConnected && el.paused) { const p = el.play(); if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') stillFor(el); }); } };
 const wake = () => QUIET.forEach((el) => { if (!el.isConnected) QUIET.delete(el); else tryPlay(el); });
 ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach((ev) => window.addEventListener(ev, wake, { passive: true }));
 const quietPlay = (el) => {

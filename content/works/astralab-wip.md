@@ -13,16 +13,17 @@ blocks:
 - type: image
   image: media/images/astralab-courtyard-above.webp
   size: wide
-- type: image
-  image: media/images/astralab-yusuf-counter.webp
-  larger: true
-  alt: Yusuf Misdaq at the marble counter at Astralab
 - type: timeline
   entries:
   - when: fall 2024
     title: we open
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: photo
+      image: media/images/astralab-yusuf-counter.webp
+      size: medium
+      caption: 'Setting up the bar. We initially called it a Poetry Bar: people paid not for coffee but for poems, and the coffee was free. A creative workaround to get people in the mindset of valuing poetry more than they value lattes. I designed and made the bar with my own hands, aside from the kind Chinese gentlemen who initially set it down. Wooden slats and downward mood lighting made an elegant area, measured large on purpose to match the huge footprint I had to work with.'
+      alt: Yusuf Misdaq at the marble counter at Astralab
     - kind: photo
       image: media/images/astralab-lab-poetry-night.webp
       size: medium

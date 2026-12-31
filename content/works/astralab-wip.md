@@ -119,6 +119,11 @@ blocks:
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
     - kind: flyer
+      image: media/images/astralab-flyer-in-the-shade-of-the-tree.webp
+      size: medium
+      caption: Soof’s Music Nights at Astralab were a staple (December 2025)
+      alt: 'Flyer: In the Shade of the Tree, hosted by Soof, featuring Rižik and Saadi, raising funds for Gaza and Sudan, Astralab LA, Sunday December 7'
+    - kind: flyer
       image: media/images/astralab-flyer-a-long-silence.webp
       size: medium
       alt: 'Flyer: Astralab presents A Long Silence. You have permission to disappear. Silent book club, January 2026'

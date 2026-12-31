@@ -10,7 +10,7 @@ hidden: true
 blocks:
 - type: text
   dropcap: true
-  body: <p>The Astralab moment was a special one. Building on from the physical BEYDAR space I had conjured in downtown LA, this project (which I co-founded with christina wilson) was larger in scope and intention, and made a huge impact. During its relatively short run, Astralab was the biggest event space in Los Angeles, attended by thousands, hosting hundreds of events and becoming an exemplar business that kept its integrity, stood up and spoke out against war at a time when most of the diaspora-owned businesses in LA were too fearful to (a decision which ended up being costly). While creative differences (to put it kindly) forced me to prematurely leave my role, its almost two-year run in Koreatown lives on in legend… Below are some of the key moments that I’ve chosen to highlight.</p>
+  body: '<p>The Astralab moment was a special one. This was the biggest thing I had ever made, physically, and I think in terms of sheer numbers of people who came. Building upon the physical BEYDAR space I had conjured in DTLA’s Arts District the year before, Astralab (which I co-founded with christina wilson) was larger in both scope and intention, and, as you’ll see below, actual physical space. During its relatively short run, Astralab was one of the hottest event spaces in Los Angeles. It was attended by thousands, hosted hundreds of events, became an exemplar business that kept its integrity, stood up and spoke out against war at a time when most of the diaspora-owned businesses in LA were too fearful to do so (a decision which ended up being costly for Astralab), and likewise stood against infighting and cancel culture whenever they threatened to derail the cause. While persistent creative differences forced me to leave in the fall of 2026, Astralab’s almost two-year run in Koreatown remains one of my proudest accomplishments, and, as I’m reminded on occasional grocery runs when someone who used to attend smiles and says hello: it lives on in legend… Below are some of my favourite moments, highlights and memories of what I was blessed to steward.</p>'
 - type: image
   image: media/images/astralab-courtyard-above.webp
   size: wide
@@ -48,7 +48,7 @@ blocks:
       image: media/images/astralab-sukuun-lebanon-benefit.webp
       size: large
       caption: 'Diaspora Peoples Marketplace: Sukuun, a Lebanon benefit concert. One of our first larger collabs, with genius and frequent collaborator Soha Yassine (mama of Diaspora Peoples Place and so many other wonderful diaspora community things in LA). Soha was one of Astralab’s biggest fans, and it was mutual. We were so honoured to have her back as many times as we did.'
-      link: https://diasporapeoplesplace.org/nochella
+      link: https://diasporapeoplesplace.org
       alt: 'Seen from above: a singer at a keyboard performing to people on the floor, under a projection reading Diaspora Peoples Place'
       pull: true
     - kind: note

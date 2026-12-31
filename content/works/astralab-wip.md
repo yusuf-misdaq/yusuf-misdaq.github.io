@@ -55,7 +55,7 @@ blocks:
       image: media/images/astralab-flyer-blue-lotus.webp
       size: medium
       alt: 'Flyer: Blue Lotus, 7/10, Astralab'
-      caption: Blue Lotus ceremony with Reena Saasi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Reena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab
+      caption: Blue Lotus ceremony with Rena Saasi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Rena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab. Check out Rena’s amazing work between Cairo and Los Angeles, sukuunholistics.com
     - kind: flyer
       image: media/images/astralab-flyer-timeless-realm.webp
       size: medium
@@ -162,6 +162,11 @@ blocks:
       image: media/images/astralab-flyer-a-long-silence.webp
       size: medium
       alt: 'Flyer: Astralab presents A Long Silence. You have permission to disappear. Silent book club, January 2026'
+    - kind: photo
+      image: media/images/astralab-laila-sahar.webp
+      size: medium
+      caption: One of our most frequent collaborators, Laila Sahar, put on beautiful events at Astralab. Much like my own, they were often intimate, and this created a space for some of the deepest connections and, I think, the longest-lasting impressions. Follow her work and ongoing adventures at lailasahar.com
+      alt: Laila Sahar in a patterned shawl, leaning by a window in golden light
     - kind: photo
       image: media/images/astralab-laila-courtyard.webp
       size: medium

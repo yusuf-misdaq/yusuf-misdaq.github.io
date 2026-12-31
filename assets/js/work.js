@@ -654,11 +654,17 @@ function TlCard({ c, seed }) {
   const size = ' tc-' + (c.size || 'medium');
   const st = `--rot:${rot}deg;--nx:${nudge}%`;
   const by = c.by ? html`<p class="tc-by">— ${c.byLink ? html`<a href=${c.byLink} target="_blank" rel="noopener">${c.by}</a>` : c.by}</p>` : null;
-  if (c.kind === 'photo' && c.image) return html`<figure class=${'tcard tc-photo' + size} style=${st}>
-      <button type="button" class="zoom-btn" aria-label=${'see full size' + (c.caption ? ': ' + c.caption : '')} onClick=${() => openZoom(c.image, c.caption, c.alt)}><img src=${c.image} alt=${c.alt || ''} loading="lazy" /></button>
-      ${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}
-      ${c.link ? html`<a class="tc-link" href=${c.link} target="_blank" rel="noopener">${c.linkText || 'see more'}</a>` : null}
+  if (c.kind === 'photo' && c.image) {
+    // a series: the first picture big, the rest in a row beneath it; each opens full size
+    const more = (c.images || []).filter(Boolean);
+    const cap = c.caption ? (c.pull ? html`<blockquote class="tc-pull">${c.caption}</blockquote>` : html`<figcaption>${c.caption}</figcaption>`) : null;
+    return html`<figure class=${'tcard tc-photo' + size + (c.pull ? ' has-pull' : '')} style=${st}>
+      <button type="button" class="zoom-btn" aria-label=${'see full size' + (c.caption && !c.pull ? ': ' + c.caption : '')} onClick=${() => openZoom(c.image, c.pull ? '' : c.caption, c.alt)}><img src=${c.image} alt=${c.alt || ''} loading="lazy" /></button>
+      ${more.length ? html`<div class="tc-series">${more.map((m) => html`<button type="button" class="zoom-btn" aria-label="see full size" onClick=${() => openZoom(m, '', '')}><img src=${m} alt="" loading="lazy" /></button>`)}</div>` : null}
+      ${cap}
+      ${c.link ? html`<p class="tc-url">${c.linkText ? c.linkText + ': ' : ''}${c.link.replace(/^https?:\/\/(www\.)?/, '')}</p>` : null}
     </figure>`;
+  }
   // a flyer: just the printed thing, no polaroid frame
   if (c.kind === 'flyer' && c.image) return html`<figure class=${'tcard tc-flyer' + size} style=${st}>
       <button type="button" class="zoom-btn" aria-label=${'see full size' + (c.caption ? ': ' + c.caption : '')} onClick=${() => openZoom(c.image, c.caption, c.alt)}><img src=${c.image} alt=${c.alt || ''} loading="lazy" /></button>
@@ -666,7 +672,7 @@ function TlCard({ c, seed }) {
     </figure>`;
   if (c.kind === 'clip' && c.file) return html`<figure class=${'tcard tc-photo' + size} style=${st}><video ref=${quietPlay} src=${c.file} autoplay muted loop playsinline preload="metadata"></video>${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}</figure>`;
   if (c.kind === 'poster') return html`<figure class=${'tcard tc-poster' + size} style=${st}><p>${c.text}</p>${by}${c.link ? html`<a class="tc-link" href=${c.link} target="_blank" rel="noopener">${c.linkText || 'see more'}</a>` : null}</figure>`;
-  return html`<figure class=${'tcard tc-note' + size} style=${st + ';--paper:' + POSTIT[Math.floor(r() * POSTIT.length)]}><p>${c.text}</p>${by}</figure>`;
+  return html`<figure class=${'tcard tc-note' + size + (c.loud ? ' tc-loud' : '')} style=${st + ';--paper:' + POSTIT[Math.floor(r() * POSTIT.length)]}><p>${c.text}</p>${by}</figure>`;
 }
 class Timeline extends Component {
   componentDidMount() {
@@ -712,13 +718,14 @@ class Timeline extends Component {
         ${entries.map((e, n) => {
           const left = n % 2 === 0;
           const cards = (e.cards || []).filter(Boolean);
-          return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r')}>
+          return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r') + (e.spread ? ' tl-spread' : '')}>
             <div class="tl-head">
               ${e.when ? html`<p class="tl-when">${e.when}</p>` : null}
               ${e.title ? html`<h3 class="tl-title">${e.title}</h3>` : null}
               ${e.text ? html`<p class="tl-text">${e.text}</p>` : null}
+              ${e.spread && cards.length > 1 ? html`<div class="tl-cards tl-cards-b">${cards.map((c, k) => k % 2 ? html`<${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} />` : null)}</div>` : null}
             </div>
-            ${cards.length ? html`<div class="tl-cards">${cards.map((c, k) => html`<${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} />`)}</div>` : null}
+            ${cards.length ? html`<div class="tl-cards">${cards.map((c, k) => (e.spread && k % 2 && cards.length > 1) ? html`<div class="tl-alt"><${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} /></div>` : html`<${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} />`)}</div>` : null}
           </li>`;
         })}
       </ol>

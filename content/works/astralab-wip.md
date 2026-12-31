@@ -32,30 +32,29 @@ blocks:
     - kind: poster
       text: From the moment I entered it felt like a place full of love, calm, and peace — truly and completely.
       by: Lily @lilyeagla, change.org
-      size: medium
-      byLink: https://www.instagram.com/lilyeagla/
-    - kind: photo
-      image: media/images/astralab-sunset-arch.webp
       size: large
+      byLink: https://www.instagram.com/lilyeagla/
     - kind: poster
       text: Astralab made me feel more welcome in one night than my family of origin has made me feel in an entire lifetime.
       by: david, change.org
       size: medium
+    spread: true
   - when: winter 2024
     title: placeholder title 2
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
     - kind: photo
       image: media/images/astralab-sukuun-lebanon-benefit.webp
-      size: medium
+      size: large
       caption: 'Diaspora Peoples Marketplace: Sukuun, a Lebanon benefit concert. One of our first larger collabs, with genius and frequent collaborator Soha Yassine (mama of Diaspora Peoples Place and so many other wonderful diaspora community things in LA). Soha was one of Astralab’s biggest fans, and it was mutual. We were so honoured to have her back as many times as we did.'
       link: https://diasporapeoplesplace.org/nochella
-      linkText: more on her great work
       alt: 'Seen from above: a singer at a keyboard performing to people on the floor, under a projection reading Diaspora Peoples Place'
+      pull: true
     - kind: note
       text: Astralab is a pillar in the community and a beacon for hope in times of confusion and conflict.
       by: Nyla, change.org
-      size: small
+      size: large
+      loud: true
     - kind: note
       text: The owners, Yusuf and Christina, are some of the kindest and most wholesome people I’ve ever met.
       by: Thasneem Syed, Google review
@@ -74,6 +73,9 @@ blocks:
       size: medium
       caption: Timeless Realm was Astralab’s regular Sufi dhikr and sohbat series, given with the permission and blessing of Shaykh Nurjan Mirahmadi. We were so blessed to be able to open the doors of an authentic and living Sufi tradition to LA. These events magnetised some of the most wonderful people, seekers after all…
       alt: 'Flyer: Astralab presents Timeless Realm ۲ (two)'
+    - kind: photo
+      image: media/images/astralab-sunset-arch.webp
+      size: large
     - kind: poster
       text: 2,261 people signed the petition to keep Astralab open
       by: the petition on change.org

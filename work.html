@@ -618,6 +618,19 @@ body:has(.pg-noir),body:has(.pg-noir) #shell{background:#0E0E0E}body:has(.pg-but
 .tc-flyer{box-shadow:none}.tc-flyer button img{box-shadow:0 14px 26px -10px rgba(0,0,0,.55)}
 .tc-flyer figcaption{margin:10px 2px 0;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-style:italic;font-size:13px;line-height:1.35;color:rgba(244,235,214,.86)}
 .tc-photo figcaption{margin:8px 2px 0;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-style:italic;font-size:12px;line-height:1.3}
+.tcard{text-align:left}
+.tc-series{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.tc-series img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tc-pull{margin:14px 4px 2px;padding:2px 0 2px 14px;border-left:3px solid #D6B25E;font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-style:italic;font-size:15.5px;line-height:1.5;color:#1E2B55}
+.tc-large .tc-pull{font-size:17px}
+.tc-url{margin:10px 4px 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:-0.04em;color:#1E2B55;opacity:.8;word-break:break-all}
+.tc-loud p{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-style:normal;font-weight:900;font-size:26px;line-height:.98;letter-spacing:-0.05em;text-transform:lowercase}
+.tc-large.tc-loud p{font-size:36px}
+.tl-cards-b{margin-top:44px;padding:0}
+.tl-l .tl-cards-b{align-items:flex-end}.tl-r .tl-cards-b{align-items:flex-start}
+@media (min-width:761px){.tl-alt{display:none}}
+@media (max-width:760px){.tl-cards-b{display:none}.tl-alt{display:contents}}
+.tcard p.tc-by{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;font-weight:400;font-style:normal;line-height:1.3;letter-spacing:-0.05em}
 /* phones: the line runs down the left, everything to its right; lighter (fewer specks, one leaf a vine, no nudging) */
 @media (max-width:760px){
   .tline{padding:44px 16px 60px}

@@ -333,6 +333,7 @@ content:
                   - { name: when, label: "When, e.g. dec 2023", type: string }
                   - { name: title, label: Title, type: string }
                   - { name: text, label: A line or two (optional), type: text }
+                  - { name: spread, label: "Spread the cards on both sides of the vine", type: boolean }
                   - name: cards
                     label: Cards and post-its beside this moment
                     type: object
@@ -351,7 +352,10 @@ content:
                       - { name: byLink, label: Link for the name (optional), type: string }
                       - { name: image, label: Photo or flyer (photo), type: image, options: { path: media/images } }
                       - { name: file, label: "Video file (clip)", type: file, options: { path: media/video, extensions: [mp4, webm] } }
-                      - { name: caption, label: Caption (photo or clip), type: string }
+                      - { name: images, label: "More photos, for a series (photo)", type: image, list: true, options: { path: media/images } }
+                      - { name: caption, label: Caption (photo or clip), type: text }
+                      - { name: pull, label: "Caption as a pull quote (photo)", type: boolean }
+                      - { name: loud, label: "Big bold words, like a poster (note)", type: boolean }
                       - { name: link, label: Link (optional), type: string }
                       - { name: linkText, label: Link words (optional), type: string }
           - name: clip

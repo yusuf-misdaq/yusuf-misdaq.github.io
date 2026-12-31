@@ -69,6 +69,11 @@ blocks:
     title: placeholder title 4
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: flyer
+      image: media/images/astralab-flyer-sangat.webp
+      size: medium
+      caption: Rubab concert (August 2025)
+      alt: 'Flyer: Sangat album release tour featuring Qais Essar and Sonny Singh at Astralab'
     - kind: photo
       image: media/images/astralab-summer-solstice.webp
       size: medium
@@ -93,6 +98,11 @@ blocks:
     title: placeholder title 5
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: flyer
+      image: media/images/astralab-flyer-you-need-more-vintage.webp
+      size: medium
+      caption: Vintage clothes for sale (fall 2025)
+      alt: 'Flyer: Astralab presents You Need More Vintage, a MENA-curated closet sale, October 26'
     - kind: poster
       text: A beautiful space where the most exciting events in LA are happening!
       by: Ramiz, Google review

@@ -82,7 +82,7 @@ blocks:
     - kind: photo
       image: media/images/astralab-sukuun-lebanon-benefit.webp
       size: large
-      caption: 'Diaspora Peoples Marketplace: Sukuun, a Lebanon benefit concert. One of our first larger collabs, with genius and frequent collaborator Soha Yassine (mama of Diaspora Peoples Place and so many other wonderful diaspora community things in LA). Soha was one of Astralab’s biggest fans, and it was mutual. We were so honoured to have her back as many times as we did.'
+      caption: 'Diaspora Peoples Marketplace: Sumuud, a Lebanon benefit concert. One of our first larger collabs, with genius and frequent collaborator Soha Yassine (mama of Diaspora Peoples Place and so many other wonderful diaspora community things in LA). Soha was one of Astralab’s biggest fans, and it was mutual. We were so honoured to have her back as many times as we did.'
       link: https://diasporapeoplesplace.org
       alt: 'Seen from above: a singer at a keyboard performing to people on the floor, under a projection reading Diaspora Peoples Place'
       pull: true

@@ -57,6 +57,11 @@ blocks:
       size: medium
       caption: In full visionary mode, here I am planning and strategizing some of the most insane and impractical and uncompromising ideas to keep Astralab both solvent and powerful.
       alt: Yusuf mid-sentence with arms flung wide, in front of big handwritten planning sheets taped to the wall
+    - kind: photo
+      image: media/images/astralab-setup-done.webp
+      size: large
+      caption: Done. But the space literally never stopped changing/evolving. Living things rarely do.
+      alt: The finished space at night, with a glowing blue bar, a long white table and chairs, and pink light on the high walls
   - when: fall 2024
     title: we open
     text: 'A line or two about what happened here: who came, what was made, what it meant.'

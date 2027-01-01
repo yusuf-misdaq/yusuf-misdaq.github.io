@@ -142,23 +142,31 @@ blocks:
             beside: false
             loud: false
       - when: fall 2024
-        title: we open
+        title: Doors Open
         text: >-
-          A line or two about what happened here: who came, what was made, what
-          it meant.
+          Doors opened for our first ever event, a Mehragan celebration that was
+          ideated by Astralab's co-founder. For this period, we didn't have a
+          name, we were just a space whose doors were open. Friends came,
+          friends of friends. We offered what we had, in my case, the warm
+          welcome and hospitality, and the Masala Chai that my older brother
+          Omar agreed to give me on one condition: I never told anyone his
+          recipe. Countless people asked me, but I never gave it up. 
         cards:
           - kind: photo
             size: medium
             image: media/images/astralab-lab-poetry-night.webp
             caption: >-
-              L.A.B. Poetry Night was one of our first regular events that
-              really got us on the map, and it really felt local. Pictured:
-              Christian aka SoulStuff, who we did a lot more events with. I
-              hosted this open mic (the name stood for love and beauty, my nod
-              to Dostoyevsky / double-entendre on Astralab) and featured local
-              poets. We eventually had a poetry competition, with one lucky
-              winner getting a hundred bucks. We never had enough time, but
-              somehow every poet got in there.
+              L.A.B. Poetry Night was one of our first regular/recurring events
+              that really got us on the map. The people who came through were
+              mostly local to that part of LA or not too far beyond. Pictured:
+              Christian aka SoulStuff performing for the crowd. We did a lot
+              more events with Christian, he's a star. I would host this open
+              mic (the name L.A.B. stood for love and beauty, my nod to
+              Dostoyevsky + a double-entendre on AstraLAB). We eventually had a
+              poetry competition, with one lucky winner getting a hundred bucks.
+              We never had enough time, but somehow every poet got in there. I
+              was good at naming things, and eventually I came up with the name
+              "Astralab"... 
             pull: false
             beside: false
             loud: false

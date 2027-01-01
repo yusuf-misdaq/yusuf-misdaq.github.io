@@ -103,6 +103,12 @@ blocks:
       size: medium
       caption: Introducing Rena @ Blue Lotus
       beside: true
+    - kind: photo
+      image: media/images/astralab-blue-lotus-rena.webp
+      size: medium
+      caption: With Rena @ Blue Lotus
+      beside: true
+      alt: Yusuf and Rena Sassi smiling together under pink light at Astralab
   - when: summer 2025
     title: placeholder title 4
     text: 'A line or two about what happened here: who came, what was made, what it meant.'

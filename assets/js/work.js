@@ -721,7 +721,7 @@ class Timeline extends Component {
           const cards = (e.cards || []).filter(Boolean);
           // a card marked "beside" sits next to the one before it, as a pair
           const units = [];
-          cards.forEach((c, k) => { const u = { c, k }; if (c.beside && units.length && units[units.length - 1].length === 1) units[units.length - 1].push(u); else units.push([u]); });
+          cards.forEach((c, k) => { const u = { c, k }; if (c.beside && units.length && units[units.length - 1].length < 3) units[units.length - 1].push(u); else units.push([u]); });
           const unit = (u) => u.length === 1 ? html`<${TlCard} c=${u[0].c} seed=${n * 97 + u[0].k * 13 + 3} />` : html`<div class="tc-pair">${u.map((x) => html`<${TlCard} c=${x.c} seed=${n * 97 + x.k * 13 + 3} />`)}</div>`;
           // laptops: cards spread over both sides of the vine, taking turns, unless a card is pinned to a side;
           // phones keep the real order in one column

@@ -21,6 +21,17 @@ blocks:
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
     - kind: photo
+      image: media/images/astralab-day-0.webp
+      size: medium
+      caption: Day 0 (before the floor)
+      alt: Someone in silhouette at the blinds of the tall arched window, a palm tree outside and old tile underfoot
+    - kind: photo
+      image: media/images/astralab-day-1.webp
+      size: medium
+      beside: true
+      caption: Day 1 (wooden floor)
+      alt: The empty white room with its new wooden floor, mezzanine and a tall red ladder
+    - kind: photo
       image: media/images/astralab-yusuf-counter.webp
       size: medium
       caption: 'Setting up the bar. We initially called it a Poetry Bar: people paid not for coffee but for poems, and the coffee was free. A creative workaround to get people in the mindset of valuing poetry more than they value lattes. I designed and made the bar with my own hands, aside from the kind Chinese gentlemen who initially set it down. Wooden slats and downward mood lighting made an elegant area, measured large on purpose to match the huge footprint I had to work with.'

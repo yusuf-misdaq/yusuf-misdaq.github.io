@@ -591,6 +591,20 @@ blocks:
           Astralab receives a 60-day notice to vacate its building. The LA Local
           reports.
         cards:
+          - kind: photo
+            size: medium
+            image: media/images/astralab-amanda-jawad.webp
+            caption: >-
+              Amanda Jawad (@amandamariamj) doing what she does best — also in the
+              photo you’ll see Yaman aka Ana fairy flow — two of the many friends I
+              made in Beydar period before Astralab who ended up playing really
+              important roles in the collective / community. The mutual support and
+              love people like this showed literally never ceased to amaze me.
+            alt: Amanda Jawad cross-legged with a microphone, eyes closed, behind a bowl of candles and flowers as people sit and lie around her
+            pull: false
+            beside: false
+            side: right
+            loud: false
           - kind: flyer
             size: medium
             image: media/images/astralab-flyer-heart-of-mysticism.webp

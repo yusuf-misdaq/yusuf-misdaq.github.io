@@ -538,6 +538,14 @@ blocks:
             pull: false
             beside: false
             loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-house-of-mena-lantern.webp
+            alt: The House of Mena flyer taped to a branch above a brass lantern in the courtyard
+            pull: false
+            beside: false
+            side: right
+            loud: false
           - kind: note
             size: large
             text: >-

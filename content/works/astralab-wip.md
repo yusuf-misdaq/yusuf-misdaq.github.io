@@ -26,6 +26,17 @@ blocks:
       caption: 'Setting up the bar. We initially called it a Poetry Bar: people paid not for coffee but for poems, and the coffee was free. A creative workaround to get people in the mindset of valuing poetry more than they value lattes. I designed and made the bar with my own hands, aside from the kind Chinese gentlemen who initially set it down. Wooden slats and downward mood lighting made an elegant area, measured large on purpose to match the huge footprint I had to work with.'
       alt: Yusuf Misdaq at the marble counter at Astralab
     - kind: photo
+      image: media/images/astralab-setup-cabinetry.webp
+      size: small
+      caption: Cabinetry woodwork that no one would ever see but everyone would use
+      alt: Pine boards, a circular saw and a speed square on a steel table frame in the empty room
+    - kind: photo
+      image: media/images/astralab-setup-petrified-wood.webp
+      size: small
+      beside: true
+      caption: Measuring the petrified wood table
+      alt: A hand holding a tape measure against a slab of petrified wood
+    - kind: photo
       image: media/images/astralab-lab-poetry-night.webp
       size: medium
       caption: 'L.A.B. Poetry Night was one of our first regular events that really got us on the map, and it really felt local. Pictured: Christian aka SoulStuff, who we did a lot more events with. I hosted this open mic (the name stood for love and beauty, my nod to destroyers) and featured local poets. We eventually had a poetry competition, with one lucky winner getting a hundred bucks. We never had enough time, but somehow every poet got in there.'

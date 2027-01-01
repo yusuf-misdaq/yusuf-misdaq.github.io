@@ -277,6 +277,7 @@ blocks:
       image: media/images/astralab-flyer-heart-of-mysticism.webp
       size: medium
       alt: 'Flyer: The Heart of Mysticism: Sufism, Resistance & Afghanistan, Thursday April 16th, Astralab'
+      caption: One of our final events. Dr. Ali and I had been emailing for months, and it felt so fitting that it be one of the last ones. On a personal note, it was especially gratifying to me because it brought together so many Afghans from all over the country, let alone California, and also because it afforded me the pleasure of sharing stories of my own path with Dr. Ali and the audience. The event sold out about four times over, and it was a packed house. The buzz of nights like those remains etched in my body’s memory.
     - kind: photo
       image: media/images/astralab-palestine-36-premiere.webp
       size: medium

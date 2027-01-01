@@ -310,7 +310,7 @@ content:
               - name: size
                 label: Size
                 type: select
-                options: { values: [wide, small, text, full] }
+                options: { values: [wide, small, text, compact, full] }
               - { name: caption, label: Caption, type: string }
               - { name: captionTop, label: "Caption above the video, top left", type: boolean }
               - { name: captionRight, label: "Caption below the video, bottom right", type: boolean }

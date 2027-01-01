@@ -91,6 +91,7 @@ blocks:
       text: The owners are some of the kindest and most wholesome people I’ve ever met.
       by: Thasneem Syed, Google review
       size: medium
+      side: left
   - when: spring 2025
     title: placeholder title 3
     text: 'A line or two about what happened here: who came, what was made, what it meant.'

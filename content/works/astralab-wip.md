@@ -86,6 +86,7 @@ blocks:
       by: Nyla, change.org
       size: large
       loud: true
+      colour: mint
     - kind: note
       text: The owners are some of the kindest and most wholesome people I’ve ever met.
       by: Thasneem Syed, Google review
@@ -220,6 +221,7 @@ blocks:
       size: medium
       caption: Silk Road Revival Bazaar
       alt: Rugs, brass tables and stalls in the courtyard at the Silk Road Revival Bazaar
+      side: right
     - kind: note
       text: Astralab is a cultural oasis, hosting events that foster connection, dialogue, and a shared love of the Middle East.
       by: Daniela, Google review
@@ -255,7 +257,10 @@ blocks:
     - kind: note
       text: Astralab is bigger than the building it’s in because it’s a force, an energy, a light and wherever they go the community will follow.
       by: Riri, Google review
-      size: small
+      size: large
+      colour: blue
+      loud: true
+      side: left
     - kind: note
       text: Not only is the actual space beautifully curated to be a Silk Road oasis, but [they] gather the most interesting and amazing people together at their lovely events.
       by: Laila, Google review

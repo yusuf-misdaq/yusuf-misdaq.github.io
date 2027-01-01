@@ -361,6 +361,10 @@ content:
                         type: select
                         options: { values: [auto, left, right] }
                       - { name: loud, label: "Big bold words, like a poster (note)", type: boolean }
+                      - name: colour
+                        label: "Post-it colour (note)"
+                        type: select
+                        options: { values: [auto, yellow, pink, mint, cream, blue] }
                       - { name: link, label: Link (optional), type: string }
                       - { name: linkText, label: Link words (optional), type: string }
           - name: clip

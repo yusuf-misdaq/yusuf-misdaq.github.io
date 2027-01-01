@@ -649,6 +649,9 @@ function vine(x0, y0, x1, y1, w0, seed, leaves) {
   return { stem, tails, lv };
 }
 const POSTIT = ['#F3E3A0', '#F2C9D4', '#CFE6CF', '#FBF3DC', '#D9E4F2'];
+const PAPER = { yellow: '#F3E3A0', pink: '#F2C9D4', mint: '#CFE6CF', cream: '#FBF3DC', blue: '#D9E4F2' };
+// a post-it keeps its colour when cards are moved around: chosen, or else picked from its own words
+const paperFor = (c) => PAPER[c.colour] || POSTIT[[...String(c.text || '')].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % POSTIT.length];
 function TlCard({ c, seed }) {
   const r = rng(seed), rot = (r() * 6 - 3).toFixed(2), nudge = Math.round(r() * 18 - 9);
   const size = ' tc-' + (c.size || 'medium');
@@ -673,7 +676,7 @@ function TlCard({ c, seed }) {
     </figure>`;
   if (c.kind === 'clip' && c.file) return html`<figure class=${'tcard tc-photo' + size} style=${st}><video ref=${quietPlay} src=${c.file} autoplay muted loop playsinline preload="metadata"></video>${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}</figure>`;
   if (c.kind === 'poster') return html`<figure class=${'tcard tc-poster' + size} style=${st}><p>${c.text}</p>${by}${c.link ? html`<a class="tc-link" href=${c.link} target="_blank" rel="noopener">${c.linkText || 'see more'}</a>` : null}</figure>`;
-  return html`<figure class=${'tcard tc-note' + size + (c.loud ? ' tc-loud' : '')} style=${st + ';--paper:' + POSTIT[Math.floor(r() * POSTIT.length)]}><p>${c.text}</p>${by}</figure>`;
+  return html`<figure class=${'tcard tc-note' + size + (c.loud ? ' tc-loud' : '')} style=${st + ';--paper:' + paperFor(c)}><p>${c.text}</p>${by}</figure>`;
 }
 class Timeline extends Component {
   componentDidMount() {

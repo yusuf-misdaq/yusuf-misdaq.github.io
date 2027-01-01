@@ -393,6 +393,15 @@ blocks:
             loud: false
           - kind: photo
             size: medium
+            image: media/images/astralab-flowers.webp
+            caption: Flowers
+            alt: A hand holding up pink, yellow and peach roses in a mason jar on the marble counter at Astralab
+            pull: false
+            beside: false
+            side: right
+            loud: false
+          - kind: photo
+            size: medium
             image: media/images/astralab-samira-idroos.webp
             caption: "Art gallery showcase: Samira Idroos, summer 2025"
             pull: false

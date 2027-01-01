@@ -525,6 +525,11 @@ blocks:
           - kind: photo
             size: small
             image: media/images/astralab-silent-book-club.webp
+            caption: >-
+              We would have an hour of silent reading. I wanted it to go on all
+              night, but people wanted to share, so we shared. It was one of our
+              most requested and asked about events although we only had time to do
+              2 more, it was always my honour to host and one of my favourite events.
             alt: Two people lying back on cushioned sofas reading, under draped fabric and violet light, with candles on a mosaic table
             pull: false
             beside: false
@@ -609,14 +614,16 @@ blocks:
             size: medium
             image: media/images/astralab-flyer-heart-of-mysticism.webp
             caption: >-
-              One of our final events. Dr. Ali and I had been emailing for
-              months, and it felt so fitting that it be one of the last ones. On
-              a personal note, it was especially gratifying to me because it
-              brought together so many Afghans from all over the country, let
-              alone California, and also because it afforded me the pleasure of
-              sharing stories of my own path with Dr. Ali and the audience. The
-              event sold out about four times over, and it was a packed house.
-              The buzz of nights like those remains etched in my body’s memory.
+              One of our final events. Dr. Ali Olomi and I had been emailing for
+              months after connecting at the Afghan American Conference in
+              Berkeley the previous year, and it felt so fitting that it be one
+              of the last ones. On a personal note, it was especially gratifying
+              to me because it brought together so many Afghans from all over
+              the country, let alone California, and also because it afforded me
+              the pleasure of sharing stories of my own path with Dr. Ali and
+              the audience. The event sold out about four times over, and it was
+              a packed house. The buzz of nights like those remains etched in my
+              body’s memory.
             pull: false
             beside: false
             loud: false

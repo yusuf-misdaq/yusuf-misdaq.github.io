@@ -522,6 +522,14 @@ blocks:
             beside: false
             side: right
             loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-silent-book-club.webp
+            alt: Two people lying back on cushioned sofas reading, under draped fabric and violet light, with candles on a mosaic table
+            pull: false
+            beside: false
+            side: right
+            loud: false
           - kind: flyer
             size: medium
             image: media/images/astralab-flyer-house-of-mena.webp

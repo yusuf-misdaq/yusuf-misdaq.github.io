@@ -185,9 +185,7 @@ blocks:
             image: media/images/astralab-paper-cutouts-door.webp
             caption: >-
               I made these cutouts piece by piece from recycled paper from Tibet.
-              Goal: to give Astralab privacy, but beautifully. Echoed the theme of
-              Central Asian arches that you see in my van project and my clay works
-              (see selected works)
+              Goal: to give Astralab privacy, but beautifully.
             alt: A panelled door whose small panes are covered in pale fibrous paper, some with arch and oval openings
             side: right
             pull: false
@@ -196,6 +194,9 @@ blocks:
           - kind: photo
             size: small
             image: media/images/astralab-paper-cutouts-arch.webp
+            caption: >-
+              Echoed the theme of Central Asian arches that you see in my van
+              project and my clay works (see selected works)
             alt: Close-up of one pane, a pointed horseshoe arch cut from layered handmade paper
             pull: false
             beside: true

@@ -39,7 +39,6 @@ blocks:
       text: Astralab made me feel more welcome in one night than my family of origin has made me feel in an entire lifetime.
       by: david, change.org
       size: medium
-    spread: true
   - when: winter 2024
     title: placeholder title 2
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
@@ -65,16 +64,6 @@ blocks:
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
     - kind: flyer
-      image: media/images/astralab-flyer-blue-lotus.webp
-      size: medium
-      alt: 'Flyer: Blue Lotus, 7/10, Astralab'
-      caption: Blue Lotus ceremony with Rena Sassi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Rena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab. Check out Rena’s amazing work between Cairo and Los Angeles, sukuunholistics.com
-    - kind: photo
-      image: media/images/astralab-talk.webp
-      size: medium
-      caption: Introducing Rena @ Blue Lotus
-      beside: true
-    - kind: flyer
       image: media/images/astralab-flyer-timeless-realm.webp
       size: medium
       caption: Timeless Realm was Astralab’s regular Sufi dhikr and sohbat series, given with the permission and blessing of Shaykh Nurjan Mirahmadi. We were so blessed to be able to open the doors of an authentic and living Sufi tradition to LA. These events magnetised some of the most wonderful people, seekers after all…
@@ -82,6 +71,11 @@ blocks:
     - kind: photo
       image: media/images/astralab-sunset-arch.webp
       size: large
+    - kind: photo
+      image: media/images/astralab-laila-courtyard.webp
+      size: medium
+      caption: Laila Touran, psychologist and friend of Astralab, taking a break outside during an event
+      alt: A woman in a white headscarf writing in a notebook in the courtyard under palm leaves
     - kind: poster
       text: 2,261 people signed the petition to keep Astralab open
       by: the petition on change.org
@@ -96,6 +90,16 @@ blocks:
       image: media/images/astralab-cafe-menu.webp
       size: small
       alt: 'Yusuf holding the Astralab café menu: Afghan Latté, Crystal Chai, Botanic Sharbat'
+    - kind: flyer
+      image: media/images/astralab-flyer-blue-lotus.webp
+      size: medium
+      alt: 'Flyer: Blue Lotus, 7/10, Astralab'
+      caption: Blue Lotus ceremony with Rena Sassi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Rena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab. Check out Rena’s amazing work between Cairo and Los Angeles, sukuunholistics.com
+    - kind: photo
+      image: media/images/astralab-talk.webp
+      size: medium
+      caption: Introducing Rena @ Blue Lotus
+      beside: true
   - when: summer 2025
     title: placeholder title 4
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
@@ -129,6 +133,7 @@ blocks:
       size: medium
       caption: Samira’s largest painting, Pilgrims in Mecca, painted in the emotional aftermath of the Palestinian genocide, dominated our largest wall for a few months
       alt: A large black, grey and white painting of a crowd of pilgrims hanging on a white wall above a wooden bench
+      beside: true
     - kind: note
       text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
       by: Samera, change.org
@@ -144,6 +149,12 @@ blocks:
     title: placeholder title 5
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
+    - kind: photo
+      image: media/images/astralab-laila-sahar.webp
+      size: medium
+      caption: One of our most frequent collaborators, Laila Sahar, put on beautiful events at Astralab. Much like my own, they were often intimate, and this created a space for some of the deepest connections and, I think, the longest-lasting impressions. Follow her work and ongoing adventures at lailasahar.com
+      alt: Laila Sahar in a patterned shawl, leaning by a window in golden light
+      side: left
     - kind: flyer
       image: media/images/astralab-flyer-you-need-more-vintage.webp
       size: medium
@@ -169,7 +180,8 @@ blocks:
     - kind: poster
       text: Astralab is a dream realized… listen to each other’s stories, and affirm each other’s humanity.
       by: Imaan, change.org
-      size: medium
+      size: large
+      side: left
   - when: winter 2025
     title: placeholder title 6
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
@@ -184,16 +196,7 @@ blocks:
       size: medium
       alt: 'Flyer: Astralab presents A Long Silence. You have permission to disappear. Silent book club, January 2026'
       caption: A Long Silence, Astralab’s silent book club (January 2026)
-    - kind: photo
-      image: media/images/astralab-laila-sahar.webp
-      size: medium
-      caption: One of our most frequent collaborators, Laila Sahar, put on beautiful events at Astralab. Much like my own, they were often intimate, and this created a space for some of the deepest connections and, I think, the longest-lasting impressions. Follow her work and ongoing adventures at lailasahar.com
-      alt: Laila Sahar in a patterned shawl, leaning by a window in golden light
-    - kind: photo
-      image: media/images/astralab-laila-courtyard.webp
-      size: medium
-      caption: Laila taking a break outside during an event, January 2026
-      alt: A woman in a white headscarf writing in a notebook in the courtyard under palm leaves
+      side: right
     - kind: poster
       text: Astralab dissolved the red lines of Los Angeles.
       by: Shireen, change.org

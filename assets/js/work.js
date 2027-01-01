@@ -722,15 +722,20 @@ class Timeline extends Component {
           const units = [];
           cards.forEach((c, k) => { const u = { c, k }; if (c.beside && units.length && units[units.length - 1].length === 1) units[units.length - 1].push(u); else units.push([u]); });
           const unit = (u) => u.length === 1 ? html`<${TlCard} c=${u[0].c} seed=${n * 97 + u[0].k * 13 + 3} />` : html`<div class="tc-pair">${u.map((x) => html`<${TlCard} c=${x.c} seed=${n * 97 + x.k * 13 + 3} />`)}</div>`;
-          const split = e.spread && units.length > 1;
-          return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r') + (e.spread ? ' tl-spread' : '')}>
+          // laptops: cards spread over both sides of the vine, taking turns, unless a card is pinned to a side;
+          // phones keep the real order in one column
+          const headSide = left ? 'left' : 'right';
+          let turn = 0;
+          units.forEach((u) => { const s = u[0].c.side; u.b = (s === 'left' || s === 'right') ? s === headSide : (turn++ % 2 === 1); });
+          const split = units.length > 1 && e.spread !== false;
+          return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r') + ''}>
             <div class="tl-head">
               ${e.when ? html`<p class="tl-when">${e.when}</p>` : null}
               ${e.title ? html`<h3 class="tl-title">${e.title}</h3>` : null}
               ${e.text ? html`<p class="tl-text">${e.text}</p>` : null}
-              ${split ? html`<div class="tl-cards tl-cards-b">${units.map((u, k) => k % 2 ? unit(u) : null)}</div>` : null}
+              ${split ? html`<div class="tl-cards tl-cards-b">${units.map((u) => u.b ? unit(u) : null)}</div>` : null}
             </div>
-            ${units.length ? html`<div class="tl-cards">${units.map((u, k) => (split && k % 2) ? html`<div class="tl-alt">${unit(u)}</div>` : unit(u))}</div>` : null}
+            ${units.length ? html`<div class="tl-cards">${units.map((u) => (split && u.b) ? html`<div class="tl-alt">${unit(u)}</div>` : unit(u))}</div>` : null}
           </li>`;
         })}
       </ol>

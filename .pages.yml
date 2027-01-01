@@ -334,7 +334,6 @@ content:
                   - { name: when, label: "When, e.g. dec 2023", type: string }
                   - { name: title, label: Title, type: string }
                   - { name: text, label: A line or two (optional), type: text }
-                  - { name: spread, label: "Spread the cards on both sides of the vine", type: boolean }
                   - name: cards
                     label: Cards and post-its beside this moment
                     type: object
@@ -357,6 +356,10 @@ content:
                       - { name: caption, label: Caption (photo or clip), type: text }
                       - { name: pull, label: "Caption as a pull quote (photo)", type: boolean }
                       - { name: beside, label: "Sit side by side with the card before it", type: boolean }
+                      - name: side
+                        label: "Side of the vine on laptops (otherwise they take turns)"
+                        type: select
+                        options: { values: [auto, left, right] }
                       - { name: loud, label: "Big bold words, like a poster (note)", type: boolean }
                       - { name: link, label: Link (optional), type: string }
                       - { name: linkText, label: Link words (optional), type: string }

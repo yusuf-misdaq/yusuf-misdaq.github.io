@@ -16,8 +16,8 @@ blocks:
   size: wide
 - type: timeline
   entries:
-  - when: fall 2024
-    title: we open
+  - when: summer 2024
+    title: the setup
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
     cards:
     - kind: photo
@@ -47,6 +47,15 @@ blocks:
       beside: true
       caption: Measuring the petrified wood table
       alt: A hand holding a tape measure against a slab of petrified wood
+    - kind: photo
+      image: media/images/astralab-setup-wall.webp
+      size: medium
+      caption: Placing the wall, alongside a dear friend
+      alt: Yusuf pressing a carved plaster panel to a tall white wall while a friend looks on, beside the arched window
+  - when: fall 2024
+    title: we open
+    text: 'A line or two about what happened here: who came, what was made, what it meant.'
+    cards:
     - kind: photo
       image: media/images/astralab-lab-poetry-night.webp
       size: medium

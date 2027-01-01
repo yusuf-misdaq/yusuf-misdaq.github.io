@@ -56,6 +56,39 @@
       "show": true
     },
     {
+      "section": "writers",
+      "title": "new america fellows (class of 2028)",
+      "by": "new america",
+      "amount": "$15,000–$30,000, unrestricted",
+      "deadline": "2027-02-01",
+      "when": "reference letters due feb 8",
+      "who": "nonfiction writers, journalists and filmmakers with a research-driven narrative project underway; non-us citizens welcome; no fee",
+      "link": "https://www.newamerica.org/fellowships/new-america-fellows/?tab=how-to-apply",
+      "show": true
+    },
+    {
+      "section": "writers",
+      "title": "writing fellowship",
+      "by": "a public space",
+      "amount": "$1,000 + editorial support and publication",
+      "deadline": "2027-03-31",
+      "when": "opens march 1",
+      "who": "writers with no published or contracted book (self-published and magazine credits ok); no fee",
+      "link": "https://apublicspace.org/about/fellowships/writing-fellowship",
+      "show": true
+    },
+    {
+      "section": "writers",
+      "title": "artists-in-residence fellowships",
+      "by": "newberry library, chicago",
+      "amount": "$3,000 for a one-month residency",
+      "deadline": "2027-01-15",
+      "when": "",
+      "who": "any writer or artist whose project needs research in the newberry collection; no fee",
+      "link": "https://www.newberry.org/research/artists-in-residence",
+      "show": true
+    },
+    {
       "section": "musicians",
       "title": "Fromm Foundation Composer Fellowship",
       "by": "Composers Conference",
@@ -111,6 +144,28 @@
       "show": true
     },
     {
+      "section": "musicians",
+      "title": "usartists international",
+      "by": "mid atlantic arts",
+      "amount": "up to $11,000 (1:1 match) for performing abroad",
+      "deadline": "2027-02-24",
+      "when": "for engagements jul 2027 – aug 2028",
+      "who": "us-based performing artists and ensembles invited to festivals or engagements outside the us",
+      "link": "https://www.midatlanticarts.org/opportunity/usartists-international/",
+      "show": true
+    },
+    {
+      "section": "musicians",
+      "title": "financial assistance grants",
+      "by": "musicians foundation",
+      "amount": "one-time help with an essential bill (medical, housing, disaster)",
+      "deadline": "",
+      "when": "rolling",
+      "who": "us professional musicians, composers and music teachers with 5+ years working and filing taxes as a musician",
+      "link": "https://www.musiciansfoundation.org/apply",
+      "show": true
+    },
+    {
       "section": "visual artists",
       "title": "Individual Support Grant",
       "by": "Adolph & Esther Gottlieb Foundation",
@@ -163,17 +218,6 @@
       "when": "next round opens february 2027",
       "who": "under-recognized us visual artists, 21+",
       "link": "https://www.harpofoundation.org/",
-      "show": true
-    },
-    {
-      "section": "artists",
-      "title": "Residency (winter cycle)",
-      "by": "Yaddo",
-      "amount": "free residency, room, board and studio",
-      "deadline": "2026-12-20",
-      "when": "",
-      "who": "artists of all nations: visual art, writing, composition, performance, film",
-      "link": "https://www.yaddo.org/",
       "show": true
     },
     {
@@ -245,6 +289,28 @@
       "link": "https://www.rhizomedc.org",
       "show": true,
       "keep": true
+    },
+    {
+      "section": "artists",
+      "title": "media arts fellowship",
+      "by": "kala art institute, berkeley",
+      "amount": "$3,000 + up to 9 months studio access (+ housing for non-bay-area artists)",
+      "deadline": "2027-04-01",
+      "when": "free to apply until mar 1, then $25",
+      "who": "artists in film, video, sound, animation, performance and media installation; not enrolled in a degree program",
+      "link": "https://www.kala.org/residencies/kalas-media-arts-artist-residence-exhibition-award/",
+      "show": true
+    },
+    {
+      "section": "artists",
+      "title": "namingha institute master class",
+      "by": "museum of northern arizona, flagstaff",
+      "amount": "$1,500 stipend + lodging, two weeks (apr 25 – may 9, 2027)",
+      "deadline": "2027-01-10",
+      "when": "",
+      "who": "artists 18+, any medium; apply by email, no fee",
+      "link": "https://musnaz.org/wp-content/uploads/2026/08/2027-Namingha-Application.pdf",
+      "show": true
     },
     {
       "section": "general",
@@ -324,5 +390,5 @@
       "show": true
     }
   ],
-  "guide": "HOW THIS LIST IS KEPT UP TO DATE\nA Claude scheduled task, \"Monthly grants refresh for yusufmisdaq site\", runs on the 1st of each month at 11:23am (Los Angeles). It lives in your Claude account (claude.ai > scheduled tasks), not on the website. Each run: removes grants whose deadline has passed, researches new ones on the web, checks every deadline on the funder's own page, tops each section back up to 5, leaves anything you added or hid alone, publishes, and messages you what changed.\nThe website itself only hides each grant the day after its deadline. If the Claude task ever stops, the list stays up but nothing new is added: use the sources below to add grants by hand here.\n\nWHAT IT LOOKS FOR\nFor individual artists (not organisations), with Los Angeles / California and US ones first. Free or low-fee to apply. Real money, or a funded residency. Short lowercase text; a link to the funder's own page.\n\nTHE FIVE SECTIONS\nwriters · musicians · visual artists · artists (any discipline, incl. residencies and emergency funds) · general (microgrants, community and project grants)\n\nWHERE TO START LOOKING (listings that gather many grants)\n- NYFA Source, the biggest US listing for artists: https://www.nyfa.org/source/\n- Creative Capital, artist opportunities (monthly list): https://creative-capital.org/artist-resources/artist-opportunities/\n- Poets & Writers grants & awards database (writers): https://www.pw.org/grants\n- Artist Communities Alliance residency directory: https://artistcommunities.org/directory/residencies\n- TransArtists residency listings (worldwide): https://www.transartists.org/\n- CaFÉ, calls for entry (visual art): https://www.callforentry.org/\n- Los Angeles Dept. of Cultural Affairs grants (LA): https://culturela.org/grants/\n- California Arts Council grants: https://arts.ca.gov/grants/\n- Center for Cultural Innovation (California artists): https://www.cciarts.org/\n- Dancers' Group grants list (dancers & choreographers): https://dancersgroup.org/grants/\n\nFUNDERS ON THE LIST SO FAR (check these first; most run every year)\nwriters: Wisconsin Institute for Creative Writing (creativewriting.wisc.edu) · Steinbeck Fellows, San José State (sjsu.edu/steinbeck) · Leon Levy Center for Biography (llcb.ws.gc.cuny.edu) · Barbara Deming Memorial Fund (demingfund.org) · Speculative Literature Foundation (speculativeliterature.org/grants)\nmusicians: Composers Conference, Fromm Fellowship (composersconference.org) · New Music USA (newmusicusa.org) · Koussevitzky Music Foundation (koussevitzky.org) · ASCAP Foundation (ascapfoundation.org) · MusiCares, rolling (musicares.org/get-help)\nvisual artists: Adolph & Esther Gottlieb Foundation (gottliebfoundation.org) · Pollock-Krasner Foundation, rolling (pkf.org) · Rauschenberg / NYFA medical emergency (nyfa.org) · Harpo Foundation (harpofoundation.org) · Jacob's Pillow, choreography fellowship for dancers (jacobspillow.org) · Alliance for California Traditional Arts, Living Cultures grants and Apprenticeship Program for traditional and diaspora arts incl. dance (actaonline.org)\nartists: Yaddo (yaddo.org) · MacDowell (macdowell.org) · Appalachian Trail Conservancy residency (appalachiantrail.org) · Rocky Mountain National Park residency (nps.gov/romo) · Foundation for Contemporary Arts emergency grants (foundationforcontemporaryarts.org)\ngeneral: Awesome Foundation, monthly $1,000 (awesomefoundation.org) · Small Ponds Charity microgrants (smallpondscharity.org) · CitizensNYC (citizensnyc.org) · Arts Council for Long Beach microgrants (artslb.org) · Wild Wonder Foundation (wildwonder.org)\n\nYUSUF'S OWN PICKS: cards marked 'Keep (Yusuf's own pick)' carry a personal note and are never removed or rewritten by the monthly refresh: Foundation for Spirituality & the Arts (fsa.art) · Rhizome DC (rhizomedc.org)."
+  "guide": "HOW THIS LIST IS KEPT UP TO DATE\nA Claude scheduled task, \"Monthly grants refresh for yusufmisdaq site\", runs on the 1st of each month at 11:23am (Los Angeles). It lives in your Claude account (claude.ai > scheduled tasks), not on the website. Each run: removes grants whose deadline has passed, researches new ones on the web, checks every deadline on the funder's own page, tops each section back up to 5, leaves anything you added or hid alone, publishes, and messages you what changed.\nThe website itself only hides each grant the day after its deadline. If the Claude task ever stops, the list stays up but nothing new is added: use the sources below to add grants by hand here.\n\nWHAT IT LOOKS FOR\nFor individual artists (not organisations), with Los Angeles / California and US ones first. Free or low-fee to apply. Real money, or a funded residency. Short lowercase text; a link to the funder's own page.\n\nTHE FIVE SECTIONS\nwriters · musicians · visual artists · artists (any discipline, incl. residencies and emergency funds) · general (microgrants, community and project grants)\n\nWHERE TO START LOOKING (listings that gather many grants)\n- NYFA Source, the biggest US listing for artists: https://www.nyfa.org/source/\n- Creative Capital, artist opportunities (monthly list): https://creative-capital.org/artist-resources/artist-opportunities/\n- Poets & Writers grants & awards database (writers): https://www.pw.org/grants\n- Artist Communities Alliance residency directory: https://artistcommunities.org/directory/residencies\n- TransArtists residency listings (worldwide): https://www.transartists.org/\n- CaFÉ, calls for entry (visual art): https://www.callforentry.org/\n- Los Angeles Dept. of Cultural Affairs grants (LA): https://culturela.org/grants/\n- California Arts Council grants: https://arts.ca.gov/grants/\n- Center for Cultural Innovation (California artists): https://www.cciarts.org/\n- Dancers' Group grants list (dancers & choreographers): https://dancersgroup.org/grants/\n\nFUNDERS ON THE LIST SO FAR (check these first; most run every year)\nwriters: Wisconsin Institute for Creative Writing (creativewriting.wisc.edu) · Steinbeck Fellows, San José State (sjsu.edu/steinbeck) · Leon Levy Center for Biography (llcb.ws.gc.cuny.edu) · Barbara Deming Memorial Fund (demingfund.org) · Speculative Literature Foundation (speculativeliterature.org/grants) · New America Fellows (newamerica.org) · A Public Space writing fellowship (apublicspace.org) · Newberry Library artists-in-residence (newberry.org)\nmusicians: Composers Conference, Fromm Fellowship (composersconference.org) · New Music USA (newmusicusa.org) · Koussevitzky Music Foundation (koussevitzky.org) · ASCAP Foundation (ascapfoundation.org) · MusiCares, rolling (musicares.org/get-help) · Mid Atlantic Arts, USArtists International (midatlanticarts.org) · Musicians Foundation, rolling (musiciansfoundation.org)\nvisual artists: Adolph & Esther Gottlieb Foundation (gottliebfoundation.org) · Pollock-Krasner Foundation, rolling (pkf.org) · Rauschenberg / NYFA medical emergency (nyfa.org) · Harpo Foundation (harpofoundation.org) · Jacob's Pillow, choreography fellowship for dancers (jacobspillow.org) · Alliance for California Traditional Arts, Living Cultures grants and Apprenticeship Program for traditional and diaspora arts incl. dance (actaonline.org)\nartists: Yaddo (yaddo.org) · MacDowell (macdowell.org) · Appalachian Trail Conservancy residency (appalachiantrail.org) · Rocky Mountain National Park residency (nps.gov/romo) · Foundation for Contemporary Arts emergency grants (foundationforcontemporaryarts.org) · Kala Art Institute media arts fellowship (kala.org) · Museum of Northern Arizona, Namingha Institute (musnaz.org)\ngeneral: Awesome Foundation, monthly $1,000 (awesomefoundation.org) · Small Ponds Charity microgrants (smallpondscharity.org) · CitizensNYC (citizensnyc.org) · Arts Council for Long Beach microgrants (artslb.org) · Wild Wonder Foundation (wildwonder.org)\n\nYUSUF'S OWN PICKS: cards marked 'Keep (Yusuf's own pick)' carry a personal note and are never removed or rewritten by the monthly refresh: Foundation for Spirituality & the Arts (fsa.art) · Rhizome DC (rhizomedc.org)."
 }

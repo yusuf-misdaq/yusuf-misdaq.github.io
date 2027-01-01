@@ -681,6 +681,56 @@ blocks:
             pull: false
             beside: true
             loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-palestine-36-conversation.webp
+            alt: Two women talking, one in an orange headscarf and embroidered dress, in front of the Palestine 1936 history wall
+            pull: false
+            beside: false
+            side: right
+            loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-palestine-36-lounge.webp
+            alt: Guests sitting on rugs and low sofas in red and yellow light beneath the Palestine 36 poster
+            pull: false
+            beside: true
+            side: right
+            loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-palestine-36-bread.webp
+            alt: A woman in a keffiyeh headscarf lifting a large round flatbread from a cloth-lined stack
+            pull: false
+            beside: false
+            side: right
+            loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-palestine-36-market.webp
+            alt: Two women looking at framed stamps and coins on a stall hung with Palestinian embroidery
+            pull: false
+            beside: true
+            side: right
+            loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-palestine-36-history-wall.webp
+            alt: A man and a woman reading the 1936 to 1939 history timeline on the wall
+            pull: false
+            beside: false
+            side: right
+            loud: false
+          - kind: photo
+            size: small
+            image: media/images/astralab-palestine-36-shirin-esteban.webp
+            caption: >-
+              Shirin & Esteban, two of my favourite Astralab regulars and a beautiful couple, may they always be protected and sustained.
+            alt: Shirin and Esteban at the vintage desk, both looking out towards the light
+            pull: false
+            beside: true
+            side: right
+            loud: false
           - kind: poster
             text: >-
               This LA third space is a haven for SWANA diaspora. But the

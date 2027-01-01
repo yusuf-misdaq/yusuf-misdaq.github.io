@@ -68,7 +68,12 @@ blocks:
       image: media/images/astralab-flyer-blue-lotus.webp
       size: medium
       alt: 'Flyer: Blue Lotus, 7/10, Astralab'
-      caption: Blue Lotus ceremony with Rena Saasi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Rena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab. Check out Rena’s amazing work between Cairo and Los Angeles, sukuunholistics.com
+      caption: Blue Lotus ceremony with Rena Sassi, visiting from Egypt, who offered the most potent Blue Lotus tea and accompanying ceremony. A huge blessing for me to bring geniuses like Rena, who belongs to the same spiritual lineage as me, and share their gifts and their life’s work with Los Angeles via Astralab. Check out Rena’s amazing work between Cairo and Los Angeles, sukuunholistics.com
+    - kind: photo
+      image: media/images/astralab-talk.webp
+      size: medium
+      caption: Introducing Rena @ Blue Lotus
+      beside: true
     - kind: flyer
       image: media/images/astralab-flyer-timeless-realm.webp
       size: medium
@@ -196,10 +201,6 @@ blocks:
       text: Astralab is bigger than the building it’s in because it’s a force, an energy, a light and wherever they go the community will follow.
       by: Riri, Google review
       size: small
-    - kind: photo
-      image: media/images/astralab-talk.webp
-      size: medium
-      caption: Blue Lotus ceremony
     - kind: note
       text: Not only is the actual space beautifully curated to be a Silk Road oasis, but [they] gather the most interesting and amazing people together at their lovely events.
       by: Laila, Google review

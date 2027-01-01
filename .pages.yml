@@ -356,6 +356,7 @@ content:
                       - { name: images, label: "More photos, for a series (photo)", type: image, list: true, options: { path: media/images } }
                       - { name: caption, label: Caption (photo or clip), type: text }
                       - { name: pull, label: "Caption as a pull quote (photo)", type: boolean }
+                      - { name: beside, label: "Sit side by side with the card before it", type: boolean }
                       - { name: loud, label: "Big bold words, like a poster (note)", type: boolean }
                       - { name: link, label: Link (optional), type: string }
                       - { name: linkText, label: Link words (optional), type: string }

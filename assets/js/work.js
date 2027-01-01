@@ -718,14 +718,19 @@ class Timeline extends Component {
         ${entries.map((e, n) => {
           const left = n % 2 === 0;
           const cards = (e.cards || []).filter(Boolean);
+          // a card marked "beside" sits next to the one before it, as a pair
+          const units = [];
+          cards.forEach((c, k) => { const u = { c, k }; if (c.beside && units.length && units[units.length - 1].length === 1) units[units.length - 1].push(u); else units.push([u]); });
+          const unit = (u) => u.length === 1 ? html`<${TlCard} c=${u[0].c} seed=${n * 97 + u[0].k * 13 + 3} />` : html`<div class="tc-pair">${u.map((x) => html`<${TlCard} c=${x.c} seed=${n * 97 + x.k * 13 + 3} />`)}</div>`;
+          const split = e.spread && units.length > 1;
           return html`<li class=${'tl-row ' + (left ? 'tl-l' : 'tl-r') + (e.spread ? ' tl-spread' : '')}>
             <div class="tl-head">
               ${e.when ? html`<p class="tl-when">${e.when}</p>` : null}
               ${e.title ? html`<h3 class="tl-title">${e.title}</h3>` : null}
               ${e.text ? html`<p class="tl-text">${e.text}</p>` : null}
-              ${e.spread && cards.length > 1 ? html`<div class="tl-cards tl-cards-b">${cards.map((c, k) => k % 2 ? html`<${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} />` : null)}</div>` : null}
+              ${split ? html`<div class="tl-cards tl-cards-b">${units.map((u, k) => k % 2 ? unit(u) : null)}</div>` : null}
             </div>
-            ${cards.length ? html`<div class="tl-cards">${cards.map((c, k) => (e.spread && k % 2 && cards.length > 1) ? html`<div class="tl-alt"><${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} /></div>` : html`<${TlCard} c=${c} seed=${n * 97 + k * 13 + 3} />`)}</div>` : null}
+            ${units.length ? html`<div class="tl-cards">${units.map((u, k) => (split && k % 2) ? html`<div class="tl-alt">${unit(u)}</div>` : unit(u))}</div>` : null}
           </li>`;
         })}
       </ol>

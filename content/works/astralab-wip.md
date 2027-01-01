@@ -50,7 +50,7 @@ blocks:
     - kind: photo
       image: media/images/astralab-setup-wall.webp
       size: medium
-      caption: 'Placing the wall, alongside a dear friend: Noureddine, master plasterer from Morocco. If you want work done in the LA area, give him a call and tell him Yusuf sent you: 323 338-1301'
+      caption: 'Me placing the first custom tile alongside my dear friend Noureddine, who actually did all the work. Noureddine is a master plasterer from Morocco. If you’re in the LA area and want some work done, give him a call and tell him Yusuf Misdaq sent you: 323 338-1301'
       alt: Yusuf pressing a carved plaster panel to a tall white wall while a friend looks on, beside the arched window
     - kind: photo
       image: media/images/astralab-setup-planning.webp

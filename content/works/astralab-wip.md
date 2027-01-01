@@ -183,6 +183,7 @@ blocks:
       image: media/images/astralab-flyer-a-long-silence.webp
       size: medium
       alt: 'Flyer: Astralab presents A Long Silence. You have permission to disappear. Silent book club, January 2026'
+      caption: A Long Silence, Astralab’s silent book club (January 2026)
     - kind: photo
       image: media/images/astralab-laila-sahar.webp
       size: medium

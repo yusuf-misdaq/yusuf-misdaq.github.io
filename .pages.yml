@@ -352,7 +352,7 @@ content:
                       - { name: byLink, label: Link for the name (optional), type: string }
                       - { name: image, label: Photo or flyer (photo), type: image, options: { path: media/images } }
                       - { name: file, label: "Video file (clip)", type: file, options: { path: media/video, extensions: [mp4, webm] } }
-                      - { name: images, label: "More photos, for a series (photo)", type: image, list: true, options: { path: media/images } }
+                      - { name: images, label: "More photos or flyers, for a series (photo or flyer)", type: image, list: true, options: { path: media/images } }
                       - { name: caption, label: Caption (photo or clip), type: text }
                       - { name: pull, label: "Caption as a pull quote (photo)", type: boolean }
                       - { name: beside, label: "Sit side by side with the card before it", type: boolean }

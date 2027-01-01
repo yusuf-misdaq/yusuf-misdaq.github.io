@@ -65,9 +65,12 @@ blocks:
     cards:
     - kind: flyer
       image: media/images/astralab-flyer-timeless-realm.webp
-      size: medium
+      size: large
       caption: Timeless Realm was Astralab’s regular Sufi dhikr and sohbat series, given with the permission and blessing of Shaykh Nurjan Mirahmadi. We were so blessed to be able to open the doors of an authentic and living Sufi tradition to LA. These events magnetised some of the most wonderful people, seekers after all…
       alt: 'Flyer: Astralab presents Timeless Realm ۲ (two)'
+      images:
+      - media/images/astralab-flyer-timeless-realm-3.webp
+      - media/images/astralab-flyer-timeless-realm-integrity.webp
     - kind: photo
       image: media/images/astralab-sunset-arch.webp
       size: large
@@ -109,6 +112,11 @@ blocks:
       size: medium
       caption: Rubab concert (August 2025)
       alt: 'Flyer: Sangat album release tour featuring Qais Essar and Sonny Singh at Astralab'
+    - kind: flyer
+      image: media/images/astralab-flyer-khayal-saami.webp
+      size: medium
+      caption: Saami Brothers, Qawwali (July 2025)
+      alt: 'Flyer: Khayal masterclass with the Saamis, Ustaad Rauf Saami and Ustaad Urooj Saami, at Astralab Los Angeles'
     - kind: photo
       image: media/images/astralab-summer-solstice.webp
       size: medium

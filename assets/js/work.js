@@ -668,6 +668,7 @@ function TlCard({ c, seed }) {
   // a flyer: just the printed thing, no polaroid frame
   if (c.kind === 'flyer' && c.image) return html`<figure class=${'tcard tc-flyer' + size} style=${st}>
       <button type="button" class="zoom-btn" aria-label=${'see full size' + (c.caption ? ': ' + c.caption : '')} onClick=${() => openZoom(c.image, c.caption, c.alt)}><img src=${c.image} alt=${c.alt || ''} loading="lazy" /></button>
+      ${(c.images || []).filter(Boolean).length ? html`<div class="tc-flyers">${c.images.filter(Boolean).map((m) => html`<button type="button" class="zoom-btn" aria-label="see full size" onClick=${() => openZoom(m, '', '')}><img src=${m} alt="" loading="lazy" /></button>`)}</div>` : null}
       ${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}
     </figure>`;
   if (c.kind === 'clip' && c.file) return html`<figure class=${'tcard tc-photo' + size} style=${st}><video ref=${quietPlay} src=${c.file} autoplay muted loop playsinline preload="metadata"></video>${c.caption ? html`<figcaption>${c.caption}</figcaption>` : null}</figure>`;

@@ -87,7 +87,7 @@ blocks:
       size: large
       loud: true
     - kind: note
-      text: The owners, Yusuf and Christina, are some of the kindest and most wholesome people I’ve ever met.
+      text: The owners are some of the kindest and most wholesome people I’ve ever met.
       by: Thasneem Syed, Google review
       size: medium
   - when: spring 2025
@@ -158,7 +158,7 @@ blocks:
       image: media/images/astralab-saami-soundcheck.webp
       size: medium
       beside: true
-      caption: 'Managing the Saami Brothers’ pre-show sound checks while organising the event while preparing food while cleaning the venue: it never ended, but with the beautiful energy of people like this, the flow cycled onwards with its own momentum.'
+      caption: 'Managing the Saami Brothers’ pre-show sound checks while organising the event while preparing my Chai, while cleaning the venue: a typical day. The tasks never ended – but with the beautiful energy of people like this, the flow cycled onwards on its own momentum.'
       alt: Yusuf and one of the Saami Brothers smiling together in the sun outside Astralab
     - kind: photo
       image: media/images/astralab-summer-solstice.webp

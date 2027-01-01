@@ -637,11 +637,42 @@ blocks:
             beside: false
             loud: false
           - kind: photo
+            size: large
+            image: media/images/astralab-palestine-36-gallery.webp
+            caption: Palestine ‘36 — Watermelon Pictures premiere
+            alt: Astralab during the Palestine 36 event, with a cart of citrus in front, people sitting and looking at photographs, and gold calligraphy on the wall
+            pull: false
+            beside: false
+            side: left
+            loud: false
+          - kind: photo
+            size: large
+            image: media/images/astralab-palestine-36-selfie.webp
+            alt: Yusuf and a woman in an embroidered vest smiling in front of the Palestine 36 poster and a row of embroidered dresses
+            pull: false
+            beside: false
+            side: left
+            loud: false
+          - kind: note
+            size: large
+            text: >-
+              I was in hospital for exhaustion & bad eating for the first few days
+              of this — one of our biggest ever events — the toll of the non-stop
+              work (and poor diet as a result) was starting to take its inevitable
+              toll on my body — all credit goes to Astralab’s co-founder without
+              whom this massive event wouldn’t have got off such a great start.
+            pull: false
+            beside: false
+            side: left
+            loud: false
+            colour: cream
+          - kind: photo
             size: medium
             image: media/images/astralab-palestine-36-premiere.webp
             caption: Palestine 36 film premiere, March 2026
             pull: false
             beside: false
+            side: left
             loud: false
           - kind: photo
             size: medium

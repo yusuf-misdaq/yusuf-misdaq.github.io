@@ -52,6 +52,11 @@ blocks:
       size: medium
       caption: 'Placing the wall, alongside a dear friend: Noureddine, master plasterer from Morocco. If you want work done in the LA area, give him a call and tell him Yusuf sent you: 323 338-1301'
       alt: Yusuf pressing a carved plaster panel to a tall white wall while a friend looks on, beside the arched window
+    - kind: photo
+      image: media/images/astralab-setup-planning.webp
+      size: medium
+      caption: In full visionary mode, here I am planning and strategizing some of the most insane and impractical and uncompromising ideas to keep Astralab both solvent and powerful.
+      alt: Yusuf mid-sentence with arms flung wide, in front of big handwritten planning sheets taped to the wall
   - when: fall 2024
     title: we open
     text: 'A line or two about what happened here: who came, what was made, what it meant.'
@@ -284,6 +289,12 @@ blocks:
       size: medium
       caption: Palestine 36 film premiere, March 2026
       alt: Yusuf at a period desk with a rotary phone, typewriter, globe and fez
+    - kind: photo
+      image: media/images/astralab-bassem-youssef.webp
+      size: medium
+      beside: true
+      caption: With Bassem Youssef
+      alt: Yusuf and Bassem Youssef smiling in a tilted night-time selfie under string lights and vines
     - kind: poster
       text: This LA third space is a haven for SWANA diaspora. But the landlord wants them out.
       by: Hanna Kang, The LA Local · April 10, 2026

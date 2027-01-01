@@ -124,6 +124,12 @@ blocks:
       caption: Saami Brothers, Qawwali (July 2025)
       alt: 'Flyer: Khayal masterclass with the Saamis, Ustaad Rauf Saami and Ustaad Urooj Saami, at Astralab Los Angeles'
     - kind: photo
+      image: media/images/astralab-saami-soundcheck.webp
+      size: medium
+      beside: true
+      caption: 'Managing the Saami Brothers’ pre-show sound checks while organising the event while preparing food while cleaning the venue: it never ended, but with the beautiful energy of people like this, the flow cycled onwards with its own momentum.'
+      alt: Yusuf and one of the Saami Brothers smiling together in the sun outside Astralab
+    - kind: photo
       image: media/images/astralab-summer-solstice.webp
       size: medium
       caption: Summer Solstice Gathering

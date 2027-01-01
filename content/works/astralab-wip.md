@@ -522,6 +522,15 @@ blocks:
             beside: false
             side: right
             loud: false
+          - kind: flyer
+            size: medium
+            image: media/images/astralab-flyer-house-of-mena.webp
+            caption: House of Mena pop-up (January 2026)
+            alt: "Flyer: House of Mena, Astralab popup, 9am to 2pm, January 15-17, 2026. Come hang, chill, socialize, work"
+            pull: false
+            beside: false
+            side: left
+            loud: false
           - kind: poster
             size: large
             text: Astralab dissolved the red lines of Los Angeles.

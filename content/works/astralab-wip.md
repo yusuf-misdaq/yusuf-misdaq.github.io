@@ -188,7 +188,7 @@ blocks:
       alt: A large black, grey and white painting of a crowd of pilgrims hanging on a white wall above a wooden bench
       beside: true
     - kind: note
-      text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & Cristina whose warmth and generosity instantly make you feel comfortable and at peace.
+      text: …greeted, hosted, and taken care of so thoughtfully by Yusuf & christina whose warmth and generosity instantly make you feel comfortable and at peace.
       by: Samera, change.org
       size: medium
     - kind: clip
